@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "pl_data_finance_general_ledger"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "365558db-c654-5991-8b4d-25b67acbe707"
+  }
+}

@@ -1,0 +1,57 @@
+/// One row per council home: the longest humid run from sensors, against any open damp and mould case.
+/// From contracts/housing/damp_reports/contracts/gold/gold_damp_risk.yaml.
+table gold_damp_risk
+	lineageTag: ba3e339f-385d-5c12-95da-754d2a930004
+
+	/// Metric 'Homes with open damp cases'.
+	measure 'Homes With Open Damp Cases' = CALCULATE(DISTINCTCOUNT(gold_damp_risk[uprn]), gold_damp_risk[open_damp_case] = TRUE())
+		formatString: #,0
+
+	/// Council homes with humidity sensors.
+	measure 'Homes Monitored' = DISTINCTCOUNT(gold_damp_risk[uprn])
+		formatString: #,0
+
+	/// Homes humid for a long run with no damp case raised.
+	measure 'Humid Homes With No Case' = CALCULATE(DISTINCTCOUNT(gold_damp_risk[uprn]), gold_damp_risk[risk_status] = "high_humidity_no_case")
+		formatString: #,0
+
+	/// Property.
+	column uprn
+		dataType: string
+		sourceColumn: uprn
+		summarizeBy: none
+		isHidden
+
+	/// Longest run of humid days.
+	column longest_humid_run_days
+		dataType: int64
+		sourceColumn: longest_humid_run_days
+		summarizeBy: none
+
+	/// A damp and mould repair is open.
+	column open_damp_case
+		dataType: boolean
+		sourceColumn: open_damp_case
+		summarizeBy: none
+
+	/// Inspected.
+	column inspected
+		dataType: boolean
+		sourceColumn: inspected
+		summarizeBy: none
+
+	/// ok, case_open or high_humidity_no_case.
+	column risk_status
+		dataType: string
+		sourceColumn: risk_status
+		summarizeBy: none
+
+	partition gold_damp_risk = m
+		mode: directQuery
+		source =
+				let
+					Catalog = Sql.Database(FabricSqlEndpoint, LakehousePrefix & "_housing"),
+					Table = Catalog{[Schema = "gold", Item = "gold_damp_risk"]}[Data],
+					Result = Table.SelectColumns(Table, {"uprn", "longest_humid_run_days", "open_damp_case", "inspected", "risk_status"})
+				in
+					Result

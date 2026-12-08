@@ -1,0 +1,91 @@
+{
+  "fidelity_profile": "contract-derived",
+  "generator": "lakelogic",
+  "generator_version": "2.9.4",
+  "invalid_ratio": 0.0,
+  "is_synthetic": true,
+  "no_production_rows_read": true,
+  "provenance": {
+    "generated_at": "hand-built blueprint (not a Studio export)",
+    "revision_hash": "none",
+    "seal_hash": "none"
+  },
+  "relationships": [
+    {
+      "child": "bronze_address_register_property",
+      "child_column": "street_code",
+      "parent": "bronze_address_register_street",
+      "parent_column": "street_code"
+    },
+    {
+      "child": "bronze_address_register_property",
+      "child_column": "ward_code",
+      "parent": "bronze_address_register_ward",
+      "parent_column": "ward_code"
+    },
+    {
+      "child": "bronze_adult_social_care_assessment",
+      "child_column": "referral_id",
+      "parent": "bronze_adult_social_care_care_referral",
+      "parent_column": "referral_id"
+    },
+    {
+      "child": "bronze_council_tax_ct_bill",
+      "child_column": "account_ref",
+      "parent": "bronze_council_tax_ct_account",
+      "parent_column": "account_ref"
+    },
+    {
+      "child": "bronze_council_tax_ct_discount",
+      "child_column": "account_ref",
+      "parent": "bronze_council_tax_ct_account",
+      "parent_column": "account_ref"
+    },
+    {
+      "child": "bronze_council_tax_ct_disregard",
+      "child_column": "account_ref",
+      "parent": "bronze_council_tax_ct_account",
+      "parent_column": "account_ref"
+    },
+    {
+      "child": "bronze_council_tax_ct_liable_person",
+      "child_column": "account_ref",
+      "parent": "bronze_council_tax_ct_account",
+      "parent_column": "account_ref"
+    },
+    {
+      "child": "bronze_housing_management_rent_charge",
+      "child_column": "tenancy_ref",
+      "parent": "bronze_housing_management_tenancy",
+      "parent_column": "tenancy_ref"
+    },
+    {
+      "child": "bronze_housing_management_rent_payment",
+      "child_column": "tenancy_ref",
+      "parent": "bronze_housing_management_tenancy",
+      "parent_column": "tenancy_ref"
+    },
+    {
+      "child": "bronze_repairs_repair_job",
+      "child_column": "contractor_code",
+      "parent": "bronze_repairs_contractor",
+      "parent_column": "contractor_code"
+    },
+    {
+      "child": "bronze_waste_collection_collection",
+      "child_column": "round_code",
+      "parent": "bronze_waste_collection_round",
+      "parent_column": "round_code"
+    },
+    {
+      "child": "bronze_waste_collection_missed_bin",
+      "child_column": "round_code",
+      "parent": "bronze_waste_collection_round",
+      "parent_column": "round_code"
+    }
+  ],
+  "rows_per_table": 100,
+  "seed": 7,
+  "window_end": "2026-12-01T00:00:00",
+  "window_start": "2026-11-01T00:00:00"
+}

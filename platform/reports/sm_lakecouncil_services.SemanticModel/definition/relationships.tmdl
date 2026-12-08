@@ -1,0 +1,54 @@
+relationship 92e60084-b92d-55d5-90de-d2aede471b9f
+	fromColumn: gold_fact_ct_account_monthly.period_month
+	toColumn: gold_dim_date.full_date
+	relyOnReferentialIntegrity
+
+relationship fbd8f0de-c7c2-56d7-b9f3-54f38ead93d3
+	fromColumn: gold_fact_repair_job.reported_date
+	toColumn: gold_dim_date.full_date
+	relyOnReferentialIntegrity
+
+relationship 57400663-1d88-594e-ae74-3a7f3d05cbe7
+	fromColumn: gold_fact_care_package_monthly.month_start
+	toColumn: gold_dim_date.full_date
+	relyOnReferentialIntegrity
+
+relationship a8a5542e-f630-5084-937d-0f0b6ce256c5
+	fromColumn: gold_care_invoice_check.visit_date
+	toColumn: gold_dim_date.full_date
+	relyOnReferentialIntegrity
+
+relationship fcca9fe6-375b-5130-bd2e-7815d450791a
+	fromColumn: gold_fact_repair_job.uprn
+	toColumn: gold_dim_property.uprn
+	relyOnReferentialIntegrity
+
+relationship 48292d11-9169-525b-8dbd-13aaf4990cca
+	fromColumn: gold_property_billing_check.uprn
+	toColumn: gold_dim_property.uprn
+	relyOnReferentialIntegrity
+
+relationship 01379573-7150-5540-926e-9bf2648c086e
+	fromColumn: gold_damp_risk.uprn
+	toColumn: gold_dim_property.uprn
+	relyOnReferentialIntegrity
+
+relationship a6ffc430-b134-5ec6-8691-1e3df95014a2
+	fromColumn: gold_dim_property.ward_code
+	toColumn: gold_dim_ward.ward_code
+	relyOnReferentialIntegrity
+
+relationship 004edd20-1363-55b0-94ab-4ab264f39545
+	fromColumn: gold_fact_repair_job.contractor_code
+	toColumn: gold_dim_contractor.contractor_code
+	relyOnReferentialIntegrity
+
+relationship 2917afc7-157b-51ed-ab33-a08a9331d35c
+	fromColumn: gold_fact_care_package_monthly.provider_code
+	toColumn: gold_dim_provider.provider_code
+	relyOnReferentialIntegrity
+
+relationship 1154cfa8-fa27-582c-9274-769b1f089e60
+	fromColumn: gold_care_invoice_check.provider_code
+	toColumn: gold_dim_provider.provider_code
+	relyOnReferentialIntegrity

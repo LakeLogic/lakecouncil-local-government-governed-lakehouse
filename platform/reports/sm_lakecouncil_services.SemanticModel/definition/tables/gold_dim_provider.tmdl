@@ -1,0 +1,27 @@
+/// Care providers.
+/// From contracts/care/adult_social_care/contracts/gold/gold_dim_provider.yaml.
+table gold_dim_provider
+	lineageTag: 1476cd9d-cded-5fde-bd05-c0fa6cc63ca7
+
+	/// Provider code.
+	column provider_code
+		dataType: string
+		sourceColumn: provider_code
+		summarizeBy: none
+		isHidden
+
+	/// Provider.
+	column provider_name
+		dataType: string
+		sourceColumn: provider_name
+		summarizeBy: none
+
+	partition gold_dim_provider = m
+		mode: directQuery
+		source =
+				let
+					Catalog = Sql.Database(FabricSqlEndpoint, LakehousePrefix & "_care"),
+					Table = Catalog{[Schema = "gold", Item = "gold_dim_provider"]}[Data],
+					Result = Table.SelectColumns(Table, {"provider_code", "provider_name"})
+				in
+					Result

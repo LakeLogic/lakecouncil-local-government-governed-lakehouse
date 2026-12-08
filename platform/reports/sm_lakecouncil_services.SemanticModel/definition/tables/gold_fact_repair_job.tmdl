@@ -1,0 +1,111 @@
+/// One row per council housing repair: target, time taken net of agreed pauses, and whether it was on time.
+/// From contracts/housing/repairs/contracts/gold/gold_fact_repair_job.yaml.
+table gold_fact_repair_job
+	lineageTag: 43c3969b-1600-5355-a07e-77dfb3891619
+
+	/// Metric 'Repairs completed': jobs with status complete.
+	measure 'Repairs Completed' = CALCULATE(COUNT(gold_fact_repair_job[job_ref]), gold_fact_repair_job[status] = "complete")
+		formatString: #,0
+
+	/// Metric 'Repairs completed on time': jobs completed within target.
+	measure 'Repairs Completed On Time' = CALCULATE(COUNT(gold_fact_repair_job[job_ref]), gold_fact_repair_job[completed_on_time] = TRUE())
+		formatString: #,0
+
+	/// Metric 'Repairs completed on time rate': on time over completed.
+	measure 'Repairs Completed On Time Rate' = DIVIDE([Repairs Completed On Time], [Repairs Completed])
+		formatString: 0.0%
+
+	/// Repair jobs reported.
+	measure 'Repairs Reported' = COUNTROWS(gold_fact_repair_job)
+		formatString: #,0
+
+	/// Completed jobs outside target.
+	measure 'Repairs Late' = [Repairs Completed] - CALCULATE(COUNT(gold_fact_repair_job[job_ref]), gold_fact_repair_job[status] = "complete", gold_fact_repair_job[completed_on_time] = TRUE())
+		formatString: #,0
+
+	/// Marked complete with no completion update from the contractor.
+	measure 'Completed Without Contractor Update' = CALCULATE(COUNT(gold_fact_repair_job[job_ref]), gold_fact_repair_job[status] = "complete", gold_fact_repair_job[has_contractor_completion] = FALSE())
+		formatString: #,0
+
+	/// Hours to complete, less agreed pauses.
+	measure 'Average Repair Hours' = CALCULATE(AVERAGE(gold_fact_repair_job[effective_hours]), gold_fact_repair_job[status] = "complete")
+		formatString: #,0.0
+
+	/// Repair job.
+	column job_ref
+		dataType: string
+		sourceColumn: job_ref
+		summarizeBy: none
+
+	/// Property.
+	column uprn
+		dataType: string
+		sourceColumn: uprn
+		summarizeBy: none
+		isHidden
+
+	/// Repair category.
+	column category
+		dataType: string
+		sourceColumn: category
+		summarizeBy: none
+
+	/// Emergency, urgent or routine.
+	column priority
+		dataType: string
+		sourceColumn: priority
+		summarizeBy: none
+
+	/// Target in hours.
+	column target_hours
+		dataType: int64
+		sourceColumn: target_hours
+		summarizeBy: none
+
+	/// Reported.
+	column reported_date
+		dataType: dateTime
+		sourceColumn: reported_date
+		summarizeBy: none
+		formatString: dd mmm yyyy
+
+	/// Job status.
+	column status
+		dataType: string
+		sourceColumn: status
+		summarizeBy: none
+
+	/// Contractor.
+	column contractor_code
+		dataType: string
+		sourceColumn: contractor_code
+		summarizeBy: none
+
+	/// Hours taken, less agreed pauses.
+	column effective_hours
+		dataType: decimal
+		sourceColumn: effective_hours
+		summarizeBy: sum
+		formatString: #,0.0
+
+	/// Completed within target.
+	column completed_on_time
+		dataType: boolean
+		sourceColumn: completed_on_time
+		summarizeBy: none
+
+	/// The contractor reported it complete.
+	column has_contractor_completion
+		dataType: boolean
+		sourceColumn: has_contractor_completion
+		summarizeBy: none
+
+	partition gold_fact_repair_job = m
+		mode: directQuery
+		source =
+				let
+					Catalog = Sql.Database(FabricSqlEndpoint, LakehousePrefix & "_housing"),
+					Table = Catalog{[Schema = "gold", Item = "gold_fact_repair_job"]}[Data],
+					Result = Table.SelectColumns(Table, {"job_ref", "uprn", "category", "priority", "target_hours", "reported_date", "status", "contractor_code", "effective_hours", "completed_on_time", "has_contractor_completion"})
+				in
+					Result

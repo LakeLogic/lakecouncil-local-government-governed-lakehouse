@@ -1,0 +1,2098 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "name": "Maintenance - reference - internal",
+        "type": "TridentNotebook",
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": true
+        },
+        "typeProperties": {
+          "notebookId": "63ea5b74-eb40-570a-b1ef-08141752f34b",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "domain": {
+              "value": "reference",
+              "type": "string"
+            },
+            "system": {
+              "value": "internal",
+              "type": "string"
+            },
+            "environment": {
+              "value": "dev",
+              "type": "string"
+            },
+            "storage_mode": {
+              "value": "catalog",
+              "type": "string"
+            },
+            "telemetry_endpoint": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_endpoint",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "telemetry_key": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_key",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "telemetry_key_vault": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_key_vault",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "telemetry_key_secret": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_key_secret",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "lakehouse_name": {
+              "value": "lakecouncil",
+              "type": "string"
+            },
+            "target_layers": {
+              "value": {
+                "value": "@pipeline().parameters.target_layers",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "vacuum_retain_hrs": {
+              "value": {
+                "value": "@pipeline().parameters.vacuum_retain_hrs",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "dry_run": {
+              "value": {
+                "value": "@pipeline().parameters.dry_run",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "confirm": {
+              "value": {
+                "value": "@pipeline().parameters.confirm",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "default_lakehouse": {
+              "value": "lakecouncil_reference",
+              "type": "string"
+            }
+          }
+        },
+        "dependsOn": []
+      },
+      {
+        "name": "Maintenance - places - address_register",
+        "type": "TridentNotebook",
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": true
+        },
+        "typeProperties": {
+          "notebookId": "63ea5b74-eb40-570a-b1ef-08141752f34b",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "domain": {
+              "value": "places",
+              "type": "string"
+            },
+            "system": {
+              "value": "address_register",
+              "type": "string"
+            },
+            "environment": {
+              "value": "dev",
+              "type": "string"
+            },
+            "storage_mode": {
+              "value": "catalog",
+              "type": "string"
+            },
+            "telemetry_endpoint": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_endpoint",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "telemetry_key": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_key",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "telemetry_key_vault": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_key_vault",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "telemetry_key_secret": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_key_secret",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "lakehouse_name": {
+              "value": "lakecouncil",
+              "type": "string"
+            },
+            "target_layers": {
+              "value": {
+                "value": "@pipeline().parameters.target_layers",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "vacuum_retain_hrs": {
+              "value": {
+                "value": "@pipeline().parameters.vacuum_retain_hrs",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "dry_run": {
+              "value": {
+                "value": "@pipeline().parameters.dry_run",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "confirm": {
+              "value": {
+                "value": "@pipeline().parameters.confirm",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "default_lakehouse": {
+              "value": "lakecouncil_places",
+              "type": "string"
+            }
+          }
+        },
+        "dependsOn": []
+      },
+      {
+        "name": "Maintenance - places - street_works",
+        "type": "TridentNotebook",
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": true
+        },
+        "typeProperties": {
+          "notebookId": "63ea5b74-eb40-570a-b1ef-08141752f34b",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "domain": {
+              "value": "places",
+              "type": "string"
+            },
+            "system": {
+              "value": "street_works",
+              "type": "string"
+            },
+            "environment": {
+              "value": "dev",
+              "type": "string"
+            },
+            "storage_mode": {
+              "value": "catalog",
+              "type": "string"
+            },
+            "telemetry_endpoint": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_endpoint",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "telemetry_key": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_key",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "telemetry_key_vault": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_key_vault",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "telemetry_key_secret": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_key_secret",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "lakehouse_name": {
+              "value": "lakecouncil",
+              "type": "string"
+            },
+            "target_layers": {
+              "value": {
+                "value": "@pipeline().parameters.target_layers",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "vacuum_retain_hrs": {
+              "value": {
+                "value": "@pipeline().parameters.vacuum_retain_hrs",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "dry_run": {
+              "value": {
+                "value": "@pipeline().parameters.dry_run",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "confirm": {
+              "value": {
+                "value": "@pipeline().parameters.confirm",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "default_lakehouse": {
+              "value": "lakecouncil_places",
+              "type": "string"
+            }
+          }
+        },
+        "dependsOn": []
+      },
+      {
+        "name": "Maintenance - residents - online_forms",
+        "type": "TridentNotebook",
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": true
+        },
+        "typeProperties": {
+          "notebookId": "63ea5b74-eb40-570a-b1ef-08141752f34b",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "domain": {
+              "value": "residents",
+              "type": "string"
+            },
+            "system": {
+              "value": "online_forms",
+              "type": "string"
+            },
+            "environment": {
+              "value": "dev",
+              "type": "string"
+            },
+            "storage_mode": {
+              "value": "catalog",
+              "type": "string"
+            },
+            "telemetry_endpoint": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_endpoint",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "telemetry_key": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_key",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "telemetry_key_vault": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_key_vault",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "telemetry_key_secret": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_key_secret",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "lakehouse_name": {
+              "value": "lakecouncil",
+              "type": "string"
+            },
+            "target_layers": {
+              "value": {
+                "value": "@pipeline().parameters.target_layers",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "vacuum_retain_hrs": {
+              "value": {
+                "value": "@pipeline().parameters.vacuum_retain_hrs",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "dry_run": {
+              "value": {
+                "value": "@pipeline().parameters.dry_run",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "confirm": {
+              "value": {
+                "value": "@pipeline().parameters.confirm",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "default_lakehouse": {
+              "value": "lakecouncil_residents",
+              "type": "string"
+            }
+          }
+        },
+        "dependsOn": []
+      },
+      {
+        "name": "Maintenance - residents - electoral_register",
+        "type": "TridentNotebook",
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": true
+        },
+        "typeProperties": {
+          "notebookId": "63ea5b74-eb40-570a-b1ef-08141752f34b",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "domain": {
+              "value": "residents",
+              "type": "string"
+            },
+            "system": {
+              "value": "electoral_register",
+              "type": "string"
+            },
+            "environment": {
+              "value": "dev",
+              "type": "string"
+            },
+            "storage_mode": {
+              "value": "catalog",
+              "type": "string"
+            },
+            "telemetry_endpoint": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_endpoint",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "telemetry_key": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_key",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "telemetry_key_vault": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_key_vault",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "telemetry_key_secret": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_key_secret",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "lakehouse_name": {
+              "value": "lakecouncil",
+              "type": "string"
+            },
+            "target_layers": {
+              "value": {
+                "value": "@pipeline().parameters.target_layers",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "vacuum_retain_hrs": {
+              "value": {
+                "value": "@pipeline().parameters.vacuum_retain_hrs",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "dry_run": {
+              "value": {
+                "value": "@pipeline().parameters.dry_run",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "confirm": {
+              "value": {
+                "value": "@pipeline().parameters.confirm",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "default_lakehouse": {
+              "value": "lakecouncil_residents",
+              "type": "string"
+            }
+          }
+        },
+        "dependsOn": []
+      },
+      {
+        "name": "Maintenance - residents - contact_crm",
+        "type": "TridentNotebook",
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": true
+        },
+        "typeProperties": {
+          "notebookId": "63ea5b74-eb40-570a-b1ef-08141752f34b",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "domain": {
+              "value": "residents",
+              "type": "string"
+            },
+            "system": {
+              "value": "contact_crm",
+              "type": "string"
+            },
+            "environment": {
+              "value": "dev",
+              "type": "string"
+            },
+            "storage_mode": {
+              "value": "catalog",
+              "type": "string"
+            },
+            "telemetry_endpoint": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_endpoint",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "telemetry_key": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_key",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "telemetry_key_vault": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_key_vault",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "telemetry_key_secret": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_key_secret",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "lakehouse_name": {
+              "value": "lakecouncil",
+              "type": "string"
+            },
+            "target_layers": {
+              "value": {
+                "value": "@pipeline().parameters.target_layers",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "vacuum_retain_hrs": {
+              "value": {
+                "value": "@pipeline().parameters.vacuum_retain_hrs",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "dry_run": {
+              "value": {
+                "value": "@pipeline().parameters.dry_run",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "confirm": {
+              "value": {
+                "value": "@pipeline().parameters.confirm",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "default_lakehouse": {
+              "value": "lakecouncil_residents",
+              "type": "string"
+            }
+          }
+        },
+        "dependsOn": []
+      },
+      {
+        "name": "Maintenance - housing - housing_management",
+        "type": "TridentNotebook",
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": true
+        },
+        "typeProperties": {
+          "notebookId": "63ea5b74-eb40-570a-b1ef-08141752f34b",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "domain": {
+              "value": "housing",
+              "type": "string"
+            },
+            "system": {
+              "value": "housing_management",
+              "type": "string"
+            },
+            "environment": {
+              "value": "dev",
+              "type": "string"
+            },
+            "storage_mode": {
+              "value": "catalog",
+              "type": "string"
+            },
+            "telemetry_endpoint": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_endpoint",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "telemetry_key": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_key",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "telemetry_key_vault": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_key_vault",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "telemetry_key_secret": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_key_secret",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "lakehouse_name": {
+              "value": "lakecouncil",
+              "type": "string"
+            },
+            "target_layers": {
+              "value": {
+                "value": "@pipeline().parameters.target_layers",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "vacuum_retain_hrs": {
+              "value": {
+                "value": "@pipeline().parameters.vacuum_retain_hrs",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "dry_run": {
+              "value": {
+                "value": "@pipeline().parameters.dry_run",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "confirm": {
+              "value": {
+                "value": "@pipeline().parameters.confirm",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "default_lakehouse": {
+              "value": "lakecouncil_housing",
+              "type": "string"
+            }
+          }
+        },
+        "dependsOn": []
+      },
+      {
+        "name": "Maintenance - housing - contractor_updates",
+        "type": "TridentNotebook",
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": true
+        },
+        "typeProperties": {
+          "notebookId": "63ea5b74-eb40-570a-b1ef-08141752f34b",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "domain": {
+              "value": "housing",
+              "type": "string"
+            },
+            "system": {
+              "value": "contractor_updates",
+              "type": "string"
+            },
+            "environment": {
+              "value": "dev",
+              "type": "string"
+            },
+            "storage_mode": {
+              "value": "catalog",
+              "type": "string"
+            },
+            "telemetry_endpoint": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_endpoint",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "telemetry_key": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_key",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "telemetry_key_vault": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_key_vault",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "telemetry_key_secret": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_key_secret",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "lakehouse_name": {
+              "value": "lakecouncil",
+              "type": "string"
+            },
+            "target_layers": {
+              "value": {
+                "value": "@pipeline().parameters.target_layers",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "vacuum_retain_hrs": {
+              "value": {
+                "value": "@pipeline().parameters.vacuum_retain_hrs",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "dry_run": {
+              "value": {
+                "value": "@pipeline().parameters.dry_run",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "confirm": {
+              "value": {
+                "value": "@pipeline().parameters.confirm",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "default_lakehouse": {
+              "value": "lakecouncil_housing",
+              "type": "string"
+            }
+          }
+        },
+        "dependsOn": []
+      },
+      {
+        "name": "Maintenance - housing - repairs",
+        "type": "TridentNotebook",
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": true
+        },
+        "typeProperties": {
+          "notebookId": "63ea5b74-eb40-570a-b1ef-08141752f34b",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "domain": {
+              "value": "housing",
+              "type": "string"
+            },
+            "system": {
+              "value": "repairs",
+              "type": "string"
+            },
+            "environment": {
+              "value": "dev",
+              "type": "string"
+            },
+            "storage_mode": {
+              "value": "catalog",
+              "type": "string"
+            },
+            "telemetry_endpoint": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_endpoint",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "telemetry_key": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_key",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "telemetry_key_vault": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_key_vault",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "telemetry_key_secret": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_key_secret",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "lakehouse_name": {
+              "value": "lakecouncil",
+              "type": "string"
+            },
+            "target_layers": {
+              "value": {
+                "value": "@pipeline().parameters.target_layers",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "vacuum_retain_hrs": {
+              "value": {
+                "value": "@pipeline().parameters.vacuum_retain_hrs",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "dry_run": {
+              "value": {
+                "value": "@pipeline().parameters.dry_run",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "confirm": {
+              "value": {
+                "value": "@pipeline().parameters.confirm",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "default_lakehouse": {
+              "value": "lakecouncil_housing",
+              "type": "string"
+            }
+          }
+        },
+        "dependsOn": []
+      },
+      {
+        "name": "Maintenance - housing - building_sensors",
+        "type": "TridentNotebook",
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": true
+        },
+        "typeProperties": {
+          "notebookId": "63ea5b74-eb40-570a-b1ef-08141752f34b",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "domain": {
+              "value": "housing",
+              "type": "string"
+            },
+            "system": {
+              "value": "building_sensors",
+              "type": "string"
+            },
+            "environment": {
+              "value": "dev",
+              "type": "string"
+            },
+            "storage_mode": {
+              "value": "catalog",
+              "type": "string"
+            },
+            "telemetry_endpoint": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_endpoint",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "telemetry_key": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_key",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "telemetry_key_vault": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_key_vault",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "telemetry_key_secret": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_key_secret",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "lakehouse_name": {
+              "value": "lakecouncil",
+              "type": "string"
+            },
+            "target_layers": {
+              "value": {
+                "value": "@pipeline().parameters.target_layers",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "vacuum_retain_hrs": {
+              "value": {
+                "value": "@pipeline().parameters.vacuum_retain_hrs",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "dry_run": {
+              "value": {
+                "value": "@pipeline().parameters.dry_run",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "confirm": {
+              "value": {
+                "value": "@pipeline().parameters.confirm",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "default_lakehouse": {
+              "value": "lakecouncil_housing",
+              "type": "string"
+            }
+          }
+        },
+        "dependsOn": []
+      },
+      {
+        "name": "Maintenance - housing - damp_reports",
+        "type": "TridentNotebook",
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": true
+        },
+        "typeProperties": {
+          "notebookId": "63ea5b74-eb40-570a-b1ef-08141752f34b",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "domain": {
+              "value": "housing",
+              "type": "string"
+            },
+            "system": {
+              "value": "damp_reports",
+              "type": "string"
+            },
+            "environment": {
+              "value": "dev",
+              "type": "string"
+            },
+            "storage_mode": {
+              "value": "catalog",
+              "type": "string"
+            },
+            "telemetry_endpoint": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_endpoint",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "telemetry_key": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_key",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "telemetry_key_vault": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_key_vault",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "telemetry_key_secret": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_key_secret",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "lakehouse_name": {
+              "value": "lakecouncil",
+              "type": "string"
+            },
+            "target_layers": {
+              "value": {
+                "value": "@pipeline().parameters.target_layers",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "vacuum_retain_hrs": {
+              "value": {
+                "value": "@pipeline().parameters.vacuum_retain_hrs",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "dry_run": {
+              "value": {
+                "value": "@pipeline().parameters.dry_run",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "confirm": {
+              "value": {
+                "value": "@pipeline().parameters.confirm",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "default_lakehouse": {
+              "value": "lakecouncil_housing",
+              "type": "string"
+            }
+          }
+        },
+        "dependsOn": []
+      },
+      {
+        "name": "Maintenance - revenues - valuation_list",
+        "type": "TridentNotebook",
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": true
+        },
+        "typeProperties": {
+          "notebookId": "63ea5b74-eb40-570a-b1ef-08141752f34b",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "domain": {
+              "value": "revenues",
+              "type": "string"
+            },
+            "system": {
+              "value": "valuation_list",
+              "type": "string"
+            },
+            "environment": {
+              "value": "dev",
+              "type": "string"
+            },
+            "storage_mode": {
+              "value": "catalog",
+              "type": "string"
+            },
+            "telemetry_endpoint": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_endpoint",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "telemetry_key": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_key",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "telemetry_key_vault": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_key_vault",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "telemetry_key_secret": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_key_secret",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "lakehouse_name": {
+              "value": "lakecouncil",
+              "type": "string"
+            },
+            "target_layers": {
+              "value": {
+                "value": "@pipeline().parameters.target_layers",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "vacuum_retain_hrs": {
+              "value": {
+                "value": "@pipeline().parameters.vacuum_retain_hrs",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "dry_run": {
+              "value": {
+                "value": "@pipeline().parameters.dry_run",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "confirm": {
+              "value": {
+                "value": "@pipeline().parameters.confirm",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "default_lakehouse": {
+              "value": "lakecouncil_revenues",
+              "type": "string"
+            }
+          }
+        },
+        "dependsOn": []
+      },
+      {
+        "name": "Maintenance - revenues - benefits",
+        "type": "TridentNotebook",
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": true
+        },
+        "typeProperties": {
+          "notebookId": "63ea5b74-eb40-570a-b1ef-08141752f34b",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "domain": {
+              "value": "revenues",
+              "type": "string"
+            },
+            "system": {
+              "value": "benefits",
+              "type": "string"
+            },
+            "environment": {
+              "value": "dev",
+              "type": "string"
+            },
+            "storage_mode": {
+              "value": "catalog",
+              "type": "string"
+            },
+            "telemetry_endpoint": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_endpoint",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "telemetry_key": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_key",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "telemetry_key_vault": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_key_vault",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "telemetry_key_secret": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_key_secret",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "lakehouse_name": {
+              "value": "lakecouncil",
+              "type": "string"
+            },
+            "target_layers": {
+              "value": {
+                "value": "@pipeline().parameters.target_layers",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "vacuum_retain_hrs": {
+              "value": {
+                "value": "@pipeline().parameters.vacuum_retain_hrs",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "dry_run": {
+              "value": {
+                "value": "@pipeline().parameters.dry_run",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "confirm": {
+              "value": {
+                "value": "@pipeline().parameters.confirm",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "default_lakehouse": {
+              "value": "lakecouncil_revenues",
+              "type": "string"
+            }
+          }
+        },
+        "dependsOn": []
+      },
+      {
+        "name": "Maintenance - revenues - payments",
+        "type": "TridentNotebook",
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": true
+        },
+        "typeProperties": {
+          "notebookId": "63ea5b74-eb40-570a-b1ef-08141752f34b",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "domain": {
+              "value": "revenues",
+              "type": "string"
+            },
+            "system": {
+              "value": "payments",
+              "type": "string"
+            },
+            "environment": {
+              "value": "dev",
+              "type": "string"
+            },
+            "storage_mode": {
+              "value": "catalog",
+              "type": "string"
+            },
+            "telemetry_endpoint": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_endpoint",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "telemetry_key": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_key",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "telemetry_key_vault": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_key_vault",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "telemetry_key_secret": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_key_secret",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "lakehouse_name": {
+              "value": "lakecouncil",
+              "type": "string"
+            },
+            "target_layers": {
+              "value": {
+                "value": "@pipeline().parameters.target_layers",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "vacuum_retain_hrs": {
+              "value": {
+                "value": "@pipeline().parameters.vacuum_retain_hrs",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "dry_run": {
+              "value": {
+                "value": "@pipeline().parameters.dry_run",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "confirm": {
+              "value": {
+                "value": "@pipeline().parameters.confirm",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "default_lakehouse": {
+              "value": "lakecouncil_revenues",
+              "type": "string"
+            }
+          }
+        },
+        "dependsOn": []
+      },
+      {
+        "name": "Maintenance - revenues - council_tax",
+        "type": "TridentNotebook",
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": true
+        },
+        "typeProperties": {
+          "notebookId": "63ea5b74-eb40-570a-b1ef-08141752f34b",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "domain": {
+              "value": "revenues",
+              "type": "string"
+            },
+            "system": {
+              "value": "council_tax",
+              "type": "string"
+            },
+            "environment": {
+              "value": "dev",
+              "type": "string"
+            },
+            "storage_mode": {
+              "value": "catalog",
+              "type": "string"
+            },
+            "telemetry_endpoint": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_endpoint",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "telemetry_key": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_key",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "telemetry_key_vault": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_key_vault",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "telemetry_key_secret": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_key_secret",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "lakehouse_name": {
+              "value": "lakecouncil",
+              "type": "string"
+            },
+            "target_layers": {
+              "value": {
+                "value": "@pipeline().parameters.target_layers",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "vacuum_retain_hrs": {
+              "value": {
+                "value": "@pipeline().parameters.vacuum_retain_hrs",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "dry_run": {
+              "value": {
+                "value": "@pipeline().parameters.dry_run",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "confirm": {
+              "value": {
+                "value": "@pipeline().parameters.confirm",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "default_lakehouse": {
+              "value": "lakecouncil_revenues",
+              "type": "string"
+            }
+          }
+        },
+        "dependsOn": []
+      },
+      {
+        "name": "Maintenance - care - care_providers",
+        "type": "TridentNotebook",
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": true
+        },
+        "typeProperties": {
+          "notebookId": "63ea5b74-eb40-570a-b1ef-08141752f34b",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "domain": {
+              "value": "care",
+              "type": "string"
+            },
+            "system": {
+              "value": "care_providers",
+              "type": "string"
+            },
+            "environment": {
+              "value": "dev",
+              "type": "string"
+            },
+            "storage_mode": {
+              "value": "catalog",
+              "type": "string"
+            },
+            "telemetry_endpoint": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_endpoint",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "telemetry_key": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_key",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "telemetry_key_vault": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_key_vault",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "telemetry_key_secret": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_key_secret",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "lakehouse_name": {
+              "value": "lakecouncil",
+              "type": "string"
+            },
+            "target_layers": {
+              "value": {
+                "value": "@pipeline().parameters.target_layers",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "vacuum_retain_hrs": {
+              "value": {
+                "value": "@pipeline().parameters.vacuum_retain_hrs",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "dry_run": {
+              "value": {
+                "value": "@pipeline().parameters.dry_run",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "confirm": {
+              "value": {
+                "value": "@pipeline().parameters.confirm",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "default_lakehouse": {
+              "value": "lakecouncil_care",
+              "type": "string"
+            }
+          }
+        },
+        "dependsOn": []
+      },
+      {
+        "name": "Maintenance - care - adult_social_care",
+        "type": "TridentNotebook",
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": true
+        },
+        "typeProperties": {
+          "notebookId": "63ea5b74-eb40-570a-b1ef-08141752f34b",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "domain": {
+              "value": "care",
+              "type": "string"
+            },
+            "system": {
+              "value": "adult_social_care",
+              "type": "string"
+            },
+            "environment": {
+              "value": "dev",
+              "type": "string"
+            },
+            "storage_mode": {
+              "value": "catalog",
+              "type": "string"
+            },
+            "telemetry_endpoint": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_endpoint",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "telemetry_key": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_key",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "telemetry_key_vault": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_key_vault",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "telemetry_key_secret": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_key_secret",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "lakehouse_name": {
+              "value": "lakecouncil",
+              "type": "string"
+            },
+            "target_layers": {
+              "value": {
+                "value": "@pipeline().parameters.target_layers",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "vacuum_retain_hrs": {
+              "value": {
+                "value": "@pipeline().parameters.vacuum_retain_hrs",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "dry_run": {
+              "value": {
+                "value": "@pipeline().parameters.dry_run",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "confirm": {
+              "value": {
+                "value": "@pipeline().parameters.confirm",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "default_lakehouse": {
+              "value": "lakecouncil_care",
+              "type": "string"
+            }
+          }
+        },
+        "dependsOn": []
+      },
+      {
+        "name": "Maintenance - environment - waste_collection",
+        "type": "TridentNotebook",
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": true
+        },
+        "typeProperties": {
+          "notebookId": "63ea5b74-eb40-570a-b1ef-08141752f34b",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "domain": {
+              "value": "environment",
+              "type": "string"
+            },
+            "system": {
+              "value": "waste_collection",
+              "type": "string"
+            },
+            "environment": {
+              "value": "dev",
+              "type": "string"
+            },
+            "storage_mode": {
+              "value": "catalog",
+              "type": "string"
+            },
+            "telemetry_endpoint": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_endpoint",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "telemetry_key": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_key",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "telemetry_key_vault": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_key_vault",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "telemetry_key_secret": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_key_secret",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "lakehouse_name": {
+              "value": "lakecouncil",
+              "type": "string"
+            },
+            "target_layers": {
+              "value": {
+                "value": "@pipeline().parameters.target_layers",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "vacuum_retain_hrs": {
+              "value": {
+                "value": "@pipeline().parameters.vacuum_retain_hrs",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "dry_run": {
+              "value": {
+                "value": "@pipeline().parameters.dry_run",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "confirm": {
+              "value": {
+                "value": "@pipeline().parameters.confirm",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "default_lakehouse": {
+              "value": "lakecouncil_environment",
+              "type": "string"
+            }
+          }
+        },
+        "dependsOn": []
+      },
+      {
+        "name": "Maintenance - environment - vehicle_trackers",
+        "type": "TridentNotebook",
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": true
+        },
+        "typeProperties": {
+          "notebookId": "63ea5b74-eb40-570a-b1ef-08141752f34b",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "domain": {
+              "value": "environment",
+              "type": "string"
+            },
+            "system": {
+              "value": "vehicle_trackers",
+              "type": "string"
+            },
+            "environment": {
+              "value": "dev",
+              "type": "string"
+            },
+            "storage_mode": {
+              "value": "catalog",
+              "type": "string"
+            },
+            "telemetry_endpoint": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_endpoint",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "telemetry_key": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_key",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "telemetry_key_vault": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_key_vault",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "telemetry_key_secret": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_key_secret",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "lakehouse_name": {
+              "value": "lakecouncil",
+              "type": "string"
+            },
+            "target_layers": {
+              "value": {
+                "value": "@pipeline().parameters.target_layers",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "vacuum_retain_hrs": {
+              "value": {
+                "value": "@pipeline().parameters.vacuum_retain_hrs",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "dry_run": {
+              "value": {
+                "value": "@pipeline().parameters.dry_run",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "confirm": {
+              "value": {
+                "value": "@pipeline().parameters.confirm",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "default_lakehouse": {
+              "value": "lakecouncil_environment",
+              "type": "string"
+            }
+          }
+        },
+        "dependsOn": []
+      },
+      {
+        "name": "Maintenance - finance - general_ledger",
+        "type": "TridentNotebook",
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": true
+        },
+        "typeProperties": {
+          "notebookId": "63ea5b74-eb40-570a-b1ef-08141752f34b",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "domain": {
+              "value": "finance",
+              "type": "string"
+            },
+            "system": {
+              "value": "general_ledger",
+              "type": "string"
+            },
+            "environment": {
+              "value": "dev",
+              "type": "string"
+            },
+            "storage_mode": {
+              "value": "catalog",
+              "type": "string"
+            },
+            "telemetry_endpoint": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_endpoint",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "telemetry_key": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_key",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "telemetry_key_vault": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_key_vault",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "telemetry_key_secret": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_key_secret",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "lakehouse_name": {
+              "value": "lakecouncil",
+              "type": "string"
+            },
+            "target_layers": {
+              "value": {
+                "value": "@pipeline().parameters.target_layers",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "vacuum_retain_hrs": {
+              "value": {
+                "value": "@pipeline().parameters.vacuum_retain_hrs",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "dry_run": {
+              "value": {
+                "value": "@pipeline().parameters.dry_run",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "confirm": {
+              "value": {
+                "value": "@pipeline().parameters.confirm",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "default_lakehouse": {
+              "value": "lakecouncil_finance",
+              "type": "string"
+            }
+          }
+        },
+        "dependsOn": []
+      },
+      {
+        "name": "Maintenance - finance - open_data",
+        "type": "TridentNotebook",
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": true
+        },
+        "typeProperties": {
+          "notebookId": "63ea5b74-eb40-570a-b1ef-08141752f34b",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "domain": {
+              "value": "finance",
+              "type": "string"
+            },
+            "system": {
+              "value": "open_data",
+              "type": "string"
+            },
+            "environment": {
+              "value": "dev",
+              "type": "string"
+            },
+            "storage_mode": {
+              "value": "catalog",
+              "type": "string"
+            },
+            "telemetry_endpoint": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_endpoint",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "telemetry_key": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_key",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "telemetry_key_vault": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_key_vault",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "telemetry_key_secret": {
+              "value": {
+                "value": "@pipeline().parameters.telemetry_key_secret",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "lakehouse_name": {
+              "value": "lakecouncil",
+              "type": "string"
+            },
+            "target_layers": {
+              "value": {
+                "value": "@pipeline().parameters.target_layers",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "vacuum_retain_hrs": {
+              "value": {
+                "value": "@pipeline().parameters.vacuum_retain_hrs",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "dry_run": {
+              "value": {
+                "value": "@pipeline().parameters.dry_run",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "confirm": {
+              "value": {
+                "value": "@pipeline().parameters.confirm",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "default_lakehouse": {
+              "value": "lakecouncil_finance",
+              "type": "string"
+            }
+          }
+        },
+        "dependsOn": []
+      }
+    ],
+    "parameters": {
+      "telemetry_endpoint": {
+        "type": "string",
+        "defaultValue": ""
+      },
+      "telemetry_key": {
+        "type": "string",
+        "defaultValue": ""
+      },
+      "telemetry_key_vault": {
+        "type": "string",
+        "defaultValue": ""
+      },
+      "telemetry_key_secret": {
+        "type": "string",
+        "defaultValue": ""
+      },
+      "target_layers": {
+        "type": "string",
+        "defaultValue": "bronze,silver,gold"
+      },
+      "vacuum_retain_hrs": {
+        "type": "string",
+        "defaultValue": "168"
+      },
+      "dry_run": {
+        "type": "string",
+        "defaultValue": "true"
+      },
+      "confirm": {
+        "type": "string",
+        "defaultValue": ""
+      }
+    }
+  }
+}

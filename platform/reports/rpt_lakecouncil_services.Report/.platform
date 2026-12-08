@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "rpt_lakecouncil_services"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "11e5df3d-e664-5bd6-bdcf-a508b9e47e8c"
+  }
+}

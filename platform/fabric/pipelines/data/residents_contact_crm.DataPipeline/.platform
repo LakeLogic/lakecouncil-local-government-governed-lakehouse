@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "pl_data_residents_contact_crm"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "8156bd94-b9f6-556a-a566-07c90e98aa4f"
+  }
+}

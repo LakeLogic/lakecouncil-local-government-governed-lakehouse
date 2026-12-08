@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "pl_data_housing_contractor_updates"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d6332c33-1435-5205-b408-fa62eab99333"
+  }
+}

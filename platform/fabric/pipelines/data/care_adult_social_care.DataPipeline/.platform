@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "pl_data_care_adult_social_care"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "9e19bf99-2351-5f1e-a5f9-c068db231c17"
+  }
+}

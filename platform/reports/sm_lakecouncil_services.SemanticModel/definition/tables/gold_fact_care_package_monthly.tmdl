@@ -1,0 +1,70 @@
+/// Adult social care by package and month: hours delivered, hours invoiced and cost. Synthetic data.
+/// From contracts/care/adult_social_care/contracts/gold/gold_fact_care_package_monthly.yaml.
+table gold_fact_care_package_monthly
+	lineageTag: 88f17964-cd28-5847-8241-03add62c9e20
+
+	/// Metric 'Care hours invoiced but not delivered'.
+	measure 'Care Hours Invoiced But Not Delivered' = SUMX(FILTER(gold_fact_care_package_monthly, gold_fact_care_package_monthly[hours_invoiced] > gold_fact_care_package_monthly[hours_delivered]), gold_fact_care_package_monthly[hours_invoiced] - gold_fact_care_package_monthly[hours_delivered])
+		formatString: #,0.0
+
+	/// Metric 'Care cost'.
+	measure 'Care Cost' = SUM(gold_fact_care_package_monthly[cost])
+		formatString: £#,0.00
+
+	/// Hours delivered.
+	measure 'Care Hours Delivered' = SUM(gold_fact_care_package_monthly[hours_delivered])
+		formatString: #,0.0
+
+	/// Hours invoiced.
+	measure 'Care Hours Invoiced' = SUM(gold_fact_care_package_monthly[hours_invoiced])
+		formatString: #,0.0
+
+	/// Care package.
+	column package_ref
+		dataType: string
+		sourceColumn: package_ref
+		summarizeBy: none
+
+	/// Provider.
+	column provider_code
+		dataType: string
+		sourceColumn: provider_code
+		summarizeBy: none
+
+	/// Month (first day).
+	column month_start
+		dataType: dateTime
+		sourceColumn: month_start
+		summarizeBy: none
+		formatString: dd mmm yyyy
+
+	/// Hours delivered.
+	column hours_delivered
+		dataType: decimal
+		sourceColumn: hours_delivered
+		summarizeBy: sum
+		formatString: #,0.0
+
+	/// Hours invoiced.
+	column hours_invoiced
+		dataType: decimal
+		sourceColumn: hours_invoiced
+		summarizeBy: sum
+		formatString: #,0.0
+
+	/// Cost.
+	column cost
+		dataType: decimal
+		sourceColumn: cost
+		summarizeBy: sum
+		formatString: £#,0.00
+
+	partition gold_fact_care_package_monthly = m
+		mode: directQuery
+		source =
+				let
+					Catalog = Sql.Database(FabricSqlEndpoint, LakehousePrefix & "_care"),
+					Table = Catalog{[Schema = "gold", Item = "gold_fact_care_package_monthly"]}[Data],
+					Result = Table.SelectColumns(Table, {"package_ref", "provider_code", "month_start", "hours_delivered", "hours_invoiced", "cost"})
+				in
+					Result

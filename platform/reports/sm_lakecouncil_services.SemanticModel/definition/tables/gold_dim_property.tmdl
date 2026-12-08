@@ -1,0 +1,51 @@
+/// Residential properties, with their ward.
+/// From contracts/places/address_register/contracts/gold/gold_dim_property.yaml.
+table gold_dim_property
+	lineageTag: c0b1e57e-1be7-52e0-82a6-177afff8ee5b
+
+	/// Property.
+	column uprn
+		dataType: string
+		sourceColumn: uprn
+		summarizeBy: none
+
+	/// Street.
+	column street_name
+		dataType: string
+		sourceColumn: street_name
+		summarizeBy: none
+
+	/// Ward.
+	column ward_code
+		dataType: string
+		sourceColumn: ward_code
+		summarizeBy: none
+		isHidden
+
+	/// Postcode.
+	column postcode
+		dataType: string
+		sourceColumn: postcode
+		summarizeBy: none
+
+	/// House, flat and so on.
+	column property_type
+		dataType: string
+		sourceColumn: property_type
+		summarizeBy: none
+
+	/// A council home.
+	column council_owned
+		dataType: boolean
+		sourceColumn: council_owned
+		summarizeBy: none
+
+	partition gold_dim_property = m
+		mode: directQuery
+		source =
+				let
+					Catalog = Sql.Database(FabricSqlEndpoint, LakehousePrefix & "_places"),
+					Table = Catalog{[Schema = "gold", Item = "gold_dim_property"]}[Data],
+					Result = Table.SelectColumns(Table, {"uprn", "street_name", "ward_code", "postcode", "property_type", "council_owned"})
+				in
+					Result

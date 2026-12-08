@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "sm_lakecouncil_services"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "b18e5cda-6031-54f8-8cb6-3e7c35a9bb33"
+  }
+}

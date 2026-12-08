@@ -1,0 +1,54 @@
+/// One row per residential property: occupied, set against the council tax accounts open on it.
+/// From contracts/revenues/council_tax/contracts/gold/gold_property_billing_check.yaml.
+table gold_property_billing_check
+	lineageTag: bc374546-7cc1-5f53-9fb9-5c9987ea9ce1
+
+	/// Properties checked.
+	measure 'Properties' = COUNTROWS(gold_property_billing_check)
+		formatString: #,0
+
+	/// Occupied properties with no council tax account.
+	measure 'Occupied Not Billed' = CALCULATE(COUNTROWS(gold_property_billing_check), gold_property_billing_check[billing_status] = "occupied_not_billed")
+		formatString: #,0
+
+	/// Properties with two accounts open.
+	measure 'Billed Twice' = CALCULATE(COUNTROWS(gold_property_billing_check), gold_property_billing_check[billing_status] = "billed_twice")
+		formatString: #,0
+
+	/// Empty properties with an account open.
+	measure 'Billed But Empty' = CALCULATE(COUNTROWS(gold_property_billing_check), gold_property_billing_check[billing_status] = "billed_but_empty")
+		formatString: #,0
+
+	/// Property.
+	column uprn
+		dataType: string
+		sourceColumn: uprn
+		summarizeBy: none
+
+	/// Someone lives there.
+	column occupied
+		dataType: boolean
+		sourceColumn: occupied
+		summarizeBy: none
+
+	/// Accounts open on the check date.
+	column open_accounts
+		dataType: int64
+		sourceColumn: open_accounts
+		summarizeBy: none
+
+	/// billed_once, occupied_not_billed, billed_twice, billed_but_empty or empty_not_billed.
+	column billing_status
+		dataType: string
+		sourceColumn: billing_status
+		summarizeBy: none
+
+	partition gold_property_billing_check = m
+		mode: directQuery
+		source =
+				let
+					Catalog = Sql.Database(FabricSqlEndpoint, LakehousePrefix & "_revenues"),
+					Table = Catalog{[Schema = "gold", Item = "gold_property_billing_check"]}[Data],
+					Result = Table.SelectColumns(Table, {"uprn", "occupied", "open_accounts", "billing_status"})
+				in
+					Result

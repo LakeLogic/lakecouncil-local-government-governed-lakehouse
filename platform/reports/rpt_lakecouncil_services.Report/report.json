@@ -1,0 +1,395 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/1.0.0/schema.json",
+  "config": "{\"version\": \"5.43\", \"themeCollection\": {\"baseTheme\": {\"name\": \"CY24SU10\"}}, \"settings\": {\"defaultFilterActionIsDataFilter\": true}}",
+  "layoutOptimization": 0,
+  "sections": [
+    {
+      "name": "page00",
+      "displayName": "Services Overview",
+      "width": 1280,
+      "height": 720,
+      "config": "{\"visibility\": 0}",
+      "displayOption": 1,
+      "filters": "[]",
+      "visualContainers": [
+        {
+          "x": 24,
+          "y": 8,
+          "z": 0,
+          "width": 396,
+          "height": 84,
+          "config": "{\"name\": \"p0t\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 8, \"z\": 0, \"width\": 396, \"height\": 84}}], \"singleVisual\": {\"visualType\": \"textbox\", \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Services Overview\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontSize\": \"14pt\"}}]}, {\"textRuns\": [{\"value\": \"LakeCouncil, a fictional local council. Synthetic data, pounds. Ward filters homes (repairs, damp, billing), not council tax accounts or care.\", \"textStyle\": {\"fontSize\": \"10pt\"}}]}]}}]}}}"
+        },
+        {
+          "x": 430,
+          "y": 4,
+          "z": 24,
+          "width": 316,
+          "height": 92,
+          "config": "{\"name\": \"p0fsd\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 430, \"y\": 4, \"z\": 24, \"width\": 316, \"height\": 92}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"gold_dim_date.full_date\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"d\", \"Entity\": \"gold_dim_date\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"d\"}}, \"Property\": \"full_date\"}, \"Name\": \"gold_dim_date.full_date\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Dates'\"}}}}}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Between'\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"date\": [{\"properties\": {\"textSize\": {\"expr\": {\"Literal\": {\"Value\": \"9D\"}}}}}], \"slider\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}"
+        },
+        {
+          "x": 760,
+          "y": 12,
+          "z": 20,
+          "width": 120,
+          "height": 76,
+          "config": "{\"name\": \"p0fs0\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 760, \"y\": 12, \"z\": 20, \"width\": 120, \"height\": 76}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"gold_dim_ward.ward_name\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"w\", \"Entity\": \"gold_dim_ward\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"w\"}}, \"Property\": \"ward_name\"}, \"Name\": \"gold_dim_ward.ward_name\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Ward'\"}}}}}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"items\": [{\"properties\": {\"textSize\": {\"expr\": {\"Literal\": {\"Value\": \"9D\"}}}}}]}}}"
+        },
+        {
+          "x": 888,
+          "y": 12,
+          "z": 21,
+          "width": 120,
+          "height": 76,
+          "config": "{\"name\": \"p0fs1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 888, \"y\": 12, \"z\": 21, \"width\": 120, \"height\": 76}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"gold_fact_ct_account_monthly.band\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"ct\", \"Entity\": \"gold_fact_ct_account_monthly\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"ct\"}}, \"Property\": \"band\"}, \"Name\": \"gold_fact_ct_account_monthly.band\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Band'\"}}}}}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"items\": [{\"properties\": {\"textSize\": {\"expr\": {\"Literal\": {\"Value\": \"9D\"}}}}}]}}}"
+        },
+        {
+          "x": 1016,
+          "y": 12,
+          "z": 22,
+          "width": 120,
+          "height": 76,
+          "config": "{\"name\": \"p0fs2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1016, \"y\": 12, \"z\": 22, \"width\": 120, \"height\": 76}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"gold_dim_provider.provider_name\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"v\", \"Entity\": \"gold_dim_provider\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"v\"}}, \"Property\": \"provider_name\"}, \"Name\": \"gold_dim_provider.provider_name\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Care provider'\"}}}}}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"items\": [{\"properties\": {\"textSize\": {\"expr\": {\"Literal\": {\"Value\": \"9D\"}}}}}]}}}"
+        },
+        {
+          "x": 1144,
+          "y": 12,
+          "z": 23,
+          "width": 120,
+          "height": 76,
+          "config": "{\"name\": \"p0fs3\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1144, \"y\": 12, \"z\": 23, \"width\": 120, \"height\": 76}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"gold_fact_repair_job.priority\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"rj\", \"Entity\": \"gold_fact_repair_job\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"rj\"}}, \"Property\": \"priority\"}, \"Name\": \"gold_fact_repair_job.priority\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Priority'\"}}}}}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"items\": [{\"properties\": {\"textSize\": {\"expr\": {\"Literal\": {\"Value\": \"9D\"}}}}}]}}}"
+        },
+        {
+          "x": 24,
+          "y": 100,
+          "z": 1,
+          "width": 236,
+          "height": 96,
+          "config": "{\"name\": \"p0c0\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 100, \"z\": 1, \"width\": 236, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"gold_fact_ct_account_monthly.Council Tax Collection Rate\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"ct\", \"Entity\": \"gold_fact_ct_account_monthly\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"ct\"}}, \"Property\": \"Council Tax Collection Rate\"}, \"Name\": \"gold_fact_ct_account_monthly.Council Tax Collection Rate\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Council tax collection rate'\"}}}}}]}, \"objects\": {\"labels\": [{\"properties\": {\"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}"
+        },
+        {
+          "x": 270,
+          "y": 100,
+          "z": 2,
+          "width": 236,
+          "height": 96,
+          "config": "{\"name\": \"p0c1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 270, \"y\": 100, \"z\": 2, \"width\": 236, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"gold_fact_repair_job.Repairs Completed On Time Rate\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"rj\", \"Entity\": \"gold_fact_repair_job\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"rj\"}}, \"Property\": \"Repairs Completed On Time Rate\"}, \"Name\": \"gold_fact_repair_job.Repairs Completed On Time Rate\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Repairs completed on time rate'\"}}}}}]}, \"objects\": {\"labels\": [{\"properties\": {\"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}"
+        },
+        {
+          "x": 516,
+          "y": 100,
+          "z": 3,
+          "width": 236,
+          "height": 96,
+          "config": "{\"name\": \"p0c2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 516, \"y\": 100, \"z\": 3, \"width\": 236, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"gold_damp_risk.Homes With Open Damp Cases\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"dr\", \"Entity\": \"gold_damp_risk\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"dr\"}}, \"Property\": \"Homes With Open Damp Cases\"}, \"Name\": \"gold_damp_risk.Homes With Open Damp Cases\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Homes with open damp cases'\"}}}}}]}, \"objects\": {\"labels\": [{\"properties\": {\"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}"
+        },
+        {
+          "x": 762,
+          "y": 100,
+          "z": 4,
+          "width": 236,
+          "height": 96,
+          "config": "{\"name\": \"p0c3\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 762, \"y\": 100, \"z\": 4, \"width\": 236, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"gold_fact_care_package_monthly.Care Hours Invoiced But Not Delivered\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"cp\", \"Entity\": \"gold_fact_care_package_monthly\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"cp\"}}, \"Property\": \"Care Hours Invoiced But Not Delivered\"}, \"Name\": \"gold_fact_care_package_monthly.Care Hours Invoiced But Not Delivered\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Care hours invoiced but not delivered'\"}}}}}]}, \"objects\": {\"labels\": [{\"properties\": {\"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}"
+        },
+        {
+          "x": 1008,
+          "y": 100,
+          "z": 5,
+          "width": 248,
+          "height": 96,
+          "config": "{\"name\": \"p0c4\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1008, \"y\": 100, \"z\": 5, \"width\": 248, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"gold_fact_care_package_monthly.Care Cost\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"cp\", \"Entity\": \"gold_fact_care_package_monthly\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"cp\"}}, \"Property\": \"Care Cost\"}, \"Name\": \"gold_fact_care_package_monthly.Care Cost\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Care cost'\"}}}}}]}, \"objects\": {\"labels\": [{\"properties\": {\"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}"
+        },
+        {
+          "x": 24,
+          "y": 212,
+          "z": 6,
+          "width": 760,
+          "height": 488,
+          "config": "{\"name\": \"p0month\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 212, \"z\": 6, \"width\": 760, \"height\": 488}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"gold_dim_date.year_month\"}], \"Y\": [{\"queryRef\": \"gold_fact_ct_account_monthly.Council Tax Billed\"}, {\"queryRef\": \"gold_fact_ct_account_monthly.Council Tax Collected\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"d\", \"Entity\": \"gold_dim_date\", \"Type\": 0}, {\"Name\": \"ct\", \"Entity\": \"gold_fact_ct_account_monthly\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"d\"}}, \"Property\": \"year_month\"}, \"Name\": \"gold_dim_date.year_month\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"ct\"}}, \"Property\": \"Council Tax Billed\"}, \"Name\": \"gold_fact_ct_account_monthly.Council Tax Billed\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"ct\"}}, \"Property\": \"Council Tax Collected\"}, \"Name\": \"gold_fact_ct_account_monthly.Council Tax Collected\"}], \"OrderBy\": [{\"Direction\": 1, \"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"d\"}}, \"Property\": \"year_month\"}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Council tax billed and collected, by month'\"}}}}}]}, \"objects\": {\"dataPoint\": [{\"properties\": {\"defaultColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#9AA5B1'\"}}}}}}}, {\"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#9AA5B1'\"}}}}}}, \"selector\": {\"metadata\": \"gold_fact_ct_account_monthly.Council Tax Billed\"}}, {\"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#0E7C86'\"}}}}}}, \"selector\": {\"metadata\": \"gold_fact_ct_account_monthly.Council Tax Collected\"}}], \"categoryAxis\": [{\"properties\": {\"showAxisTitle\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}, \"axisType\": {\"expr\": {\"Literal\": {\"Value\": \"'Categorical'\"}}}}}], \"valueAxis\": [{\"properties\": {\"showAxisTitle\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"columnProperties\": {\"gold_fact_ct_account_monthly.Council Tax Billed\": {\"displayName\": \"Billed\"}, \"gold_fact_ct_account_monthly.Council Tax Collected\": {\"displayName\": \"Collected\"}}}}"
+        },
+        {
+          "x": 800,
+          "y": 212,
+          "z": 7,
+          "width": 456,
+          "height": 488,
+          "config": "{\"name\": \"p0prio\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 800, \"y\": 212, \"z\": 7, \"width\": 456, \"height\": 488}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"gold_fact_repair_job.priority\"}], \"Y\": [{\"queryRef\": \"gold_fact_repair_job.Repairs Completed On Time\"}, {\"queryRef\": \"gold_fact_repair_job.Repairs Late\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"rj\", \"Entity\": \"gold_fact_repair_job\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"rj\"}}, \"Property\": \"priority\"}, \"Name\": \"gold_fact_repair_job.priority\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"rj\"}}, \"Property\": \"Repairs Completed On Time\"}, \"Name\": \"gold_fact_repair_job.Repairs Completed On Time\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"rj\"}}, \"Property\": \"Repairs Late\"}, \"Name\": \"gold_fact_repair_job.Repairs Late\"}], \"OrderBy\": [{\"Direction\": 1, \"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"rj\"}}, \"Property\": \"priority\"}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Repairs completed, on time and late, by priority'\"}}}}}]}, \"objects\": {\"dataPoint\": [{\"properties\": {\"defaultColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#0E7C86'\"}}}}}}}, {\"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#0E7C86'\"}}}}}}, \"selector\": {\"metadata\": \"gold_fact_repair_job.Repairs Completed On Time\"}}, {\"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#D98E04'\"}}}}}}, \"selector\": {\"metadata\": \"gold_fact_repair_job.Repairs Late\"}}], \"categoryAxis\": [{\"properties\": {\"showAxisTitle\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"valueAxis\": [{\"properties\": {\"showAxisTitle\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"columnProperties\": {\"gold_fact_repair_job.Repairs Completed On Time\": {\"displayName\": \"On time\"}, \"gold_fact_repair_job.Repairs Late\": {\"displayName\": \"Late\"}}}}"
+        }
+      ]
+    },
+    {
+      "name": "page01",
+      "displayName": "Homes & Wards",
+      "width": 1280,
+      "height": 720,
+      "config": "{\"visibility\": 0}",
+      "displayOption": 1,
+      "filters": "[]",
+      "visualContainers": [
+        {
+          "x": 24,
+          "y": 8,
+          "z": 0,
+          "width": 396,
+          "height": 112,
+          "config": "{\"name\": \"p1t\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 8, \"z\": 0, \"width\": 396, \"height\": 112}}], \"singleVisual\": {\"visualType\": \"textbox\", \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Homes & Wards\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontSize\": \"14pt\"}}]}, {\"textRuns\": [{\"value\": \"Council homes by ward and street: repairs against target, damp, and billing. Contractors are measured on effective hours, after any pause the tenant agreed.\", \"textStyle\": {\"fontSize\": \"10pt\"}}]}]}}]}}}"
+        },
+        {
+          "x": 430,
+          "y": 4,
+          "z": 24,
+          "width": 316,
+          "height": 92,
+          "config": "{\"name\": \"p1fsd\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 430, \"y\": 4, \"z\": 24, \"width\": 316, \"height\": 92}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"gold_dim_date.full_date\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"d\", \"Entity\": \"gold_dim_date\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"d\"}}, \"Property\": \"full_date\"}, \"Name\": \"gold_dim_date.full_date\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Dates'\"}}}}}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Between'\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"date\": [{\"properties\": {\"textSize\": {\"expr\": {\"Literal\": {\"Value\": \"9D\"}}}}}], \"slider\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}"
+        },
+        {
+          "x": 760,
+          "y": 12,
+          "z": 20,
+          "width": 120,
+          "height": 76,
+          "config": "{\"name\": \"p1fs0\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 760, \"y\": 12, \"z\": 20, \"width\": 120, \"height\": 76}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"gold_dim_ward.ward_name\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"w\", \"Entity\": \"gold_dim_ward\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"w\"}}, \"Property\": \"ward_name\"}, \"Name\": \"gold_dim_ward.ward_name\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Ward'\"}}}}}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"items\": [{\"properties\": {\"textSize\": {\"expr\": {\"Literal\": {\"Value\": \"9D\"}}}}}]}}}"
+        },
+        {
+          "x": 888,
+          "y": 12,
+          "z": 21,
+          "width": 120,
+          "height": 76,
+          "config": "{\"name\": \"p1fs1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 888, \"y\": 12, \"z\": 21, \"width\": 120, \"height\": 76}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"gold_dim_contractor.contractor_name\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"k\", \"Entity\": \"gold_dim_contractor\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"k\"}}, \"Property\": \"contractor_name\"}, \"Name\": \"gold_dim_contractor.contractor_name\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Contractor'\"}}}}}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"items\": [{\"properties\": {\"textSize\": {\"expr\": {\"Literal\": {\"Value\": \"9D\"}}}}}]}}}"
+        },
+        {
+          "x": 1016,
+          "y": 12,
+          "z": 22,
+          "width": 120,
+          "height": 76,
+          "config": "{\"name\": \"p1fs2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1016, \"y\": 12, \"z\": 22, \"width\": 120, \"height\": 76}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"gold_fact_repair_job.priority\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"rj\", \"Entity\": \"gold_fact_repair_job\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"rj\"}}, \"Property\": \"priority\"}, \"Name\": \"gold_fact_repair_job.priority\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Priority'\"}}}}}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"items\": [{\"properties\": {\"textSize\": {\"expr\": {\"Literal\": {\"Value\": \"9D\"}}}}}]}}}"
+        },
+        {
+          "x": 24,
+          "y": 128,
+          "z": 1,
+          "width": 760,
+          "height": 572,
+          "config": "{\"name\": \"p1mx\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 128, \"z\": 1, \"width\": 760, \"height\": 572}}], \"singleVisual\": {\"visualType\": \"pivotTable\", \"projections\": {\"Rows\": [{\"queryRef\": \"gold_dim_ward.ward_name\"}, {\"queryRef\": \"gold_dim_property.street_name\"}], \"Values\": [{\"queryRef\": \"gold_fact_repair_job.Repairs Reported\"}, {\"queryRef\": \"gold_fact_repair_job.Repairs Completed\"}, {\"queryRef\": \"gold_fact_repair_job.Repairs Completed On Time Rate\"}, {\"queryRef\": \"gold_fact_repair_job.Average Repair Hours\"}, {\"queryRef\": \"gold_damp_risk.Homes With Open Damp Cases\"}, {\"queryRef\": \"gold_property_billing_check.Occupied Not Billed\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"w\", \"Entity\": \"gold_dim_ward\", \"Type\": 0}, {\"Name\": \"p\", \"Entity\": \"gold_dim_property\", \"Type\": 0}, {\"Name\": \"rj\", \"Entity\": \"gold_fact_repair_job\", \"Type\": 0}, {\"Name\": \"dr\", \"Entity\": \"gold_damp_risk\", \"Type\": 0}, {\"Name\": \"bc\", \"Entity\": \"gold_property_billing_check\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"w\"}}, \"Property\": \"ward_name\"}, \"Name\": \"gold_dim_ward.ward_name\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"p\"}}, \"Property\": \"street_name\"}, \"Name\": \"gold_dim_property.street_name\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"rj\"}}, \"Property\": \"Repairs Reported\"}, \"Name\": \"gold_fact_repair_job.Repairs Reported\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"rj\"}}, \"Property\": \"Repairs Completed\"}, \"Name\": \"gold_fact_repair_job.Repairs Completed\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"rj\"}}, \"Property\": \"Repairs Completed On Time Rate\"}, \"Name\": \"gold_fact_repair_job.Repairs Completed On Time Rate\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"rj\"}}, \"Property\": \"Average Repair Hours\"}, \"Name\": \"gold_fact_repair_job.Average Repair Hours\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"dr\"}}, \"Property\": \"Homes With Open Damp Cases\"}, \"Name\": \"gold_damp_risk.Homes With Open Damp Cases\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"bc\"}}, \"Property\": \"Occupied Not Billed\"}, \"Name\": \"gold_property_billing_check.Occupied Not Billed\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Repairs, damp and billing by ward and street'\"}}}}}]}, \"columnProperties\": {\"gold_fact_repair_job.Repairs Reported\": {\"displayName\": \"Reported\"}, \"gold_fact_repair_job.Repairs Completed\": {\"displayName\": \"Completed\"}, \"gold_fact_repair_job.Repairs Completed On Time Rate\": {\"displayName\": \"On time rate\"}, \"gold_fact_repair_job.Average Repair Hours\": {\"displayName\": \"Avg hours\"}, \"gold_damp_risk.Homes With Open Damp Cases\": {\"displayName\": \"Open damp\"}, \"gold_property_billing_check.Occupied Not Billed\": {\"displayName\": \"Not billed\"}}}}"
+        },
+        {
+          "x": 800,
+          "y": 128,
+          "z": 2,
+          "width": 456,
+          "height": 276,
+          "config": "{\"name\": \"p1con\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 800, \"y\": 128, \"z\": 2, \"width\": 456, \"height\": 276}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"gold_dim_contractor.contractor_name\"}], \"Y\": [{\"queryRef\": \"gold_fact_repair_job.Repairs Completed On Time Rate\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"k\", \"Entity\": \"gold_dim_contractor\", \"Type\": 0}, {\"Name\": \"rj\", \"Entity\": \"gold_fact_repair_job\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"k\"}}, \"Property\": \"contractor_name\"}, \"Name\": \"gold_dim_contractor.contractor_name\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"rj\"}}, \"Property\": \"Repairs Completed On Time Rate\"}, \"Name\": \"gold_fact_repair_job.Repairs Completed On Time Rate\"}], \"OrderBy\": [{\"Direction\": 1, \"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"k\"}}, \"Property\": \"contractor_name\"}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Repairs completed on time rate, by contractor'\"}}}}}]}, \"objects\": {\"dataPoint\": [{\"properties\": {\"defaultColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#0E7C86'\"}}}}}}}, {\"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#0E7C86'\"}}}}}}, \"selector\": {\"metadata\": \"gold_fact_repair_job.Repairs Completed On Time Rate\"}}], \"categoryAxis\": [{\"properties\": {\"showAxisTitle\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"valueAxis\": [{\"properties\": {\"showAxisTitle\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}"
+        },
+        {
+          "x": 800,
+          "y": 414,
+          "z": 3,
+          "width": 456,
+          "height": 286,
+          "config": "{\"name\": \"p1damp\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 800, \"y\": 414, \"z\": 3, \"width\": 456, \"height\": 286}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"gold_damp_risk.risk_status\"}], \"Y\": [{\"queryRef\": \"gold_damp_risk.Homes Monitored\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"dr\", \"Entity\": \"gold_damp_risk\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"dr\"}}, \"Property\": \"risk_status\"}, \"Name\": \"gold_damp_risk.risk_status\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"dr\"}}, \"Property\": \"Homes Monitored\"}, \"Name\": \"gold_damp_risk.Homes Monitored\"}], \"OrderBy\": [{\"Direction\": 1, \"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"dr\"}}, \"Property\": \"risk_status\"}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Monitored homes by damp status'\"}}}}}]}, \"objects\": {\"dataPoint\": [{\"properties\": {\"defaultColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#9AA5B1'\"}}}}}}}, {\"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#9AA5B1'\"}}}}}}, \"selector\": {\"metadata\": \"gold_damp_risk.Homes Monitored\"}}], \"categoryAxis\": [{\"properties\": {\"showAxisTitle\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}, \"axisType\": {\"expr\": {\"Literal\": {\"Value\": \"'Categorical'\"}}}}}], \"valueAxis\": [{\"properties\": {\"showAxisTitle\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}"
+        }
+      ]
+    },
+    {
+      "name": "page02",
+      "displayName": "Exceptions",
+      "width": 1280,
+      "height": 720,
+      "config": "{\"visibility\": 0}",
+      "displayOption": 1,
+      "filters": "[]",
+      "visualContainers": [
+        {
+          "x": 24,
+          "y": 8,
+          "z": 0,
+          "width": 396,
+          "height": 84,
+          "config": "{\"name\": \"p2t\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 8, \"z\": 0, \"width\": 396, \"height\": 84}}], \"singleVisual\": {\"visualType\": \"textbox\", \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Exceptions\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontSize\": \"14pt\"}}]}, {\"textRuns\": [{\"value\": \"Each card is a check that found a problem. The table lists repairs, late ones first; the other two break the care and billing checks down.\", \"textStyle\": {\"fontSize\": \"10pt\"}}]}]}}]}}}"
+        },
+        {
+          "x": 430,
+          "y": 4,
+          "z": 24,
+          "width": 316,
+          "height": 92,
+          "config": "{\"name\": \"p2fsd\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 430, \"y\": 4, \"z\": 24, \"width\": 316, \"height\": 92}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"gold_dim_date.full_date\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"d\", \"Entity\": \"gold_dim_date\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"d\"}}, \"Property\": \"full_date\"}, \"Name\": \"gold_dim_date.full_date\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Dates'\"}}}}}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Between'\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"date\": [{\"properties\": {\"textSize\": {\"expr\": {\"Literal\": {\"Value\": \"9D\"}}}}}], \"slider\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}"
+        },
+        {
+          "x": 760,
+          "y": 12,
+          "z": 20,
+          "width": 120,
+          "height": 76,
+          "config": "{\"name\": \"p2fs0\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 760, \"y\": 12, \"z\": 20, \"width\": 120, \"height\": 76}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"gold_dim_ward.ward_name\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"w\", \"Entity\": \"gold_dim_ward\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"w\"}}, \"Property\": \"ward_name\"}, \"Name\": \"gold_dim_ward.ward_name\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Ward'\"}}}}}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"items\": [{\"properties\": {\"textSize\": {\"expr\": {\"Literal\": {\"Value\": \"9D\"}}}}}]}}}"
+        },
+        {
+          "x": 888,
+          "y": 12,
+          "z": 21,
+          "width": 120,
+          "height": 76,
+          "config": "{\"name\": \"p2fs1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 888, \"y\": 12, \"z\": 21, \"width\": 120, \"height\": 76}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"gold_dim_contractor.contractor_name\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"k\", \"Entity\": \"gold_dim_contractor\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"k\"}}, \"Property\": \"contractor_name\"}, \"Name\": \"gold_dim_contractor.contractor_name\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Contractor'\"}}}}}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"items\": [{\"properties\": {\"textSize\": {\"expr\": {\"Literal\": {\"Value\": \"9D\"}}}}}]}}}"
+        },
+        {
+          "x": 1016,
+          "y": 12,
+          "z": 22,
+          "width": 120,
+          "height": 76,
+          "config": "{\"name\": \"p2fs2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1016, \"y\": 12, \"z\": 22, \"width\": 120, \"height\": 76}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"gold_dim_provider.provider_name\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"v\", \"Entity\": \"gold_dim_provider\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"v\"}}, \"Property\": \"provider_name\"}, \"Name\": \"gold_dim_provider.provider_name\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Care provider'\"}}}}}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"items\": [{\"properties\": {\"textSize\": {\"expr\": {\"Literal\": {\"Value\": \"9D\"}}}}}]}}}"
+        },
+        {
+          "x": 24,
+          "y": 100,
+          "z": 1,
+          "width": 236,
+          "height": 96,
+          "config": "{\"name\": \"p2c0\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 100, \"z\": 1, \"width\": 236, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"gold_property_billing_check.Occupied Not Billed\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"bc\", \"Entity\": \"gold_property_billing_check\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"bc\"}}, \"Property\": \"Occupied Not Billed\"}, \"Name\": \"gold_property_billing_check.Occupied Not Billed\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Occupied homes with no account'\"}}}}}]}, \"objects\": {\"labels\": [{\"properties\": {\"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}"
+        },
+        {
+          "x": 270,
+          "y": 100,
+          "z": 2,
+          "width": 236,
+          "height": 96,
+          "config": "{\"name\": \"p2c1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 270, \"y\": 100, \"z\": 2, \"width\": 236, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"gold_property_billing_check.Billed Twice\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"bc\", \"Entity\": \"gold_property_billing_check\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"bc\"}}, \"Property\": \"Billed Twice\"}, \"Name\": \"gold_property_billing_check.Billed Twice\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Homes with two accounts open'\"}}}}}]}, \"objects\": {\"labels\": [{\"properties\": {\"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}"
+        },
+        {
+          "x": 516,
+          "y": 100,
+          "z": 3,
+          "width": 236,
+          "height": 96,
+          "config": "{\"name\": \"p2c2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 516, \"y\": 100, \"z\": 3, \"width\": 236, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"gold_fact_repair_job.Completed Without Contractor Update\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"rj\", \"Entity\": \"gold_fact_repair_job\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"rj\"}}, \"Property\": \"Completed Without Contractor Update\"}, \"Name\": \"gold_fact_repair_job.Completed Without Contractor Update\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Repairs closed with no contractor update'\"}}}}}]}, \"objects\": {\"labels\": [{\"properties\": {\"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}"
+        },
+        {
+          "x": 762,
+          "y": 100,
+          "z": 4,
+          "width": 236,
+          "height": 96,
+          "config": "{\"name\": \"p2c3\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 762, \"y\": 100, \"z\": 4, \"width\": 236, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"gold_care_invoice_check.Invoiced After Package Ended\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"ci\", \"Entity\": \"gold_care_invoice_check\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"ci\"}}, \"Property\": \"Invoiced After Package Ended\"}, \"Name\": \"gold_care_invoice_check.Invoiced After Package Ended\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Care invoiced after the package ended'\"}}}}}]}, \"objects\": {\"labels\": [{\"properties\": {\"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}"
+        },
+        {
+          "x": 1008,
+          "y": 100,
+          "z": 5,
+          "width": 248,
+          "height": 96,
+          "config": "{\"name\": \"p2c4\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1008, \"y\": 100, \"z\": 5, \"width\": 248, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"gold_damp_risk.Humid Homes With No Case\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"dr\", \"Entity\": \"gold_damp_risk\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"dr\"}}, \"Property\": \"Humid Homes With No Case\"}, \"Name\": \"gold_damp_risk.Humid Homes With No Case\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Humid homes with no damp case'\"}}}}}]}, \"objects\": {\"labels\": [{\"properties\": {\"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}"
+        },
+        {
+          "x": 24,
+          "y": 212,
+          "z": 6,
+          "width": 760,
+          "height": 488,
+          "config": "{\"name\": \"p2tbl\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 212, \"z\": 6, \"width\": 760, \"height\": 488}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"gold_fact_repair_job.job_ref\"}, {\"queryRef\": \"gold_fact_repair_job.priority\"}, {\"queryRef\": \"gold_dim_contractor.contractor_name\"}, {\"queryRef\": \"gold_fact_repair_job.target_hours\"}, {\"queryRef\": \"gold_fact_repair_job.effective_hours\"}, {\"queryRef\": \"gold_fact_repair_job.completed_on_time\"}, {\"queryRef\": \"gold_fact_repair_job.has_contractor_completion\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"rj\", \"Entity\": \"gold_fact_repair_job\", \"Type\": 0}, {\"Name\": \"k\", \"Entity\": \"gold_dim_contractor\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"rj\"}}, \"Property\": \"job_ref\"}, \"Name\": \"gold_fact_repair_job.job_ref\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"rj\"}}, \"Property\": \"priority\"}, \"Name\": \"gold_fact_repair_job.priority\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"k\"}}, \"Property\": \"contractor_name\"}, \"Name\": \"gold_dim_contractor.contractor_name\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"rj\"}}, \"Property\": \"target_hours\"}, \"Name\": \"gold_fact_repair_job.target_hours\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"rj\"}}, \"Property\": \"effective_hours\"}, \"Name\": \"gold_fact_repair_job.effective_hours\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"rj\"}}, \"Property\": \"completed_on_time\"}, \"Name\": \"gold_fact_repair_job.completed_on_time\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"rj\"}}, \"Property\": \"has_contractor_completion\"}, \"Name\": \"gold_fact_repair_job.has_contractor_completion\"}], \"OrderBy\": [{\"Direction\": 1, \"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"rj\"}}, \"Property\": \"completed_on_time\"}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Repairs, late first'\"}}}}}]}, \"columnProperties\": {\"gold_fact_repair_job.job_ref\": {\"displayName\": \"Job\"}, \"gold_fact_repair_job.priority\": {\"displayName\": \"Priority\"}, \"gold_dim_contractor.contractor_name\": {\"displayName\": \"Contractor\"}, \"gold_fact_repair_job.target_hours\": {\"displayName\": \"Target h\"}, \"gold_fact_repair_job.effective_hours\": {\"displayName\": \"Hours\"}, \"gold_fact_repair_job.completed_on_time\": {\"displayName\": \"On time\"}, \"gold_fact_repair_job.has_contractor_completion\": {\"displayName\": \"Contractor update\"}}}}"
+        },
+        {
+          "x": 800,
+          "y": 212,
+          "z": 7,
+          "width": 456,
+          "height": 236,
+          "config": "{\"name\": \"p2prov\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 800, \"y\": 212, \"z\": 7, \"width\": 456, \"height\": 236}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"gold_dim_provider.provider_name\"}], \"Y\": [{\"queryRef\": \"gold_care_invoice_check.Invoice Lines Flagged\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"v\", \"Entity\": \"gold_dim_provider\", \"Type\": 0}, {\"Name\": \"ci\", \"Entity\": \"gold_care_invoice_check\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"v\"}}, \"Property\": \"provider_name\"}, \"Name\": \"gold_dim_provider.provider_name\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"ci\"}}, \"Property\": \"Invoice Lines Flagged\"}, \"Name\": \"gold_care_invoice_check.Invoice Lines Flagged\"}], \"OrderBy\": [{\"Direction\": 1, \"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"v\"}}, \"Property\": \"provider_name\"}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Care invoice lines flagged, by provider'\"}}}}}]}, \"objects\": {\"dataPoint\": [{\"properties\": {\"defaultColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#D98E04'\"}}}}}}}, {\"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#D98E04'\"}}}}}}, \"selector\": {\"metadata\": \"gold_care_invoice_check.Invoice Lines Flagged\"}}], \"categoryAxis\": [{\"properties\": {\"showAxisTitle\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"valueAxis\": [{\"properties\": {\"showAxisTitle\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}"
+        },
+        {
+          "x": 800,
+          "y": 458,
+          "z": 8,
+          "width": 456,
+          "height": 242,
+          "config": "{\"name\": \"p2bill\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 800, \"y\": 458, \"z\": 8, \"width\": 456, \"height\": 242}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"gold_property_billing_check.billing_status\"}, {\"queryRef\": \"gold_property_billing_check.Properties\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"bc\", \"Entity\": \"gold_property_billing_check\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"bc\"}}, \"Property\": \"billing_status\"}, \"Name\": \"gold_property_billing_check.billing_status\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"bc\"}}, \"Property\": \"Properties\"}, \"Name\": \"gold_property_billing_check.Properties\"}], \"OrderBy\": [{\"Direction\": 1, \"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"bc\"}}, \"Property\": \"billing_status\"}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Properties by billing status'\"}}}}}]}, \"columnProperties\": {\"gold_property_billing_check.billing_status\": {\"displayName\": \"Billing status\"}}}}"
+        }
+      ]
+    },
+    {
+      "name": "page03",
+      "displayName": "Council Tax Reconciliation",
+      "width": 1280,
+      "height": 720,
+      "config": "{\"visibility\": 0}",
+      "displayOption": 1,
+      "filters": "[]",
+      "visualContainers": [
+        {
+          "x": 24,
+          "y": 8,
+          "z": 0,
+          "width": 396,
+          "height": 84,
+          "config": "{\"name\": \"p3t\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 8, \"z\": 0, \"width\": 396, \"height\": 84}}], \"singleVisual\": {\"visualType\": \"textbox\", \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Council Tax Reconciliation\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontSize\": \"14pt\"}}]}, {\"textRuns\": [{\"value\": \"Billed less collected, band by band: the bars add up to the uncollected total. Net of discounts.\", \"textStyle\": {\"fontSize\": \"10pt\"}}]}]}}]}}}"
+        },
+        {
+          "x": 430,
+          "y": 4,
+          "z": 24,
+          "width": 316,
+          "height": 92,
+          "config": "{\"name\": \"p3fsd\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 430, \"y\": 4, \"z\": 24, \"width\": 316, \"height\": 92}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"gold_dim_date.full_date\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"d\", \"Entity\": \"gold_dim_date\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"d\"}}, \"Property\": \"full_date\"}, \"Name\": \"gold_dim_date.full_date\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Dates'\"}}}}}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Between'\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"date\": [{\"properties\": {\"textSize\": {\"expr\": {\"Literal\": {\"Value\": \"9D\"}}}}}], \"slider\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}"
+        },
+        {
+          "x": 760,
+          "y": 12,
+          "z": 20,
+          "width": 120,
+          "height": 76,
+          "config": "{\"name\": \"p3fs0\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 760, \"y\": 12, \"z\": 20, \"width\": 120, \"height\": 76}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"gold_fact_ct_account_monthly.band\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"ct\", \"Entity\": \"gold_fact_ct_account_monthly\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"ct\"}}, \"Property\": \"band\"}, \"Name\": \"gold_fact_ct_account_monthly.band\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Band'\"}}}}}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"items\": [{\"properties\": {\"textSize\": {\"expr\": {\"Literal\": {\"Value\": \"9D\"}}}}}]}}}"
+        },
+        {
+          "x": 24,
+          "y": 100,
+          "z": 1,
+          "width": 300,
+          "height": 96,
+          "config": "{\"name\": \"p3c0\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 100, \"z\": 1, \"width\": 300, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"gold_fact_ct_account_monthly.Council Tax Billed\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"ct\", \"Entity\": \"gold_fact_ct_account_monthly\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"ct\"}}, \"Property\": \"Council Tax Billed\"}, \"Name\": \"gold_fact_ct_account_monthly.Council Tax Billed\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Council tax billed'\"}}}}}]}, \"objects\": {\"labels\": [{\"properties\": {\"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}"
+        },
+        {
+          "x": 340,
+          "y": 100,
+          "z": 2,
+          "width": 300,
+          "height": 96,
+          "config": "{\"name\": \"p3c1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 340, \"y\": 100, \"z\": 2, \"width\": 300, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"gold_fact_ct_account_monthly.Council Tax Collected\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"ct\", \"Entity\": \"gold_fact_ct_account_monthly\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"ct\"}}, \"Property\": \"Council Tax Collected\"}, \"Name\": \"gold_fact_ct_account_monthly.Council Tax Collected\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Council tax collected'\"}}}}}]}, \"objects\": {\"labels\": [{\"properties\": {\"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}"
+        },
+        {
+          "x": 656,
+          "y": 100,
+          "z": 3,
+          "width": 300,
+          "height": 96,
+          "config": "{\"name\": \"p3c2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 656, \"y\": 100, \"z\": 3, \"width\": 300, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"gold_fact_ct_account_monthly.Council Tax Uncollected\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"ct\", \"Entity\": \"gold_fact_ct_account_monthly\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"ct\"}}, \"Property\": \"Council Tax Uncollected\"}, \"Name\": \"gold_fact_ct_account_monthly.Council Tax Uncollected\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Uncollected'\"}}}}}]}, \"objects\": {\"labels\": [{\"properties\": {\"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}"
+        },
+        {
+          "x": 972,
+          "y": 100,
+          "z": 4,
+          "width": 284,
+          "height": 96,
+          "config": "{\"name\": \"p3c3\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 972, \"y\": 100, \"z\": 4, \"width\": 284, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"gold_fact_ct_account_monthly.Council Tax Collection Rate\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"ct\", \"Entity\": \"gold_fact_ct_account_monthly\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"ct\"}}, \"Property\": \"Council Tax Collection Rate\"}, \"Name\": \"gold_fact_ct_account_monthly.Council Tax Collection Rate\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Council tax collection rate'\"}}}}}]}, \"objects\": {\"labels\": [{\"properties\": {\"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}"
+        },
+        {
+          "x": 24,
+          "y": 212,
+          "z": 5,
+          "width": 560,
+          "height": 488,
+          "config": "{\"name\": \"p3wf\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 212, \"z\": 5, \"width\": 560, \"height\": 488}}], \"singleVisual\": {\"visualType\": \"waterfallChart\", \"projections\": {\"Category\": [{\"queryRef\": \"gold_fact_ct_account_monthly.band\"}], \"Y\": [{\"queryRef\": \"gold_fact_ct_account_monthly.Council Tax Uncollected\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"ct\", \"Entity\": \"gold_fact_ct_account_monthly\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"ct\"}}, \"Property\": \"band\"}, \"Name\": \"gold_fact_ct_account_monthly.band\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"ct\"}}, \"Property\": \"Council Tax Uncollected\"}, \"Name\": \"gold_fact_ct_account_monthly.Council Tax Uncollected\"}], \"OrderBy\": [{\"Direction\": 1, \"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"ct\"}}, \"Property\": \"band\"}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Uncollected council tax, band by band'\"}}}}}]}, \"objects\": {\"labels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}}}], \"categoryAxis\": [{\"properties\": {\"showAxisTitle\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"valueAxis\": [{\"properties\": {\"showAxisTitle\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}"
+        },
+        {
+          "x": 600,
+          "y": 212,
+          "z": 6,
+          "width": 656,
+          "height": 488,
+          "config": "{\"name\": \"p3mx\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 600, \"y\": 212, \"z\": 6, \"width\": 656, \"height\": 488}}], \"singleVisual\": {\"visualType\": \"pivotTable\", \"projections\": {\"Rows\": [{\"queryRef\": \"gold_fact_ct_account_monthly.band\"}], \"Values\": [{\"queryRef\": \"gold_fact_ct_account_monthly.Council Tax Accounts\"}, {\"queryRef\": \"gold_fact_ct_account_monthly.Council Tax Billed\"}, {\"queryRef\": \"gold_fact_ct_account_monthly.Council Tax Collected\"}, {\"queryRef\": \"gold_fact_ct_account_monthly.Council Tax Uncollected\"}, {\"queryRef\": \"gold_fact_ct_account_monthly.Council Tax Collection Rate\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"ct\", \"Entity\": \"gold_fact_ct_account_monthly\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"ct\"}}, \"Property\": \"band\"}, \"Name\": \"gold_fact_ct_account_monthly.band\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"ct\"}}, \"Property\": \"Council Tax Accounts\"}, \"Name\": \"gold_fact_ct_account_monthly.Council Tax Accounts\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"ct\"}}, \"Property\": \"Council Tax Billed\"}, \"Name\": \"gold_fact_ct_account_monthly.Council Tax Billed\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"ct\"}}, \"Property\": \"Council Tax Collected\"}, \"Name\": \"gold_fact_ct_account_monthly.Council Tax Collected\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"ct\"}}, \"Property\": \"Council Tax Uncollected\"}, \"Name\": \"gold_fact_ct_account_monthly.Council Tax Uncollected\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"ct\"}}, \"Property\": \"Council Tax Collection Rate\"}, \"Name\": \"gold_fact_ct_account_monthly.Council Tax Collection Rate\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Billed and collected by band'\"}}}}}]}, \"columnProperties\": {\"gold_fact_ct_account_monthly.Council Tax Accounts\": {\"displayName\": \"Accounts\"}, \"gold_fact_ct_account_monthly.Council Tax Billed\": {\"displayName\": \"Billed\"}, \"gold_fact_ct_account_monthly.Council Tax Collected\": {\"displayName\": \"Collected\"}, \"gold_fact_ct_account_monthly.Council Tax Uncollected\": {\"displayName\": \"Uncollected\"}, \"gold_fact_ct_account_monthly.Council Tax Collection Rate\": {\"displayName\": \"Rate\"}}}}"
+        }
+      ]
+    }
+  ]
+}

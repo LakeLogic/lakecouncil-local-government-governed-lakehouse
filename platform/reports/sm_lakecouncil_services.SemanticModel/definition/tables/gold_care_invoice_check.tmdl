@@ -1,0 +1,71 @@
+/// One row per provider visit or shift: invoiced against delivered, and whether the package was live that day.
+/// From contracts/care/adult_social_care/contracts/gold/gold_care_invoice_check.yaml.
+table gold_care_invoice_check
+	lineageTag: 43f22c49-e302-5eb8-abb9-92b1f2b6a648
+
+	/// Visits and shifts invoiced.
+	measure 'Invoice Lines' = COUNTROWS(gold_care_invoice_check)
+		formatString: #,0
+
+	/// Lines invoiced after the package ended, or for more hours than delivered.
+	measure 'Invoice Lines Flagged' = CALCULATE(COUNTROWS(gold_care_invoice_check), gold_care_invoice_check[reason] <> "ok")
+		formatString: #,0
+
+	/// Lines dated after the package ended.
+	measure 'Invoiced After Package Ended' = CALCULATE(COUNTROWS(gold_care_invoice_check), gold_care_invoice_check[reason] = "package_ended")
+		formatString: #,0
+
+	/// Visit or shift.
+	column line_ref
+		dataType: string
+		sourceColumn: line_ref
+		summarizeBy: none
+
+	/// Provider.
+	column provider_code
+		dataType: string
+		sourceColumn: provider_code
+		summarizeBy: none
+
+	/// Package.
+	column package_ref
+		dataType: string
+		sourceColumn: package_ref
+		summarizeBy: none
+
+	/// Date.
+	column visit_date
+		dataType: dateTime
+		sourceColumn: visit_date
+		summarizeBy: none
+		formatString: dd mmm yyyy
+
+	/// Delivered.
+	column hours_delivered
+		dataType: decimal
+		sourceColumn: hours_delivered
+		summarizeBy: sum
+		formatString: #,0.0
+
+	/// Invoiced.
+	column hours_invoiced
+		dataType: decimal
+		sourceColumn: hours_invoiced
+		summarizeBy: sum
+		formatString: #,0.0
+
+	/// ok, package_ended or invoiced_more_than_delivered.
+	column reason
+		dataType: string
+		sourceColumn: reason
+		summarizeBy: none
+
+	partition gold_care_invoice_check = m
+		mode: directQuery
+		source =
+				let
+					Catalog = Sql.Database(FabricSqlEndpoint, LakehousePrefix & "_care"),
+					Table = Catalog{[Schema = "gold", Item = "gold_care_invoice_check"]}[Data],
+					Result = Table.SelectColumns(Table, {"line_ref", "provider_code", "package_ref", "visit_date", "hours_delivered", "hours_invoiced", "reason"})
+				in
+					Result

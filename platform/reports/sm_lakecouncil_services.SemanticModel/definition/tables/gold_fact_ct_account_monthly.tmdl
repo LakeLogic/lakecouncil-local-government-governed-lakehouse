@@ -1,0 +1,74 @@
+/// Council tax by account and month: billed, paid and arrears. Synthetic data, pounds.
+/// From contracts/revenues/council_tax/contracts/gold/gold_fact_ct_account_monthly.yaml.
+table gold_fact_ct_account_monthly
+	lineageTag: f972f1bb-98de-5115-bf49-8d0959bf3d1e
+
+	/// Metric 'Council tax collected': sum of paid_amount.
+	measure 'Council Tax Collected' = SUM(gold_fact_ct_account_monthly[paid_amount])
+		formatString: £#,0.00
+
+	/// Metric 'Council tax billed': sum of net_charge.
+	measure 'Council Tax Billed' = SUM(gold_fact_ct_account_monthly[net_charge])
+		formatString: £#,0.00
+
+	/// Metric 'Council tax collection rate': collected over billed.
+	measure 'Council Tax Collection Rate' = DIVIDE([Council Tax Collected], [Council Tax Billed])
+		formatString: 0.0%
+
+	/// Billed less collected.
+	measure 'Council Tax Uncollected' = [Council Tax Billed] - [Council Tax Collected]
+		formatString: £#,0.00
+
+	/// Accounts billed.
+	measure 'Council Tax Accounts' = DISTINCTCOUNT(gold_fact_ct_account_monthly[account_ref])
+		formatString: #,0
+
+	/// Council tax account.
+	column account_ref
+		dataType: string
+		sourceColumn: account_ref
+		summarizeBy: none
+
+	/// Month (first day).
+	column period_month
+		dataType: dateTime
+		sourceColumn: period_month
+		summarizeBy: none
+		formatString: dd mmm yyyy
+
+	/// Valuation band.
+	column band
+		dataType: string
+		sourceColumn: band
+		summarizeBy: none
+
+	/// Charge after discounts.
+	column net_charge
+		dataType: decimal
+		sourceColumn: net_charge
+		summarizeBy: sum
+		formatString: £#,0.00
+
+	/// Paid in the month.
+	column paid_amount
+		dataType: decimal
+		sourceColumn: paid_amount
+		summarizeBy: sum
+		formatString: £#,0.00
+
+	/// Unpaid at month end.
+	column arrears
+		dataType: decimal
+		sourceColumn: arrears
+		summarizeBy: sum
+		formatString: £#,0.00
+
+	partition gold_fact_ct_account_monthly = m
+		mode: directQuery
+		source =
+				let
+					Catalog = Sql.Database(FabricSqlEndpoint, LakehousePrefix & "_revenues"),
+					Table = Catalog{[Schema = "gold", Item = "gold_fact_ct_account_monthly"]}[Data],
+					Result = Table.SelectColumns(Table, {"account_ref", "period_month", "band", "net_charge", "paid_amount", "arrears"})
+				in
+					Result

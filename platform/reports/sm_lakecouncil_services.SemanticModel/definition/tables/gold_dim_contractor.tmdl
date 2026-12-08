@@ -1,0 +1,27 @@
+/// Repair contractors.
+/// From contracts/housing/repairs/contracts/gold/gold_dim_contractor.yaml.
+table gold_dim_contractor
+	lineageTag: 39783ae3-0037-5c16-9175-9607b8be659b
+
+	/// Contractor code.
+	column contractor_code
+		dataType: string
+		sourceColumn: contractor_code
+		summarizeBy: none
+		isHidden
+
+	/// Contractor.
+	column contractor_name
+		dataType: string
+		sourceColumn: contractor_name
+		summarizeBy: none
+
+	partition gold_dim_contractor = m
+		mode: directQuery
+		source =
+				let
+					Catalog = Sql.Database(FabricSqlEndpoint, LakehousePrefix & "_housing"),
+					Table = Catalog{[Schema = "gold", Item = "gold_dim_contractor"]}[Data],
+					Result = Table.SelectColumns(Table, {"contractor_code", "contractor_name"})
+				in
+					Result

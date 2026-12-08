@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "pl_data_housing_housing_management"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e760b42c-4586-5138-ab27-574de2c63db5"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "pl_data_places_address_register"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "5bd58be8-ad1a-5c3a-b44a-ff9194d3351e"
+  }
+}

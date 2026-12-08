@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "pl_data_housing_building_sensors"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "638d37c9-6ba9-580a-947e-62c51e21bfc9"
+  }
+}
