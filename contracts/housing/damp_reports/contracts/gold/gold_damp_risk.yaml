@@ -2,6 +2,8 @@
 # Pull it into a Studio project with "Extend or update" before a design change there.
 version: 1.0.0
 info:
+  data_product: home_damp_risk
+  data_product_output: gold_damp_risk
   title: Gold — Damp Risk
   target_layer: gold
   description: 'grain: one row per council home with sensors: the longest run of humid days, and whether a damp case is open

@@ -1,0 +1,56 @@
+version: 1.0.0
+info:
+  title: Silver — Procurement Organisation Role
+  target_layer: silver
+  description: One approved source reference per organisation role. Map supplier, accommodation provider and premises
+    operator IDs explicitly.
+  table_name: '{silver_layer}_procurement_organisation_role'
+  system: procurement
+  domain: finance
+model:
+  fields:
+  - name: role_id
+    type: string
+    required: true
+    description: Role id.
+  - name: organisation_id
+    type: string
+    required: false
+    description: Organisation id.
+  - name: local_ref
+    type: string
+    required: false
+    description: Local ref.
+  - name: role_type
+    type: string
+    required: false
+    description: Role type.
+primary_key:
+- role_id
+quality:
+  row_rules:
+  - name: role_id_not_null
+    sql: role_id IS NOT NULL
+    category: completeness
+    description: Require a record identifier.
+transformations:
+- deduplicate:
+    by:
+    - role_id
+    sort_by:
+    - _lakelogic_processed_at
+    order: desc
+dataset: silver_procurement_organisation_role
+source:
+  type: table
+  path: table:{bronze_root}.{bronze_layer}_procurement_organisation_role
+  load_mode: incremental
+  watermark_field: _lakelogic_processed_at
+metadata:
+  run_log_table: '{domain_catalog}.lakelogic_run_log'
+compliance:
+  sensitivity: Internal
+  retention:
+    period: P90D
+    starts: record_created
+    basis: Synthetic exercise only.

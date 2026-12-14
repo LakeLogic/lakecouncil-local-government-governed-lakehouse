@@ -58,7 +58,7 @@ def test_same_seed_same_bytes(tmp_path):
 
 def test_every_planted_problem_listed_with_rule_action_and_count(data):
     _, m = data
-    assert len(m["planted"]) == 9
+    assert len(m["planted"]) == 17
     for k, p in m["planted"].items():
         assert p["rule"] and p["action"] in ("flag", "quarantine") and p["count"] == 1, k
 
@@ -73,21 +73,28 @@ def _billing(out):
     for a in accts.values():
         if a["status"] == "open":
             n[a["uprn"]] += 1
+    bills = defaultdict(set)
+    for bill in rows(out, "revenues", "council_tax", "ct_bill"):
+        account = accts[bill["account_ref"]]
+        if bill["period_month"] == "2026-11-01" and account["status"] == "open":
+            bills[account["uprn"]].add(bill["bill_id"])
     status = {}
     for u, p in props.items():
         if p["is_residential"] != "true":
             continue
-        status[u] = ("occupied_not_billed" if u in occ and not n[u] else "billed_twice" if n[u] > 1 else
-                     "billed_but_empty" if u not in occ and n[u] == 1 else "empty_not_billed" if u not in occ else "billed_once")
+        status[u] = ("missing_account" if u in occ and not n[u] else "multiple_accounts" if n[u] > 1 else
+                     "missing_instalment" if n[u] and not bills[u] else
+                     "multiple_instalments" if len(bills[u]) > 1 else
+                     "occupancy_unconfirmed" if u not in occ and n[u] == 1 else "no_evidence" if u not in occ else "one_instalment")
     return status, electors, accts
 
 
 def test_1_and_2_billing_check_finds_exactly_the_planted_properties(data):
     out, m = data
     status, _, _ = _billing(out)
-    bad = {u: s for u, s in status.items() if s in ("occupied_not_billed", "billed_twice", "billed_but_empty")}
-    assert bad == {m["planted"]["1_occupied_property_not_billed"]["keys"]["uprn"]: "occupied_not_billed",
-                   m["planted"]["2_two_accounts_on_one_property"]["keys"]["uprn"]: "billed_twice"}
+    bad = {u: s for u, s in status.items() if s in ("missing_account", "multiple_accounts", "occupancy_unconfirmed")}
+    assert bad == {m["planted"]["1_occupied_property_not_billed"]["keys"]["uprn"]: "missing_account",
+                   m["planted"]["2_two_accounts_on_one_property"]["keys"]["uprn"]: "multiple_accounts"}
 
 
 def test_3_single_person_discount_check_and_the_student_must_pass(data):

@@ -1,0 +1,55 @@
+version: 1.0.0
+info:
+  title: Silver — Asset Track Asset
+  target_layer: silver
+  description: One maintained component in the council portfolio.
+  table_name: '{silver_layer}_asset_track_asset'
+  system: asset_track
+  domain: asset_management
+model:
+  fields:
+  - name: asset_id
+    type: string
+    required: true
+    description: Asset id.
+  - name: building_id
+    type: string
+    required: false
+    description: Building id.
+  - name: asset_type
+    type: string
+    required: false
+    description: Asset type.
+  - name: commissioned_on
+    type: date
+    required: false
+    description: Commissioned on.
+primary_key:
+- asset_id
+quality:
+  row_rules:
+  - name: asset_id_not_null
+    sql: asset_id IS NOT NULL
+    category: completeness
+    description: Require a record identifier.
+transformations:
+- deduplicate:
+    by:
+    - asset_id
+    sort_by:
+    - _lakelogic_processed_at
+    order: desc
+dataset: silver_asset_track_asset
+source:
+  type: table
+  path: table:{bronze_root}.{bronze_layer}_asset_track_asset
+  load_mode: incremental
+  watermark_field: _lakelogic_processed_at
+metadata:
+  run_log_table: '{domain_catalog}.lakelogic_run_log'
+compliance:
+  sensitivity: Internal
+  retention:
+    period: P90D
+    starts: record_created
+    basis: Synthetic exercise only.

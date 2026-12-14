@@ -2,6 +2,8 @@
 # Pull it into a Studio project with "Extend or update" before a design change there.
 version: 1.0.0
 info:
+  data_product: address_matching
+  data_product_output: gold_address_match
   title: Gold — Address Match
   target_layer: gold
   description: 'grain: one row per web submission: the property its address was tied to, or why none was.'

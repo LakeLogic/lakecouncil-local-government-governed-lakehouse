@@ -35,7 +35,7 @@ transformations:
     by:
     - ward_code
     sort_by:
-    - null
+    - _lakelogic_processed_at
     order: desc
 dataset: silver_address_register_ward
 source:

@@ -1,0 +1,49 @@
+version: 1.0.0
+info:
+  data_product: temporary_accommodation
+  data_product_output: gold_placement_charge_check
+  title: Gold — Placement Charge Check
+  target_layer: gold
+  description: One nightly charge compared with the placement dates and agreed rate.
+  table_name: '{gold_layer}_placement_charge_check'
+  system: housing_options
+  domain: housing
+model:
+  fields:
+  - name: charge_id
+    type: string
+    required: true
+    description: Charge id.
+  - name: night_date
+    type: date
+    required: false
+    description: Night date.
+  - name: charge_gbp
+    type: decimal
+    required: false
+    description: Charge gbp.
+  - name: review_status
+    type: string
+    required: false
+    description: Review status.
+primary_key:
+- charge_id
+transformations:
+- phase: pre
+  sql: "SELECT c.charge_id,c.night_date,c.charge_gbp,\n CASE WHEN p.placement_id IS NULL THEN 'unknown_placement'\
+    \ WHEN c.night_date IS NULL OR p.start_date IS NULL THEN 'missing_date'\n WHEN c.night_date<p.start_date OR\
+    \ c.night_date>=p.end_date THEN 'outside_placement'\n WHEN c.charge_gbp<>p.nightly_gbp THEN 'rate_review' ELSE\
+    \ 'consistent' END review_status\n FROM source c LEFT JOIN silver_housing_options_placement p ON c.placement_id=p.placement_id"
+dataset: gold_placement_charge_check
+source:
+  type: table
+  path: table:`{domain_catalog_prefix}_housing`.{silver_layer}.{silver_layer}_housing_options_night_charge
+  load_mode: full
+metadata:
+  run_log_table: '{domain_catalog}.lakelogic_run_log'
+compliance:
+  sensitivity: Restricted
+links:
+- name: silver_housing_options_placement
+  type: table
+  path: table:`{domain_catalog_prefix}_housing`.{silver_layer}.{silver_layer}_housing_options_placement

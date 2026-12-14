@@ -1,0 +1,61 @@
+version: 1.0.0
+info:
+  title: Silver — People Hub Pay Line
+  target_layer: silver
+  description: One regular pay line with earning date, excluding retrospective adjustments.
+  table_name: '{silver_layer}_people_hub_pay_line'
+  system: people_hub
+  domain: workforce
+model:
+  fields:
+  - name: line_id
+    type: string
+    required: true
+    description: Line id.
+  - name: employment_id
+    type: string
+    required: false
+    description: Employment id.
+    pii: true
+    classification: resident_identifier
+  - name: earned_on
+    type: date
+    required: false
+    description: Earned on.
+  - name: amount_gbp
+    type: decimal
+    required: false
+    description: Amount gbp.
+primary_key:
+- line_id
+quality:
+  row_rules:
+  - name: line_id_not_null
+    sql: line_id IS NOT NULL
+    category: completeness
+    description: Require a record identifier.
+  - name: amount_gbp_valid
+    sql: amount_gbp IS NOT NULL AND amount_gbp >= 0
+    category: validity
+    description: Expected a non-negative amount.
+transformations:
+- deduplicate:
+    by:
+    - line_id
+    sort_by:
+    - _lakelogic_processed_at
+    order: desc
+dataset: silver_people_hub_pay_line
+source:
+  type: table
+  path: table:{bronze_root}.{bronze_layer}_people_hub_pay_line
+  load_mode: incremental
+  watermark_field: _lakelogic_processed_at
+metadata:
+  run_log_table: '{domain_catalog}.lakelogic_run_log'
+compliance:
+  sensitivity: Restricted
+  retention:
+    period: P90D
+    starts: record_created
+    basis: Synthetic exercise only.

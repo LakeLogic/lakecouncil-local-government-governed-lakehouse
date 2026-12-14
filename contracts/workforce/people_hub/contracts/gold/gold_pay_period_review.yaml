@@ -1,0 +1,40 @@
+version: 1.0.0
+info:
+  data_product: payroll_review
+  data_product_output: gold_pay_period_review
+  title: Gold — Pay Period Review
+  target_layer: gold
+  description: Check earning dates against employment periods. No salary or employee reference in this output.
+  table_name: '{gold_layer}_pay_period_review'
+  system: people_hub
+  domain: workforce
+model:
+  fields:
+  - name: line_id
+    type: string
+    required: true
+    description: Line id.
+  - name: review_status
+    type: string
+    required: false
+    description: Review status.
+primary_key:
+- line_id
+transformations:
+- phase: pre
+  sql: "SELECT l.line_id,CASE WHEN e.employment_id IS NULL OR e.started_on IS NULL OR l.earned_on IS NULL THEN 'missing_evidence'\n\
+    \ WHEN l.earned_on<e.started_on OR l.earned_on>e.ended_on THEN 'outside_employment' ELSE 'consistent' END review_status\n\
+    \ FROM source l LEFT JOIN silver_people_hub_employment e ON e.employment_id=l.employment_id"
+dataset: gold_pay_period_review
+source:
+  type: table
+  path: table:`{domain_catalog_prefix}_workforce`.{silver_layer}.{silver_layer}_people_hub_pay_line
+  load_mode: full
+metadata:
+  run_log_table: '{domain_catalog}.lakelogic_run_log'
+compliance:
+  sensitivity: Restricted
+links:
+- name: silver_people_hub_employment
+  type: table
+  path: table:`{domain_catalog_prefix}_workforce`.{silver_layer}.{silver_layer}_people_hub_employment

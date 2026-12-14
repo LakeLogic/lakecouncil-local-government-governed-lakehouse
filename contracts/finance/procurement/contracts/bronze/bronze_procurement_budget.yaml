@@ -1,0 +1,43 @@
+version: 1.0.0
+info:
+  title: Bronze — Procurement Budget
+  target_layer: bronze
+  description: Approved supplier payment budget by service for an inclusive period.
+  table_name: '{bronze_layer}_procurement_budget'
+  domain: finance
+  system: procurement
+model:
+  fields:
+  - name: budget_id
+    type: string
+    required: true
+    description: Budget id.
+  - name: service_code
+    type: string
+    required: false
+    description: Service code.
+  - name: from_date
+    type: date
+    required: false
+    description: From date.
+  - name: to_date
+    type: date
+    required: false
+    description: To date.
+  - name: budget_gbp
+    type: decimal
+    required: false
+    description: Budget gbp.
+source:
+  type: landing
+  path: '{landing_root}/budget'
+  format: csv
+  partition:
+    format: y_%Y/m_%m/d_%d/h_%H
+  load_mode: incremental
+  watermark_strategy: pipeline_log
+primary_key:
+- budget_id
+dataset: bronze_procurement_budget
+compliance:
+  sensitivity: Internal

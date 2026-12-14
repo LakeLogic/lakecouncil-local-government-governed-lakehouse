@@ -1,0 +1,71 @@
+version: 1.0.0
+info:
+  title: Silver — Housing Options Placement
+  target_layer: silver
+  description: One temporary placement. End date is the first night no longer covered.
+  table_name: '{silver_layer}_housing_options_placement'
+  system: housing_options
+  domain: housing
+model:
+  fields:
+  - name: placement_id
+    type: string
+    required: true
+    description: Placement id.
+    pii: true
+    classification: resident_identifier
+  - name: household_id
+    type: string
+    required: false
+    description: Household id.
+    pii: true
+    classification: resident_identifier
+  - name: supplier_id
+    type: string
+    required: false
+    description: Supplier id.
+  - name: start_date
+    type: date
+    required: false
+    description: Start date.
+  - name: end_date
+    type: date
+    required: false
+    description: End date.
+  - name: nightly_gbp
+    type: decimal
+    required: false
+    description: Nightly gbp.
+primary_key:
+- placement_id
+quality:
+  row_rules:
+  - name: placement_id_not_null
+    sql: placement_id IS NOT NULL
+    category: completeness
+    description: Require a record identifier.
+  - name: nightly_gbp_valid
+    sql: nightly_gbp IS NOT NULL AND nightly_gbp >= 0
+    category: validity
+    description: Expected a non-negative amount.
+transformations:
+- deduplicate:
+    by:
+    - placement_id
+    sort_by:
+    - _lakelogic_processed_at
+    order: desc
+dataset: silver_housing_options_placement
+source:
+  type: table
+  path: table:{bronze_root}.{bronze_layer}_housing_options_placement
+  load_mode: incremental
+  watermark_field: _lakelogic_processed_at
+metadata:
+  run_log_table: '{domain_catalog}.lakelogic_run_log'
+compliance:
+  sensitivity: Restricted
+  retention:
+    period: P90D
+    starts: record_created
+    basis: Synthetic exercise only.

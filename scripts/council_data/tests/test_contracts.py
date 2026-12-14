@@ -20,10 +20,12 @@ REPO = Path(__file__).resolve().parents[3]
 CONTRACTS = REPO / "contracts"
 AGREED_METRICS = ["Council tax collection rate", "Rent collection rate", "Repairs completed on time rate", "Homes with open damp cases",
                   "Missed bins per 100,000 collections", "First-contact resolution", "Complaints answered on time rate",
-                  "Care hours invoiced but not delivered"]
-DOMAINS = {"residents", "places", "revenues", "housing", "care", "environment", "finance", "reference"}
+                  "Care hours invoiced but not delivered", "School attendance rate", "EHC plans issued within 20 weeks rate",
+                  "Children's referrals decided within one working day rate", "Penalty charge payment rate",
+                  "Duplicate resident records merged", "Claims for fraud review", "Priority homes not reached in an emergency"]
+DOMAINS = {"residents", "places", "revenues", "housing", "care", "education", "parking", "emergency", "environment", "finance", "reference", 'asset_management', 'regulatory_services', 'infrastructure', 'public_health', 'planning', 'workforce', 'corporate_services'}
 DIRECT_IDENTIFIERS = {"first_name", "last_name", "email", "phone", "date_of_birth", "address_text"}
-PERSON_KEYS = {"resident_id", "elector_id", "person_id"}
+PERSON_KEYS = {"resident_id", "elector_id", "person_id", "master_person_id", "child_id", "child_ref", "pupil_ref", "vehicle_reg"}
 CARE_FIELDS = {"reason", "needs_summary", "case_note"}
 
 
@@ -45,7 +47,7 @@ def landing(tmp_path_factory):
     return out
 
 
-def test_seven_domains_plus_reference():
+def test_registered_domains():
     assert {p.name for p in CONTRACTS.iterdir() if p.is_dir()} == DOMAINS
 
 
@@ -94,13 +96,20 @@ def test_care_needs_are_special_category_and_stay_in_care():
         if doc["info"]["domain"] != "care":
             names = {f["name"] for f in doc["model"]["fields"]}
             assert not names & {"needs_summary", "case_note", "person_id"}, p.name
-            assert "adult_social_care" not in p.read_text(encoding="utf-8"), p.name
+            text = p.read_text(encoding="utf-8")
+            assert "adult_social_care" not in text and "childrens_social_care" not in text, p.name
 
 
 def test_care_retention_is_eight_years_after_care_ends():
     for p, doc in contracts("silver"):
         if doc["info"]["domain"] == "care" and doc["info"]["system"] == "adult_social_care":
             assert doc["compliance"]["retention"]["period"] == "P8Y" and doc["compliance"]["retention"]["starts"] == "record_closed", p.name
+
+
+def test_childrens_social_care_is_kept_25_years_after_the_case_closes():
+    for p, doc in contracts("silver"):
+        if doc["info"]["system"] == "childrens_social_care":
+            assert doc["compliance"]["retention"]["period"] == "P25Y" and doc["compliance"]["retention"]["starts"] == "record_closed", p.name
 
 
 def test_gold_holds_no_names_or_contact_details():

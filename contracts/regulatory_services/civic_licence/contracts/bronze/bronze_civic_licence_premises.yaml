@@ -1,0 +1,39 @@
+version: 1.0.0
+info:
+  title: Bronze — Civic Licence Premises
+  target_layer: bronze
+  description: One registered food premises and operator.
+  table_name: '{bronze_layer}_civic_licence_premises'
+  domain: regulatory_services
+  system: civic_licence
+model:
+  fields:
+  - name: premises_id
+    type: string
+    required: true
+    description: Premises id.
+  - name: uprn
+    type: string
+    required: false
+    description: Uprn.
+  - name: operator_id
+    type: string
+    required: false
+    description: Operator id.
+  - name: opened_on
+    type: date
+    required: false
+    description: Opened on.
+source:
+  type: landing
+  path: '{landing_root}/premises'
+  format: csv
+  partition:
+    format: y_%Y/m_%m/d_%d/h_%H
+  load_mode: incremental
+  watermark_strategy: pipeline_log
+primary_key:
+- premises_id
+dataset: bronze_civic_licence_premises
+compliance:
+  sensitivity: Internal

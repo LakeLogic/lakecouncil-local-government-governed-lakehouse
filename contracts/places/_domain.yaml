@@ -115,3 +115,225 @@ observatory:
   - failed
   enabled: false
   endpoint: ''
+
+products:
+- id: property_ward_register
+  name: Property and Ward Register
+  description: Every property, its street and its ward.
+  lifecycle: active
+  expected_outputs:
+  - id: gold_dim_property
+    name: Gold — Dim Property
+    kind: table
+  - id: gold_dim_ward
+    name: Gold — Dim Ward
+    kind: table
+
+relationships:
+- from: Ward
+  verb: contains
+  to: Property
+  cardinality: one_to_many
+  x-columns:
+    Ward: ward_code
+    Property: ward_code
+- from: Ward
+  verb: contains
+  to: Street
+  cardinality: one_to_many
+  x-columns:
+    Ward: ward_code
+    Street: ward_code
+- from: Street
+  verb: runs past
+  to: Property
+  cardinality: one_to_many
+  x-columns:
+    Street: street_code
+    Property: street_code
+- from: Street
+  verb: is closed by
+  to: Street works
+  cardinality: one_to_many
+  x-columns:
+    Street: street_code
+    Street works: street_code
+- from: Property
+  verb: is home to
+  to: Resident
+  cardinality: one_to_many
+  x-columns:
+    Property: uprn
+    Resident: uprn
+- from: Property
+  verb: registers
+  to: Elector
+  cardinality: one_to_many
+  x-columns:
+    Property: uprn
+    Elector: uprn
+- from: Property
+  verb: is charged through
+  to: Council tax account
+  cardinality: one_to_many
+  x-columns:
+    Property: uprn
+    Council tax account: uprn
+- from: Property
+  verb: is valued in
+  to: Council tax band
+  cardinality: one_to_many
+  x-columns:
+    Property: uprn
+    Council tax band: uprn
+- from: Property
+  verb: is rated in
+  to: Business rates account
+  cardinality: one_to_many
+  x-columns:
+    Property: uprn
+    Business rates account: uprn
+- from: Property
+  verb: is let under
+  to: Tenancy
+  cardinality: one_to_many
+  x-columns:
+    Property: uprn
+    Tenancy: uprn
+- from: Property
+  verb: needs
+  to: Repair job
+  cardinality: one_to_many
+  x-columns:
+    Property: uprn
+    Repair job: uprn
+- from: Property
+  verb: is checked by
+  to: Damp inspection
+  cardinality: one_to_many
+  x-columns:
+    Property: uprn
+    Damp inspection: uprn
+- from: Property
+  verb: sends
+  to: Home sensor reading
+  cardinality: one_to_many
+  x-columns:
+    Property: uprn
+    Home sensor reading: uprn
+- from: Property
+  verb: is named in
+  to: Child referral
+  cardinality: one_to_many
+  x-columns:
+    Property: uprn
+    Child referral: uprn
+- from: Ward
+  verb: contains
+  to: School
+  cardinality: one_to_many
+  x-columns:
+    Ward: ward_code
+    School: ward_code
+- from: Property
+  verb: is the site of
+  to: School
+  cardinality: one_to_one
+  x-columns:
+    Property: uprn
+    School: uprn
+- from: Property
+  verb: is home to
+  to: Pupil
+  cardinality: one_to_many
+  x-columns:
+    Property: uprn
+    Pupil: uprn
+- from: Property
+  verb: is given for
+  to: Parking permit
+  cardinality: one_to_many
+  x-columns:
+    Property: uprn
+    Parking permit: uprn
+- from: Street
+  verb: is where
+  to: Penalty charge
+  cardinality: one_to_many
+  x-columns:
+    Street: street_code
+    Penalty charge: street_code
+- from: Ward
+  verb: has
+  to: Emergency incident
+  cardinality: one_to_many
+  x-columns:
+    Ward: ward_code
+    Emergency incident: ward_code
+- from: Property
+  verb: becomes
+  to: Affected home
+  cardinality: one_to_many
+  x-columns:
+    Property: uprn
+    Affected home: uprn
+- from: Ward
+  verb: is served by
+  to: Bin round
+  cardinality: one_to_many
+  x-columns:
+    Ward: ward_code
+    Bin round: ward_code
+- from: Property
+  verb: is
+  to: Building unit
+  cardinality: one_to_many
+  x-columns:
+    Property: uprn
+    Building unit: uprn
+- from: Property
+  verb: is the site of
+  to: Planning application
+  cardinality: one_to_many
+  x-columns:
+    Property: uprn
+    Planning application: uprn
+- from: Street
+  verb: has
+  to: Highway defect
+  cardinality: one_to_many
+  x-columns:
+    Street: street_code
+    Highway defect: street_code
+- from: Property
+  verb: is the site of
+  to: Food premises
+  cardinality: one_to_many
+  x-columns:
+    Property: uprn
+    Food premises: uprn
+- from: Ward
+  verb: is measured by
+  to: Ward participation
+  cardinality: one_to_many
+  x-columns:
+    Ward: ward_code
+    Ward participation: ward_code
+
+concepts:
+  Property:
+    definition: A building or home on the national address list.
+    identifier: uprn
+    also_called:
+    - Address
+  Ward:
+    definition: An area of the borough that elects councillors.
+    identifier: ward_code
+  Street:
+    definition: A named street in the borough.
+    identifier: street_code
+  Street works:
+    definition: A permit to dig up or close part of a street.
+    identifier: permit_id
+    also_called:
+    - Roadworks

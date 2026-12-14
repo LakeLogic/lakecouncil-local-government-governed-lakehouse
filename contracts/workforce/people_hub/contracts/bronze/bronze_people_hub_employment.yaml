@@ -1,0 +1,43 @@
+version: 1.0.0
+info:
+  title: Bronze — People Hub Employment
+  target_layer: bronze
+  description: One employment period. End date inclusive.
+  table_name: '{bronze_layer}_people_hub_employment'
+  domain: workforce
+  system: people_hub
+model:
+  fields:
+  - name: employment_id
+    type: string
+    required: true
+    description: Employment id.
+    pii: true
+    classification: resident_identifier
+  - name: employee_ref
+    type: string
+    required: false
+    description: Employee ref.
+    pii: true
+    classification: employee_identifier
+  - name: started_on
+    type: date
+    required: false
+    description: Started on.
+  - name: ended_on
+    type: date
+    required: false
+    description: Ended on.
+source:
+  type: landing
+  path: '{landing_root}/employment'
+  format: csv
+  partition:
+    format: y_%Y/m_%m/d_%d/h_%H
+  load_mode: incremental
+  watermark_strategy: pipeline_log
+primary_key:
+- employment_id
+dataset: bronze_people_hub_employment
+compliance:
+  sensitivity: Restricted

@@ -1,0 +1,50 @@
+version: 1.0.0
+info:
+  title: Gold — Premises Rate Check
+  target_layer: gold
+  description: One operating premises compared with rates records. Differences need investigation.
+  table_name: '{gold_layer}_premises_rate_check'
+  system: business_rates
+  domain: revenues
+  data_product: property_and_premises_checks
+  data_product_output: gold_premises_rate_check
+model:
+  fields:
+  - name: premises_id
+    type: string
+    required: true
+    description: Premises id.
+  - name: uprn
+    type: string
+    required: false
+    description: Uprn.
+  - name: active_accounts
+    type: integer
+    required: false
+    description: Active accounts.
+  - name: review_status
+    type: string
+    required: false
+    description: Review status.
+primary_key:
+- premises_id
+transformations:
+- phase: pre
+  sql: "SELECT p.premises_id,p.uprn,CAST(COUNT(a.rate_account_id) AS INT) active_accounts,\n CASE WHEN COUNT(a.rate_account_id)=0\
+    \ THEN 'no_account_found' WHEN COUNT(a.rate_account_id)>1 THEN 'multiple_accounts'\n WHEN MAX(a.operator_id)=p.operator_id\
+    \ THEN 'consistent' ELSE 'operator_review' END review_status\n FROM source p LEFT JOIN silver_business_rates_rate_account\
+    \ a ON a.uprn=p.uprn AND a.liable_from<=DATE '2026-11-30'\n AND (a.liable_to IS NULL OR a.liable_to>=DATE '2026-11-30')\
+    \ WHERE p.opened_on<=DATE '2026-11-30' GROUP BY p.premises_id,p.uprn,p.operator_id"
+dataset: gold_premises_rate_check
+source:
+  type: table
+  path: table:`{domain_catalog_prefix}_regulatory_services`.{silver_layer}.{silver_layer}_civic_licence_premises
+  load_mode: full
+metadata:
+  run_log_table: '{domain_catalog}.lakelogic_run_log'
+compliance:
+  sensitivity: Internal
+links:
+- name: silver_business_rates_rate_account
+  type: table
+  path: table:`{domain_catalog_prefix}_revenues`.{silver_layer}.{silver_layer}_business_rates_rate_account

@@ -1,0 +1,43 @@
+version: 1.0.0
+info:
+  title: Bronze — Asset Track Inspection
+  target_layer: bronze
+  description: One inspection certificate. Inspection ID breaks same-day ties.
+  table_name: '{bronze_layer}_asset_track_inspection'
+  domain: asset_management
+  system: asset_track
+model:
+  fields:
+  - name: inspection_id
+    type: string
+    required: true
+    description: Inspection id.
+  - name: asset_id
+    type: string
+    required: false
+    description: Asset id.
+  - name: checked_on
+    type: date
+    required: false
+    description: Checked on.
+  - name: expires_on
+    type: date
+    required: false
+    description: Expires on.
+  - name: outcome
+    type: string
+    required: false
+    description: Outcome.
+source:
+  type: landing
+  path: '{landing_root}/inspection'
+  format: csv
+  partition:
+    format: y_%Y/m_%m/d_%d/h_%H
+  load_mode: incremental
+  watermark_strategy: pipeline_log
+primary_key:
+- inspection_id
+dataset: bronze_asset_track_inspection
+compliance:
+  sensitivity: Internal

@@ -1,0 +1,51 @@
+version: 1.0.0
+info:
+  title: Bronze — Housing Options Placement
+  target_layer: bronze
+  description: One temporary placement. End date is the first night no longer covered.
+  table_name: '{bronze_layer}_housing_options_placement'
+  domain: housing
+  system: housing_options
+model:
+  fields:
+  - name: placement_id
+    type: string
+    required: true
+    description: Placement id.
+    pii: true
+    classification: resident_identifier
+  - name: household_id
+    type: string
+    required: false
+    description: Household id.
+    pii: true
+    classification: resident_identifier
+  - name: supplier_id
+    type: string
+    required: false
+    description: Supplier id.
+  - name: start_date
+    type: date
+    required: false
+    description: Start date.
+  - name: end_date
+    type: date
+    required: false
+    description: End date.
+  - name: nightly_gbp
+    type: decimal
+    required: false
+    description: Nightly gbp.
+source:
+  type: landing
+  path: '{landing_root}/placement'
+  format: csv
+  partition:
+    format: y_%Y/m_%m/d_%d/h_%H
+  load_mode: incremental
+  watermark_strategy: pipeline_log
+primary_key:
+- placement_id
+dataset: bronze_housing_options_placement
+compliance:
+  sensitivity: Restricted

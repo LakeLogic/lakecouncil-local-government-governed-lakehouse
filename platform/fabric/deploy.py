@@ -49,7 +49,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent
 FAB_API = "https://api.fabric.microsoft.com/v1"
-DOMAIN_LAKEHOUSES = ['care', 'environment', 'finance', 'housing', 'places', 'reference', 'residents', 'revenues']  # set at render: [] = one lakehouse for all domains
+DOMAIN_LAKEHOUSES = ['asset_management', 'care', 'corporate_services', 'education', 'emergency', 'environment', 'finance', 'housing', 'infrastructure', 'parking', 'places', 'planning', 'public_health', 'reference', 'regulatory_services', 'residents', 'revenues', 'workforce']  # set at render: [] = one lakehouse for all domains
 ENGINE_WHEEL = ''  # set at render: where the notebooks install LakeLogic from, or ""
 ONELAKE = "https://onelake.dfs.fabric.microsoft.com"
 

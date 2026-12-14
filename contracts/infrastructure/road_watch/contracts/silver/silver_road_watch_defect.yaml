@@ -1,0 +1,59 @@
+version: 1.0.0
+info:
+  title: Silver — Road Watch Defect
+  target_layer: silver
+  description: Highway repairs with an illustrative service target per case.
+  table_name: '{silver_layer}_road_watch_defect'
+  system: road_watch
+  domain: infrastructure
+model:
+  fields:
+  - name: defect_id
+    type: string
+    required: true
+    description: Defect id.
+  - name: street_code
+    type: string
+    required: false
+    description: Street code.
+  - name: opened_on
+    type: date
+    required: false
+    description: Opened on.
+  - name: target_on
+    type: date
+    required: false
+    description: Target on.
+  - name: completed_on
+    type: date
+    required: false
+    description: Completed on.
+primary_key:
+- defect_id
+quality:
+  row_rules:
+  - name: defect_id_not_null
+    sql: defect_id IS NOT NULL
+    category: completeness
+    description: Require a record identifier.
+transformations:
+- deduplicate:
+    by:
+    - defect_id
+    sort_by:
+    - _lakelogic_processed_at
+    order: desc
+dataset: silver_road_watch_defect
+source:
+  type: table
+  path: table:{bronze_root}.{bronze_layer}_road_watch_defect
+  load_mode: incremental
+  watermark_field: _lakelogic_processed_at
+metadata:
+  run_log_table: '{domain_catalog}.lakelogic_run_log'
+compliance:
+  sensitivity: Internal
+  retention:
+    period: P90D
+    starts: record_created
+    basis: Synthetic exercise only.

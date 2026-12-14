@@ -1,0 +1,70 @@
+version: 1.0.0
+info:
+  title: Silver — Household Register Membership
+  target_layer: silver
+  description: One declared household member at a property per inclusive effective period. Shared address alone
+    does not establish membership.
+  table_name: '{silver_layer}_household_register_membership'
+  system: household_register
+  domain: residents
+model:
+  fields:
+  - name: member_id
+    type: string
+    required: true
+    description: Member id.
+    pii: true
+    classification: resident_identifier
+  - name: household_id
+    type: string
+    required: false
+    description: Household id.
+    pii: true
+    classification: resident_identifier
+  - name: resident_id
+    type: string
+    required: false
+    description: Resident id.
+    pii: true
+    classification: resident_identifier
+  - name: uprn
+    type: string
+    required: false
+    description: Uprn.
+  - name: valid_from
+    type: date
+    required: false
+    description: Valid from.
+  - name: valid_to
+    type: date
+    required: false
+    description: Valid to.
+primary_key:
+- member_id
+quality:
+  row_rules:
+  - name: member_id_not_null
+    sql: member_id IS NOT NULL
+    category: completeness
+    description: Require a record identifier.
+transformations:
+- deduplicate:
+    by:
+    - member_id
+    sort_by:
+    - _lakelogic_processed_at
+    order: desc
+dataset: silver_household_register_membership
+source:
+  type: table
+  path: table:{bronze_root}.{bronze_layer}_household_register_membership
+  load_mode: incremental
+  watermark_field: _lakelogic_processed_at
+metadata:
+  run_log_table: '{domain_catalog}.lakelogic_run_log'
+compliance:
+  sensitivity: Restricted
+  retention:
+    period: P90D
+    starts: record_created
+    basis: Synthetic exercise only.

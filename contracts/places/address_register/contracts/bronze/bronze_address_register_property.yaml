@@ -4,7 +4,7 @@ version: 1.0.0
 info:
   title: Bronze — Address Register Property
   target_layer: bronze
-  description: Every property and its unique property reference number; a full copy every week.
+  description: 'The Local Land and Property Gazetteer (LLPG): every property and its unique property reference number (UPRN); a full copy every week.'
   table_name: '{bronze_layer}_address_register_property'
   domain: places
   system: address_register

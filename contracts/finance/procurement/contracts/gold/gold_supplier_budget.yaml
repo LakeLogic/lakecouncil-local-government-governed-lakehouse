@@ -1,0 +1,52 @@
+version: 1.0.0
+info:
+  title: Gold — Supplier Budget
+  target_layer: gold
+  description: One service budget against supplier payments only, in GBP.
+  table_name: '{gold_layer}_supplier_budget'
+  system: procurement
+  domain: finance
+  data_product: service_spend_overview
+  data_product_output: gold_supplier_budget
+model:
+  fields:
+  - name: budget_id
+    type: string
+    required: true
+    description: Budget id.
+  - name: service_code
+    type: string
+    required: false
+    description: Service code.
+  - name: budget_gbp
+    type: decimal
+    required: false
+    description: Budget gbp.
+  - name: paid_gbp
+    type: decimal
+    required: false
+    description: Paid gbp.
+  - name: remaining_gbp
+    type: decimal
+    required: false
+    description: Remaining gbp.
+primary_key:
+- budget_id
+transformations:
+- phase: pre
+  sql: "SELECT b.budget_id,b.service_code,b.budget_gbp,COALESCE(SUM(p.amount),0) paid_gbp,\n b.budget_gbp-COALESCE(SUM(p.amount),0)\
+    \ remaining_gbp FROM source b LEFT JOIN silver_general_ledger_supplier_payment p\n ON b.service_code=p.service_code\
+    \ AND p.paid_on BETWEEN b.from_date AND b.to_date GROUP BY b.budget_id,b.service_code,b.budget_gbp"
+dataset: gold_supplier_budget
+source:
+  type: table
+  path: table:`{domain_catalog_prefix}_finance`.{silver_layer}.{silver_layer}_procurement_budget
+  load_mode: full
+metadata:
+  run_log_table: '{domain_catalog}.lakelogic_run_log'
+compliance:
+  sensitivity: Internal
+links:
+- name: silver_general_ledger_supplier_payment
+  type: table
+  path: table:`{domain_catalog_prefix}_finance`.{silver_layer}.{silver_layer}_general_ledger_supplier_payment

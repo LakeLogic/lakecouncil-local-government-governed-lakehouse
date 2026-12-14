@@ -1,0 +1,43 @@
+version: 1.0.0
+info:
+  title: Bronze — Business Rates Rate Account
+  target_layer: bronze
+  description: One business rate liability period, inclusive of the final day.
+  table_name: '{bronze_layer}_business_rates_rate_account'
+  domain: revenues
+  system: business_rates
+model:
+  fields:
+  - name: rate_account_id
+    type: string
+    required: true
+    description: Rate account id.
+  - name: uprn
+    type: string
+    required: false
+    description: Uprn.
+  - name: operator_id
+    type: string
+    required: false
+    description: Operator id.
+  - name: liable_from
+    type: date
+    required: false
+    description: Liable from.
+  - name: liable_to
+    type: date
+    required: false
+    description: Liable to.
+source:
+  type: landing
+  path: '{landing_root}/rate_account'
+  format: csv
+  partition:
+    format: y_%Y/m_%m/d_%d/h_%H
+  load_mode: incremental
+  watermark_strategy: pipeline_log
+primary_key:
+- rate_account_id
+dataset: bronze_business_rates_rate_account
+compliance:
+  sensitivity: Internal

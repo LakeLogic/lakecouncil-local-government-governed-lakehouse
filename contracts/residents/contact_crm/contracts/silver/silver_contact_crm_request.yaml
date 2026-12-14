@@ -78,6 +78,7 @@ transformations:
     by:
     - request_id
     sort_by:
+    - closed_at
     - opened_at
     order: desc
 dataset: silver_contact_crm_request

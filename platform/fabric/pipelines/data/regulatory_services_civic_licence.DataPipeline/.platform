@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "pl_data_regulatory_services_civic_licence"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "1ec768aa-f478-5d0d-9b49-0d081ef6af8c"
+  }
+}

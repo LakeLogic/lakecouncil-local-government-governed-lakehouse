@@ -1,0 +1,40 @@
+version: 1.0.0
+info:
+  title: Bronze — Procurement Organisation Role
+  target_layer: bronze
+  description: One approved source reference per organisation role. Map supplier, accommodation provider and premises
+    operator IDs explicitly.
+  table_name: '{bronze_layer}_procurement_organisation_role'
+  domain: finance
+  system: procurement
+model:
+  fields:
+  - name: role_id
+    type: string
+    required: true
+    description: Role id.
+  - name: organisation_id
+    type: string
+    required: false
+    description: Organisation id.
+  - name: local_ref
+    type: string
+    required: false
+    description: Local ref.
+  - name: role_type
+    type: string
+    required: false
+    description: Role type.
+source:
+  type: landing
+  path: '{landing_root}/organisation_role'
+  format: csv
+  partition:
+    format: y_%Y/m_%m/d_%d/h_%H
+  load_mode: incremental
+  watermark_strategy: pipeline_log
+primary_key:
+- role_id
+dataset: bronze_procurement_organisation_role
+compliance:
+  sensitivity: Internal

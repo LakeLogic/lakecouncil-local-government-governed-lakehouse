@@ -1,0 +1,47 @@
+version: 1.0.0
+info:
+  title: Silver — Asset Track Building
+  target_layer: silver
+  description: One block or standalone facility within an estate.
+  table_name: '{silver_layer}_asset_track_building'
+  system: asset_track
+  domain: asset_management
+model:
+  fields:
+  - name: building_id
+    type: string
+    required: true
+    description: Building id.
+  - name: estate_id
+    type: string
+    required: false
+    description: Estate id.
+primary_key:
+- building_id
+quality:
+  row_rules:
+  - name: building_id_not_null
+    sql: building_id IS NOT NULL
+    category: completeness
+    description: Require a record identifier.
+transformations:
+- deduplicate:
+    by:
+    - building_id
+    sort_by:
+    - _lakelogic_processed_at
+    order: desc
+dataset: silver_asset_track_building
+source:
+  type: table
+  path: table:{bronze_root}.{bronze_layer}_asset_track_building
+  load_mode: incremental
+  watermark_field: _lakelogic_processed_at
+metadata:
+  run_log_table: '{domain_catalog}.lakelogic_run_log'
+compliance:
+  sensitivity: Internal
+  retention:
+    period: P90D
+    starts: record_created
+    basis: Synthetic exercise only.

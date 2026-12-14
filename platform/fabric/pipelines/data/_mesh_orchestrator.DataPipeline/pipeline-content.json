@@ -1630,11 +1630,11 @@
         }
       },
       {
-        "name": "environment - waste_collection",
+        "name": "care - childrens_social_care",
         "type": "InvokePipeline",
         "typeProperties": {
           "operationType": "InvokeFabricPipeline",
-          "pipelineId": "871ca854-3faf-51c4-88f9-55f80450fd0a",
+          "pipelineId": "981d46d9-27b4-5ebb-83b2-4858dcb6062b",
           "workspaceId": "00000000-0000-0000-0000-000000000000",
           "waitOnCompletion": true,
           "parameters": {
@@ -1688,6 +1688,95 @@
         ]
       },
       {
+        "name": "Record care - childrens_social_care",
+        "type": "AppendVariable",
+        "dependsOn": [
+          {
+            "activity": "care - childrens_social_care",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "variableName": "failed_systems",
+          "value": "care - childrens_social_care"
+        }
+      },
+      {
+        "name": "Pause 19",
+        "type": "Wait",
+        "dependsOn": [
+          {
+            "activity": "care - childrens_social_care",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "waitTimeInSeconds": 60
+        }
+      },
+      {
+        "name": "environment - waste_collection",
+        "type": "InvokePipeline",
+        "typeProperties": {
+          "operationType": "InvokeFabricPipeline",
+          "pipelineId": "871ca854-3faf-51c4-88f9-55f80450fd0a",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "waitOnCompletion": true,
+          "parameters": {
+            "run_bronze": {
+              "value": "@pipeline().parameters.run_bronze",
+              "type": "Expression"
+            },
+            "run_silver": {
+              "value": "@pipeline().parameters.run_silver",
+              "type": "Expression"
+            },
+            "run_gold": {
+              "value": "@pipeline().parameters.run_gold",
+              "type": "Expression"
+            },
+            "telemetry_endpoint": {
+              "value": "@pipeline().parameters.telemetry_endpoint",
+              "type": "Expression"
+            },
+            "telemetry_key": {
+              "value": "@pipeline().parameters.telemetry_key",
+              "type": "Expression"
+            },
+            "telemetry_key_vault": {
+              "value": "@pipeline().parameters.telemetry_key_vault",
+              "type": "Expression"
+            },
+            "telemetry_key_secret": {
+              "value": "@pipeline().parameters.telemetry_key_secret",
+              "type": "Expression"
+            }
+          }
+        },
+        "externalReferences": {
+          "connection": "00000000-0000-0000-0000-000000000000"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": true
+        },
+        "dependsOn": [
+          {
+            "activity": "Pause 19",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ]
+      },
+      {
         "name": "Record environment - waste_collection",
         "type": "AppendVariable",
         "dependsOn": [
@@ -1704,7 +1793,7 @@
         }
       },
       {
-        "name": "Pause 19",
+        "name": "Pause 20",
         "type": "Wait",
         "dependsOn": [
           {
@@ -1769,7 +1858,7 @@
         },
         "dependsOn": [
           {
-            "activity": "Pause 19",
+            "activity": "Pause 20",
             "dependencyConditions": [
               "Completed"
             ]
@@ -1793,11 +1882,634 @@
         }
       },
       {
-        "name": "Pause 20",
+        "name": "Pause 21",
         "type": "Wait",
         "dependsOn": [
           {
             "activity": "environment - vehicle_trackers",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "waitTimeInSeconds": 60
+        }
+      },
+      {
+        "name": "education - school_admissions",
+        "type": "InvokePipeline",
+        "typeProperties": {
+          "operationType": "InvokeFabricPipeline",
+          "pipelineId": "ff38044e-80f0-5758-b373-58faeb63fc0c",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "waitOnCompletion": true,
+          "parameters": {
+            "run_bronze": {
+              "value": "@pipeline().parameters.run_bronze",
+              "type": "Expression"
+            },
+            "run_silver": {
+              "value": "@pipeline().parameters.run_silver",
+              "type": "Expression"
+            },
+            "run_gold": {
+              "value": "@pipeline().parameters.run_gold",
+              "type": "Expression"
+            },
+            "telemetry_endpoint": {
+              "value": "@pipeline().parameters.telemetry_endpoint",
+              "type": "Expression"
+            },
+            "telemetry_key": {
+              "value": "@pipeline().parameters.telemetry_key",
+              "type": "Expression"
+            },
+            "telemetry_key_vault": {
+              "value": "@pipeline().parameters.telemetry_key_vault",
+              "type": "Expression"
+            },
+            "telemetry_key_secret": {
+              "value": "@pipeline().parameters.telemetry_key_secret",
+              "type": "Expression"
+            }
+          }
+        },
+        "externalReferences": {
+          "connection": "00000000-0000-0000-0000-000000000000"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": true
+        },
+        "dependsOn": [
+          {
+            "activity": "Pause 21",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Record education - school_admissions",
+        "type": "AppendVariable",
+        "dependsOn": [
+          {
+            "activity": "education - school_admissions",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "variableName": "failed_systems",
+          "value": "education - school_admissions"
+        }
+      },
+      {
+        "name": "Pause 22",
+        "type": "Wait",
+        "dependsOn": [
+          {
+            "activity": "education - school_admissions",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "waitTimeInSeconds": 60
+        }
+      },
+      {
+        "name": "education - pupil_records",
+        "type": "InvokePipeline",
+        "typeProperties": {
+          "operationType": "InvokeFabricPipeline",
+          "pipelineId": "3ed765ba-a087-506d-9a1b-5c867a6b81d0",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "waitOnCompletion": true,
+          "parameters": {
+            "run_bronze": {
+              "value": "@pipeline().parameters.run_bronze",
+              "type": "Expression"
+            },
+            "run_silver": {
+              "value": "@pipeline().parameters.run_silver",
+              "type": "Expression"
+            },
+            "run_gold": {
+              "value": "@pipeline().parameters.run_gold",
+              "type": "Expression"
+            },
+            "telemetry_endpoint": {
+              "value": "@pipeline().parameters.telemetry_endpoint",
+              "type": "Expression"
+            },
+            "telemetry_key": {
+              "value": "@pipeline().parameters.telemetry_key",
+              "type": "Expression"
+            },
+            "telemetry_key_vault": {
+              "value": "@pipeline().parameters.telemetry_key_vault",
+              "type": "Expression"
+            },
+            "telemetry_key_secret": {
+              "value": "@pipeline().parameters.telemetry_key_secret",
+              "type": "Expression"
+            }
+          }
+        },
+        "externalReferences": {
+          "connection": "00000000-0000-0000-0000-000000000000"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": true
+        },
+        "dependsOn": [
+          {
+            "activity": "Pause 22",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Record education - pupil_records",
+        "type": "AppendVariable",
+        "dependsOn": [
+          {
+            "activity": "education - pupil_records",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "variableName": "failed_systems",
+          "value": "education - pupil_records"
+        }
+      },
+      {
+        "name": "Pause 23",
+        "type": "Wait",
+        "dependsOn": [
+          {
+            "activity": "education - pupil_records",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "waitTimeInSeconds": 60
+        }
+      },
+      {
+        "name": "parking - parking_permits",
+        "type": "InvokePipeline",
+        "typeProperties": {
+          "operationType": "InvokeFabricPipeline",
+          "pipelineId": "de4565cb-4786-51e3-b595-abe981f4805f",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "waitOnCompletion": true,
+          "parameters": {
+            "run_bronze": {
+              "value": "@pipeline().parameters.run_bronze",
+              "type": "Expression"
+            },
+            "run_silver": {
+              "value": "@pipeline().parameters.run_silver",
+              "type": "Expression"
+            },
+            "run_gold": {
+              "value": "@pipeline().parameters.run_gold",
+              "type": "Expression"
+            },
+            "telemetry_endpoint": {
+              "value": "@pipeline().parameters.telemetry_endpoint",
+              "type": "Expression"
+            },
+            "telemetry_key": {
+              "value": "@pipeline().parameters.telemetry_key",
+              "type": "Expression"
+            },
+            "telemetry_key_vault": {
+              "value": "@pipeline().parameters.telemetry_key_vault",
+              "type": "Expression"
+            },
+            "telemetry_key_secret": {
+              "value": "@pipeline().parameters.telemetry_key_secret",
+              "type": "Expression"
+            }
+          }
+        },
+        "externalReferences": {
+          "connection": "00000000-0000-0000-0000-000000000000"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": true
+        },
+        "dependsOn": [
+          {
+            "activity": "Pause 23",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Record parking - parking_permits",
+        "type": "AppendVariable",
+        "dependsOn": [
+          {
+            "activity": "parking - parking_permits",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "variableName": "failed_systems",
+          "value": "parking - parking_permits"
+        }
+      },
+      {
+        "name": "Pause 24",
+        "type": "Wait",
+        "dependsOn": [
+          {
+            "activity": "parking - parking_permits",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "waitTimeInSeconds": 60
+        }
+      },
+      {
+        "name": "parking - penalty_charges",
+        "type": "InvokePipeline",
+        "typeProperties": {
+          "operationType": "InvokeFabricPipeline",
+          "pipelineId": "347366c5-5184-5f29-9f24-171ade75ebe3",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "waitOnCompletion": true,
+          "parameters": {
+            "run_bronze": {
+              "value": "@pipeline().parameters.run_bronze",
+              "type": "Expression"
+            },
+            "run_silver": {
+              "value": "@pipeline().parameters.run_silver",
+              "type": "Expression"
+            },
+            "run_gold": {
+              "value": "@pipeline().parameters.run_gold",
+              "type": "Expression"
+            },
+            "telemetry_endpoint": {
+              "value": "@pipeline().parameters.telemetry_endpoint",
+              "type": "Expression"
+            },
+            "telemetry_key": {
+              "value": "@pipeline().parameters.telemetry_key",
+              "type": "Expression"
+            },
+            "telemetry_key_vault": {
+              "value": "@pipeline().parameters.telemetry_key_vault",
+              "type": "Expression"
+            },
+            "telemetry_key_secret": {
+              "value": "@pipeline().parameters.telemetry_key_secret",
+              "type": "Expression"
+            }
+          }
+        },
+        "externalReferences": {
+          "connection": "00000000-0000-0000-0000-000000000000"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": true
+        },
+        "dependsOn": [
+          {
+            "activity": "Pause 24",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Record parking - penalty_charges",
+        "type": "AppendVariable",
+        "dependsOn": [
+          {
+            "activity": "parking - penalty_charges",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "variableName": "failed_systems",
+          "value": "parking - penalty_charges"
+        }
+      },
+      {
+        "name": "Pause 25",
+        "type": "Wait",
+        "dependsOn": [
+          {
+            "activity": "parking - penalty_charges",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "waitTimeInSeconds": 60
+        }
+      },
+      {
+        "name": "emergency - emergency_response",
+        "type": "InvokePipeline",
+        "typeProperties": {
+          "operationType": "InvokeFabricPipeline",
+          "pipelineId": "45ed7e61-9a31-570c-88c7-ab7f93cb2e02",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "waitOnCompletion": true,
+          "parameters": {
+            "run_bronze": {
+              "value": "@pipeline().parameters.run_bronze",
+              "type": "Expression"
+            },
+            "run_silver": {
+              "value": "@pipeline().parameters.run_silver",
+              "type": "Expression"
+            },
+            "run_gold": {
+              "value": "@pipeline().parameters.run_gold",
+              "type": "Expression"
+            },
+            "telemetry_endpoint": {
+              "value": "@pipeline().parameters.telemetry_endpoint",
+              "type": "Expression"
+            },
+            "telemetry_key": {
+              "value": "@pipeline().parameters.telemetry_key",
+              "type": "Expression"
+            },
+            "telemetry_key_vault": {
+              "value": "@pipeline().parameters.telemetry_key_vault",
+              "type": "Expression"
+            },
+            "telemetry_key_secret": {
+              "value": "@pipeline().parameters.telemetry_key_secret",
+              "type": "Expression"
+            }
+          }
+        },
+        "externalReferences": {
+          "connection": "00000000-0000-0000-0000-000000000000"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": true
+        },
+        "dependsOn": [
+          {
+            "activity": "Pause 25",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Record emergency - emergency_response",
+        "type": "AppendVariable",
+        "dependsOn": [
+          {
+            "activity": "emergency - emergency_response",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "variableName": "failed_systems",
+          "value": "emergency - emergency_response"
+        }
+      },
+      {
+        "name": "Pause 26",
+        "type": "Wait",
+        "dependsOn": [
+          {
+            "activity": "emergency - emergency_response",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "waitTimeInSeconds": 60
+        }
+      },
+      {
+        "name": "residents - golden_record",
+        "type": "InvokePipeline",
+        "typeProperties": {
+          "operationType": "InvokeFabricPipeline",
+          "pipelineId": "14d960d1-f0a9-58b0-b8b0-1876e21e2f24",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "waitOnCompletion": true,
+          "parameters": {
+            "run_bronze": {
+              "value": "@pipeline().parameters.run_bronze",
+              "type": "Expression"
+            },
+            "run_silver": {
+              "value": "@pipeline().parameters.run_silver",
+              "type": "Expression"
+            },
+            "run_gold": {
+              "value": "@pipeline().parameters.run_gold",
+              "type": "Expression"
+            },
+            "telemetry_endpoint": {
+              "value": "@pipeline().parameters.telemetry_endpoint",
+              "type": "Expression"
+            },
+            "telemetry_key": {
+              "value": "@pipeline().parameters.telemetry_key",
+              "type": "Expression"
+            },
+            "telemetry_key_vault": {
+              "value": "@pipeline().parameters.telemetry_key_vault",
+              "type": "Expression"
+            },
+            "telemetry_key_secret": {
+              "value": "@pipeline().parameters.telemetry_key_secret",
+              "type": "Expression"
+            }
+          }
+        },
+        "externalReferences": {
+          "connection": "00000000-0000-0000-0000-000000000000"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": true
+        },
+        "dependsOn": [
+          {
+            "activity": "Pause 26",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Record residents - golden_record",
+        "type": "AppendVariable",
+        "dependsOn": [
+          {
+            "activity": "residents - golden_record",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "variableName": "failed_systems",
+          "value": "residents - golden_record"
+        }
+      },
+      {
+        "name": "Pause 27",
+        "type": "Wait",
+        "dependsOn": [
+          {
+            "activity": "residents - golden_record",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "waitTimeInSeconds": 60
+        }
+      },
+      {
+        "name": "revenues - fraud_prevention",
+        "type": "InvokePipeline",
+        "typeProperties": {
+          "operationType": "InvokeFabricPipeline",
+          "pipelineId": "c45c7673-2237-5e2a-9314-7e58f86ee995",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "waitOnCompletion": true,
+          "parameters": {
+            "run_bronze": {
+              "value": "@pipeline().parameters.run_bronze",
+              "type": "Expression"
+            },
+            "run_silver": {
+              "value": "@pipeline().parameters.run_silver",
+              "type": "Expression"
+            },
+            "run_gold": {
+              "value": "@pipeline().parameters.run_gold",
+              "type": "Expression"
+            },
+            "telemetry_endpoint": {
+              "value": "@pipeline().parameters.telemetry_endpoint",
+              "type": "Expression"
+            },
+            "telemetry_key": {
+              "value": "@pipeline().parameters.telemetry_key",
+              "type": "Expression"
+            },
+            "telemetry_key_vault": {
+              "value": "@pipeline().parameters.telemetry_key_vault",
+              "type": "Expression"
+            },
+            "telemetry_key_secret": {
+              "value": "@pipeline().parameters.telemetry_key_secret",
+              "type": "Expression"
+            }
+          }
+        },
+        "externalReferences": {
+          "connection": "00000000-0000-0000-0000-000000000000"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": true
+        },
+        "dependsOn": [
+          {
+            "activity": "Pause 27",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Record revenues - fraud_prevention",
+        "type": "AppendVariable",
+        "dependsOn": [
+          {
+            "activity": "revenues - fraud_prevention",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "variableName": "failed_systems",
+          "value": "revenues - fraud_prevention"
+        }
+      },
+      {
+        "name": "Pause 28",
+        "type": "Wait",
+        "dependsOn": [
+          {
+            "activity": "revenues - fraud_prevention",
             "dependencyConditions": [
               "Completed"
             ]
@@ -1858,7 +2570,7 @@
         },
         "dependsOn": [
           {
-            "activity": "Pause 20",
+            "activity": "Pause 28",
             "dependencyConditions": [
               "Completed"
             ]
@@ -1882,11 +2594,100 @@
         }
       },
       {
-        "name": "Pause 21",
+        "name": "Pause 29",
         "type": "Wait",
         "dependsOn": [
           {
             "activity": "finance - general_ledger",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "waitTimeInSeconds": 60
+        }
+      },
+      {
+        "name": "finance - statutory_reporting",
+        "type": "InvokePipeline",
+        "typeProperties": {
+          "operationType": "InvokeFabricPipeline",
+          "pipelineId": "a066c3bf-66a8-5eae-9882-10acdcd83d3c",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "waitOnCompletion": true,
+          "parameters": {
+            "run_bronze": {
+              "value": "@pipeline().parameters.run_bronze",
+              "type": "Expression"
+            },
+            "run_silver": {
+              "value": "@pipeline().parameters.run_silver",
+              "type": "Expression"
+            },
+            "run_gold": {
+              "value": "@pipeline().parameters.run_gold",
+              "type": "Expression"
+            },
+            "telemetry_endpoint": {
+              "value": "@pipeline().parameters.telemetry_endpoint",
+              "type": "Expression"
+            },
+            "telemetry_key": {
+              "value": "@pipeline().parameters.telemetry_key",
+              "type": "Expression"
+            },
+            "telemetry_key_vault": {
+              "value": "@pipeline().parameters.telemetry_key_vault",
+              "type": "Expression"
+            },
+            "telemetry_key_secret": {
+              "value": "@pipeline().parameters.telemetry_key_secret",
+              "type": "Expression"
+            }
+          }
+        },
+        "externalReferences": {
+          "connection": "00000000-0000-0000-0000-000000000000"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": true
+        },
+        "dependsOn": [
+          {
+            "activity": "Pause 29",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Record finance - statutory_reporting",
+        "type": "AppendVariable",
+        "dependsOn": [
+          {
+            "activity": "finance - statutory_reporting",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "variableName": "failed_systems",
+          "value": "finance - statutory_reporting"
+        }
+      },
+      {
+        "name": "Pause 30",
+        "type": "Wait",
+        "dependsOn": [
+          {
+            "activity": "finance - statutory_reporting",
             "dependencyConditions": [
               "Completed"
             ]
@@ -1947,7 +2748,7 @@
         },
         "dependsOn": [
           {
-            "activity": "Pause 21",
+            "activity": "Pause 30",
             "dependencyConditions": [
               "Completed"
             ]
@@ -1968,6 +2769,985 @@
         "typeProperties": {
           "variableName": "failed_systems",
           "value": "finance - open_data"
+        }
+      },
+      {
+        "name": "Pause 31",
+        "type": "Wait",
+        "dependsOn": [
+          {
+            "activity": "finance - open_data",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "waitTimeInSeconds": 60
+        }
+      },
+      {
+        "name": "asset_management - asset_track",
+        "type": "InvokePipeline",
+        "typeProperties": {
+          "operationType": "InvokeFabricPipeline",
+          "pipelineId": "9ff848a2-2d7a-5141-9d84-ca3ec089bbb2",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "waitOnCompletion": true,
+          "parameters": {
+            "run_bronze": {
+              "value": "@pipeline().parameters.run_bronze",
+              "type": "Expression"
+            },
+            "run_silver": {
+              "value": "@pipeline().parameters.run_silver",
+              "type": "Expression"
+            },
+            "run_gold": {
+              "value": "@pipeline().parameters.run_gold",
+              "type": "Expression"
+            },
+            "telemetry_endpoint": {
+              "value": "@pipeline().parameters.telemetry_endpoint",
+              "type": "Expression"
+            },
+            "telemetry_key": {
+              "value": "@pipeline().parameters.telemetry_key",
+              "type": "Expression"
+            },
+            "telemetry_key_vault": {
+              "value": "@pipeline().parameters.telemetry_key_vault",
+              "type": "Expression"
+            },
+            "telemetry_key_secret": {
+              "value": "@pipeline().parameters.telemetry_key_secret",
+              "type": "Expression"
+            }
+          }
+        },
+        "externalReferences": {
+          "connection": "00000000-0000-0000-0000-000000000000"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": true
+        },
+        "dependsOn": [
+          {
+            "activity": "Pause 31",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Record asset_management - asset_track",
+        "type": "AppendVariable",
+        "dependsOn": [
+          {
+            "activity": "asset_management - asset_track",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "variableName": "failed_systems",
+          "value": "asset_management - asset_track"
+        }
+      },
+      {
+        "name": "Pause 32",
+        "type": "Wait",
+        "dependsOn": [
+          {
+            "activity": "asset_management - asset_track",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "waitTimeInSeconds": 60
+        }
+      },
+      {
+        "name": "corporate_services - info_request",
+        "type": "InvokePipeline",
+        "typeProperties": {
+          "operationType": "InvokeFabricPipeline",
+          "pipelineId": "1718343f-9358-598c-aae3-09ed5730d764",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "waitOnCompletion": true,
+          "parameters": {
+            "run_bronze": {
+              "value": "@pipeline().parameters.run_bronze",
+              "type": "Expression"
+            },
+            "run_silver": {
+              "value": "@pipeline().parameters.run_silver",
+              "type": "Expression"
+            },
+            "run_gold": {
+              "value": "@pipeline().parameters.run_gold",
+              "type": "Expression"
+            },
+            "telemetry_endpoint": {
+              "value": "@pipeline().parameters.telemetry_endpoint",
+              "type": "Expression"
+            },
+            "telemetry_key": {
+              "value": "@pipeline().parameters.telemetry_key",
+              "type": "Expression"
+            },
+            "telemetry_key_vault": {
+              "value": "@pipeline().parameters.telemetry_key_vault",
+              "type": "Expression"
+            },
+            "telemetry_key_secret": {
+              "value": "@pipeline().parameters.telemetry_key_secret",
+              "type": "Expression"
+            }
+          }
+        },
+        "externalReferences": {
+          "connection": "00000000-0000-0000-0000-000000000000"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": true
+        },
+        "dependsOn": [
+          {
+            "activity": "Pause 32",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Record corporate_services - info_request",
+        "type": "AppendVariable",
+        "dependsOn": [
+          {
+            "activity": "corporate_services - info_request",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "variableName": "failed_systems",
+          "value": "corporate_services - info_request"
+        }
+      },
+      {
+        "name": "Pause 33",
+        "type": "Wait",
+        "dependsOn": [
+          {
+            "activity": "corporate_services - info_request",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "waitTimeInSeconds": 60
+        }
+      },
+      {
+        "name": "finance - procurement",
+        "type": "InvokePipeline",
+        "typeProperties": {
+          "operationType": "InvokeFabricPipeline",
+          "pipelineId": "3121c289-2ea7-5655-8d87-b78a2feb24a5",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "waitOnCompletion": true,
+          "parameters": {
+            "run_bronze": {
+              "value": "@pipeline().parameters.run_bronze",
+              "type": "Expression"
+            },
+            "run_silver": {
+              "value": "@pipeline().parameters.run_silver",
+              "type": "Expression"
+            },
+            "run_gold": {
+              "value": "@pipeline().parameters.run_gold",
+              "type": "Expression"
+            },
+            "telemetry_endpoint": {
+              "value": "@pipeline().parameters.telemetry_endpoint",
+              "type": "Expression"
+            },
+            "telemetry_key": {
+              "value": "@pipeline().parameters.telemetry_key",
+              "type": "Expression"
+            },
+            "telemetry_key_vault": {
+              "value": "@pipeline().parameters.telemetry_key_vault",
+              "type": "Expression"
+            },
+            "telemetry_key_secret": {
+              "value": "@pipeline().parameters.telemetry_key_secret",
+              "type": "Expression"
+            }
+          }
+        },
+        "externalReferences": {
+          "connection": "00000000-0000-0000-0000-000000000000"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": true
+        },
+        "dependsOn": [
+          {
+            "activity": "Pause 33",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Record finance - procurement",
+        "type": "AppendVariable",
+        "dependsOn": [
+          {
+            "activity": "finance - procurement",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "variableName": "failed_systems",
+          "value": "finance - procurement"
+        }
+      },
+      {
+        "name": "Pause 34",
+        "type": "Wait",
+        "dependsOn": [
+          {
+            "activity": "finance - procurement",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "waitTimeInSeconds": 60
+        }
+      },
+      {
+        "name": "housing - housing_options",
+        "type": "InvokePipeline",
+        "typeProperties": {
+          "operationType": "InvokeFabricPipeline",
+          "pipelineId": "5b64692d-c6fb-5614-a91e-5f258abf1977",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "waitOnCompletion": true,
+          "parameters": {
+            "run_bronze": {
+              "value": "@pipeline().parameters.run_bronze",
+              "type": "Expression"
+            },
+            "run_silver": {
+              "value": "@pipeline().parameters.run_silver",
+              "type": "Expression"
+            },
+            "run_gold": {
+              "value": "@pipeline().parameters.run_gold",
+              "type": "Expression"
+            },
+            "telemetry_endpoint": {
+              "value": "@pipeline().parameters.telemetry_endpoint",
+              "type": "Expression"
+            },
+            "telemetry_key": {
+              "value": "@pipeline().parameters.telemetry_key",
+              "type": "Expression"
+            },
+            "telemetry_key_vault": {
+              "value": "@pipeline().parameters.telemetry_key_vault",
+              "type": "Expression"
+            },
+            "telemetry_key_secret": {
+              "value": "@pipeline().parameters.telemetry_key_secret",
+              "type": "Expression"
+            }
+          }
+        },
+        "externalReferences": {
+          "connection": "00000000-0000-0000-0000-000000000000"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": true
+        },
+        "dependsOn": [
+          {
+            "activity": "Pause 34",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Record housing - housing_options",
+        "type": "AppendVariable",
+        "dependsOn": [
+          {
+            "activity": "housing - housing_options",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "variableName": "failed_systems",
+          "value": "housing - housing_options"
+        }
+      },
+      {
+        "name": "Pause 35",
+        "type": "Wait",
+        "dependsOn": [
+          {
+            "activity": "housing - housing_options",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "waitTimeInSeconds": 60
+        }
+      },
+      {
+        "name": "infrastructure - road_watch",
+        "type": "InvokePipeline",
+        "typeProperties": {
+          "operationType": "InvokeFabricPipeline",
+          "pipelineId": "5f5c7a93-365f-5d9a-a1a8-6c06dd771c5b",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "waitOnCompletion": true,
+          "parameters": {
+            "run_bronze": {
+              "value": "@pipeline().parameters.run_bronze",
+              "type": "Expression"
+            },
+            "run_silver": {
+              "value": "@pipeline().parameters.run_silver",
+              "type": "Expression"
+            },
+            "run_gold": {
+              "value": "@pipeline().parameters.run_gold",
+              "type": "Expression"
+            },
+            "telemetry_endpoint": {
+              "value": "@pipeline().parameters.telemetry_endpoint",
+              "type": "Expression"
+            },
+            "telemetry_key": {
+              "value": "@pipeline().parameters.telemetry_key",
+              "type": "Expression"
+            },
+            "telemetry_key_vault": {
+              "value": "@pipeline().parameters.telemetry_key_vault",
+              "type": "Expression"
+            },
+            "telemetry_key_secret": {
+              "value": "@pipeline().parameters.telemetry_key_secret",
+              "type": "Expression"
+            }
+          }
+        },
+        "externalReferences": {
+          "connection": "00000000-0000-0000-0000-000000000000"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": true
+        },
+        "dependsOn": [
+          {
+            "activity": "Pause 35",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Record infrastructure - road_watch",
+        "type": "AppendVariable",
+        "dependsOn": [
+          {
+            "activity": "infrastructure - road_watch",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "variableName": "failed_systems",
+          "value": "infrastructure - road_watch"
+        }
+      },
+      {
+        "name": "Pause 36",
+        "type": "Wait",
+        "dependsOn": [
+          {
+            "activity": "infrastructure - road_watch",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "waitTimeInSeconds": 60
+        }
+      },
+      {
+        "name": "planning - planning_cases",
+        "type": "InvokePipeline",
+        "typeProperties": {
+          "operationType": "InvokeFabricPipeline",
+          "pipelineId": "1eae0b46-c41a-5bef-ae76-30d6938b3e9e",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "waitOnCompletion": true,
+          "parameters": {
+            "run_bronze": {
+              "value": "@pipeline().parameters.run_bronze",
+              "type": "Expression"
+            },
+            "run_silver": {
+              "value": "@pipeline().parameters.run_silver",
+              "type": "Expression"
+            },
+            "run_gold": {
+              "value": "@pipeline().parameters.run_gold",
+              "type": "Expression"
+            },
+            "telemetry_endpoint": {
+              "value": "@pipeline().parameters.telemetry_endpoint",
+              "type": "Expression"
+            },
+            "telemetry_key": {
+              "value": "@pipeline().parameters.telemetry_key",
+              "type": "Expression"
+            },
+            "telemetry_key_vault": {
+              "value": "@pipeline().parameters.telemetry_key_vault",
+              "type": "Expression"
+            },
+            "telemetry_key_secret": {
+              "value": "@pipeline().parameters.telemetry_key_secret",
+              "type": "Expression"
+            }
+          }
+        },
+        "externalReferences": {
+          "connection": "00000000-0000-0000-0000-000000000000"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": true
+        },
+        "dependsOn": [
+          {
+            "activity": "Pause 36",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Record planning - planning_cases",
+        "type": "AppendVariable",
+        "dependsOn": [
+          {
+            "activity": "planning - planning_cases",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "variableName": "failed_systems",
+          "value": "planning - planning_cases"
+        }
+      },
+      {
+        "name": "Pause 37",
+        "type": "Wait",
+        "dependsOn": [
+          {
+            "activity": "planning - planning_cases",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "waitTimeInSeconds": 60
+        }
+      },
+      {
+        "name": "public_health - health_insight",
+        "type": "InvokePipeline",
+        "typeProperties": {
+          "operationType": "InvokeFabricPipeline",
+          "pipelineId": "701639dd-8cf8-565b-a100-45d31c502cb9",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "waitOnCompletion": true,
+          "parameters": {
+            "run_bronze": {
+              "value": "@pipeline().parameters.run_bronze",
+              "type": "Expression"
+            },
+            "run_silver": {
+              "value": "@pipeline().parameters.run_silver",
+              "type": "Expression"
+            },
+            "run_gold": {
+              "value": "@pipeline().parameters.run_gold",
+              "type": "Expression"
+            },
+            "telemetry_endpoint": {
+              "value": "@pipeline().parameters.telemetry_endpoint",
+              "type": "Expression"
+            },
+            "telemetry_key": {
+              "value": "@pipeline().parameters.telemetry_key",
+              "type": "Expression"
+            },
+            "telemetry_key_vault": {
+              "value": "@pipeline().parameters.telemetry_key_vault",
+              "type": "Expression"
+            },
+            "telemetry_key_secret": {
+              "value": "@pipeline().parameters.telemetry_key_secret",
+              "type": "Expression"
+            }
+          }
+        },
+        "externalReferences": {
+          "connection": "00000000-0000-0000-0000-000000000000"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": true
+        },
+        "dependsOn": [
+          {
+            "activity": "Pause 37",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Record public_health - health_insight",
+        "type": "AppendVariable",
+        "dependsOn": [
+          {
+            "activity": "public_health - health_insight",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "variableName": "failed_systems",
+          "value": "public_health - health_insight"
+        }
+      },
+      {
+        "name": "Pause 38",
+        "type": "Wait",
+        "dependsOn": [
+          {
+            "activity": "public_health - health_insight",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "waitTimeInSeconds": 60
+        }
+      },
+      {
+        "name": "regulatory_services - civic_licence",
+        "type": "InvokePipeline",
+        "typeProperties": {
+          "operationType": "InvokeFabricPipeline",
+          "pipelineId": "1ec768aa-f478-5d0d-9b49-0d081ef6af8c",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "waitOnCompletion": true,
+          "parameters": {
+            "run_bronze": {
+              "value": "@pipeline().parameters.run_bronze",
+              "type": "Expression"
+            },
+            "run_silver": {
+              "value": "@pipeline().parameters.run_silver",
+              "type": "Expression"
+            },
+            "run_gold": {
+              "value": "@pipeline().parameters.run_gold",
+              "type": "Expression"
+            },
+            "telemetry_endpoint": {
+              "value": "@pipeline().parameters.telemetry_endpoint",
+              "type": "Expression"
+            },
+            "telemetry_key": {
+              "value": "@pipeline().parameters.telemetry_key",
+              "type": "Expression"
+            },
+            "telemetry_key_vault": {
+              "value": "@pipeline().parameters.telemetry_key_vault",
+              "type": "Expression"
+            },
+            "telemetry_key_secret": {
+              "value": "@pipeline().parameters.telemetry_key_secret",
+              "type": "Expression"
+            }
+          }
+        },
+        "externalReferences": {
+          "connection": "00000000-0000-0000-0000-000000000000"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": true
+        },
+        "dependsOn": [
+          {
+            "activity": "Pause 38",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Record regulatory_services - civic_licence",
+        "type": "AppendVariable",
+        "dependsOn": [
+          {
+            "activity": "regulatory_services - civic_licence",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "variableName": "failed_systems",
+          "value": "regulatory_services - civic_licence"
+        }
+      },
+      {
+        "name": "Pause 39",
+        "type": "Wait",
+        "dependsOn": [
+          {
+            "activity": "regulatory_services - civic_licence",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "waitTimeInSeconds": 60
+        }
+      },
+      {
+        "name": "residents - household_register",
+        "type": "InvokePipeline",
+        "typeProperties": {
+          "operationType": "InvokeFabricPipeline",
+          "pipelineId": "bc7f3cd5-78c9-542a-8578-e56053adf170",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "waitOnCompletion": true,
+          "parameters": {
+            "run_bronze": {
+              "value": "@pipeline().parameters.run_bronze",
+              "type": "Expression"
+            },
+            "run_silver": {
+              "value": "@pipeline().parameters.run_silver",
+              "type": "Expression"
+            },
+            "run_gold": {
+              "value": "@pipeline().parameters.run_gold",
+              "type": "Expression"
+            },
+            "telemetry_endpoint": {
+              "value": "@pipeline().parameters.telemetry_endpoint",
+              "type": "Expression"
+            },
+            "telemetry_key": {
+              "value": "@pipeline().parameters.telemetry_key",
+              "type": "Expression"
+            },
+            "telemetry_key_vault": {
+              "value": "@pipeline().parameters.telemetry_key_vault",
+              "type": "Expression"
+            },
+            "telemetry_key_secret": {
+              "value": "@pipeline().parameters.telemetry_key_secret",
+              "type": "Expression"
+            }
+          }
+        },
+        "externalReferences": {
+          "connection": "00000000-0000-0000-0000-000000000000"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": true
+        },
+        "dependsOn": [
+          {
+            "activity": "Pause 39",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Record residents - household_register",
+        "type": "AppendVariable",
+        "dependsOn": [
+          {
+            "activity": "residents - household_register",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "variableName": "failed_systems",
+          "value": "residents - household_register"
+        }
+      },
+      {
+        "name": "Pause 40",
+        "type": "Wait",
+        "dependsOn": [
+          {
+            "activity": "residents - household_register",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "waitTimeInSeconds": 60
+        }
+      },
+      {
+        "name": "revenues - business_rates",
+        "type": "InvokePipeline",
+        "typeProperties": {
+          "operationType": "InvokeFabricPipeline",
+          "pipelineId": "63bb3570-dd99-5396-bea2-6f9ea7fe00b4",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "waitOnCompletion": true,
+          "parameters": {
+            "run_bronze": {
+              "value": "@pipeline().parameters.run_bronze",
+              "type": "Expression"
+            },
+            "run_silver": {
+              "value": "@pipeline().parameters.run_silver",
+              "type": "Expression"
+            },
+            "run_gold": {
+              "value": "@pipeline().parameters.run_gold",
+              "type": "Expression"
+            },
+            "telemetry_endpoint": {
+              "value": "@pipeline().parameters.telemetry_endpoint",
+              "type": "Expression"
+            },
+            "telemetry_key": {
+              "value": "@pipeline().parameters.telemetry_key",
+              "type": "Expression"
+            },
+            "telemetry_key_vault": {
+              "value": "@pipeline().parameters.telemetry_key_vault",
+              "type": "Expression"
+            },
+            "telemetry_key_secret": {
+              "value": "@pipeline().parameters.telemetry_key_secret",
+              "type": "Expression"
+            }
+          }
+        },
+        "externalReferences": {
+          "connection": "00000000-0000-0000-0000-000000000000"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": true
+        },
+        "dependsOn": [
+          {
+            "activity": "Pause 40",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Record revenues - business_rates",
+        "type": "AppendVariable",
+        "dependsOn": [
+          {
+            "activity": "revenues - business_rates",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "variableName": "failed_systems",
+          "value": "revenues - business_rates"
+        }
+      },
+      {
+        "name": "Pause 41",
+        "type": "Wait",
+        "dependsOn": [
+          {
+            "activity": "revenues - business_rates",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "waitTimeInSeconds": 60
+        }
+      },
+      {
+        "name": "workforce - people_hub",
+        "type": "InvokePipeline",
+        "typeProperties": {
+          "operationType": "InvokeFabricPipeline",
+          "pipelineId": "87404d8a-12dc-585e-aa80-f43d6d5c078a",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "waitOnCompletion": true,
+          "parameters": {
+            "run_bronze": {
+              "value": "@pipeline().parameters.run_bronze",
+              "type": "Expression"
+            },
+            "run_silver": {
+              "value": "@pipeline().parameters.run_silver",
+              "type": "Expression"
+            },
+            "run_gold": {
+              "value": "@pipeline().parameters.run_gold",
+              "type": "Expression"
+            },
+            "telemetry_endpoint": {
+              "value": "@pipeline().parameters.telemetry_endpoint",
+              "type": "Expression"
+            },
+            "telemetry_key": {
+              "value": "@pipeline().parameters.telemetry_key",
+              "type": "Expression"
+            },
+            "telemetry_key_vault": {
+              "value": "@pipeline().parameters.telemetry_key_vault",
+              "type": "Expression"
+            },
+            "telemetry_key_secret": {
+              "value": "@pipeline().parameters.telemetry_key_secret",
+              "type": "Expression"
+            }
+          }
+        },
+        "externalReferences": {
+          "connection": "00000000-0000-0000-0000-000000000000"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": true
+        },
+        "dependsOn": [
+          {
+            "activity": "Pause 41",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Record workforce - people_hub",
+        "type": "AppendVariable",
+        "dependsOn": [
+          {
+            "activity": "workforce - people_hub",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "variableName": "failed_systems",
+          "value": "workforce - people_hub"
         }
       }
     ],

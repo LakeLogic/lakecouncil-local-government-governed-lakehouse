@@ -1,0 +1,43 @@
+version: 1.0.0
+info:
+  title: Bronze — Health Insight Ward Indicator
+  target_layer: bronze
+  description: Aggregate programme participation by ward. No clinical records.
+  table_name: '{bronze_layer}_health_insight_ward_indicator'
+  domain: public_health
+  system: health_insight
+model:
+  fields:
+  - name: observation_id
+    type: string
+    required: true
+    description: Observation id.
+  - name: ward_code
+    type: string
+    required: false
+    description: Ward code.
+  - name: period_month
+    type: date
+    required: false
+    description: Period month.
+  - name: participants
+    type: integer
+    required: false
+    description: Participants.
+  - name: eligible
+    type: integer
+    required: false
+    description: Eligible.
+source:
+  type: landing
+  path: '{landing_root}/ward_indicator'
+  format: csv
+  partition:
+    format: y_%Y/m_%m/d_%d/h_%H
+  load_mode: incremental
+  watermark_strategy: pipeline_log
+primary_key:
+- observation_id
+dataset: bronze_health_insight_ward_indicator
+compliance:
+  sensitivity: Internal

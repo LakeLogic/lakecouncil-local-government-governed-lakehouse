@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "pl_data_infrastructure_road_watch"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "5f5c7a93-365f-5d9a-a1a8-6c06dd771c5b"
+  }
+}

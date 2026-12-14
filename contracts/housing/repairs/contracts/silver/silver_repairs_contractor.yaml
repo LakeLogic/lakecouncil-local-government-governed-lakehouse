@@ -35,7 +35,7 @@ transformations:
     by:
     - contractor_code
     sort_by:
-    - null
+    - _lakelogic_processed_at
     order: desc
 dataset: silver_repairs_contractor
 source:

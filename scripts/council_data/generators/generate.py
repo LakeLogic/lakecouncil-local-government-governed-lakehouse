@@ -10,9 +10,9 @@ tests and the expected figures for the agreed metrics. One seed always gives the
 serves all three scales.
 
 No real person, property or organisation appears: names come from made-up lists, emails end in @example.test,
-phone numbers are in the 07700 900xxx drama range, property references are 12 digits in a made-up 99 range,
-postcodes use the LC area, which does not exist, and the contractors, care providers, utilities and suppliers
-are invented. Council tax charges are illustrative, not any council's.
+phone numbers are in the 07700 900xxx drama range, children are never named, property references are 12 digits in a made-up 99 range,
+postcodes use the LC area, which does not exist, and the schools, vehicles, contractors, care providers, utilities
+and suppliers are invented. Council tax and penalty charges are illustrative, not any council's.
 """
 from __future__ import annotations
 
@@ -26,6 +26,8 @@ from collections import defaultdict
 from datetime import date, datetime, timedelta
 from xml.sax.saxutils import escape
 
+from .more_services import add_services
+from .borough import add_borough
 from .pdf import write_text_pdf
 
 START, END = date(2026, 10, 1), date(2026, 11, 30)
@@ -690,12 +692,16 @@ def generate(scale: str, out: str, seed: int) -> dict:
         W.csv(landed("finance", "general_ledger", "supplier_payment", date.fromisoformat(d), f"supplier_payment_{d}.csv", hour=23),
               ["payment_id", "supplier_name", "service_code", "paid_on", "amount", "expense_type", "purchase_order"], grp)
 
+    # ------------------------------------------------------------ education, parking, children's social care, emergency response, person matching
+    more = add_services(W, landed, seed, START, END, days, mondays, pmap, people, occupied, streets, leavers, accounts, tenancies, claims, referrals, packages,
+                        avoid=[p1_unbilled, p2_twice, p3_spd_two_adults, mp_student, planted_humid])
+
     # ------------------------------------------------------------ manifest
     planted = {
         "1_occupied_property_not_billed": dict(what="An occupied property with no council tax account.", keys={"uprn": p1_unbilled},
-                                               rule="gold_property_billing_check: billing_status = 'occupied_not_billed'", action="flag", count=1),
+                                               rule="gold_property_billing_check: billing_status = 'missing_account'", action="flag", count=1),
         "2_two_accounts_on_one_property": dict(what="Two open council tax accounts on one property for the same dates.", keys={"uprn": p2_twice},
-                                               rule="gold_property_billing_check: billing_status = 'billed_twice'", action="flag", count=1),
+                                               rule="gold_property_billing_check: billing_status = 'multiple_accounts'", action="flag", count=1),
         "3_single_person_discount_with_two_adults": dict(what="A single person discount where the electoral register shows two adults.",
                                                          keys={"account_ref": acc_by_uprn[p3_spd_two_adults]["ref"]},
                                                          rule="gold_single_person_discount_check: reason = 'two_adults_on_register'", action="flag", count=1),
@@ -735,6 +741,9 @@ def generate(scale: str, out: str, seed: int) -> dict:
         "source_deletion": f"{withdrawn['submission_id']}: a duplicate web report withdrawn, kept with is_deleted = true",
         "privacy": "care records carry special-category tags and stay in the care domain; contact history erased after 2 years",
     }
+
+    for into, extra in zip((planted, must_pass, patterns), more[:3]):
+        into.update(extra)
 
     # expected figures, computed the way the Gold SQL computes them
     paid_by = defaultdict(float)
@@ -776,10 +785,13 @@ def generate(scale: str, out: str, seed: int) -> dict:
                         "household_collections_scheduled": sched, "closed_requests": len(closed_req), "complaints_answered": len(answered),
                         "occupied_properties": len(occ_uprns), "open_ct_accounts": len(accounts)},
     }, "reconciliation": {
-        "every_occupied_property_billed_once": f"{len(occ_uprns) - 2} of {len(occ_uprns)}: planted 1 and 2 are the exceptions",
+        "one_account_per_evidenced_home": f"{len(occ_uprns) - 2} of {len(occ_uprns)}: planted 1 and 2 are the exceptions",
         "bills_equal_charge_less_reductions": "every ct_bill row: gross_charge - discount_amount - support_amount = net_charge",
         "care_invoiced_equals_delivered": f"{round(gap, 2)} hours invoiced beyond delivered, planted 6 included",
     }}
+    expected["metrics"].update(more[3])
+    expected["metrics"]["_supporting"].update(more[4])
+    expected["borough"] = add_borough(W, landed, START, END, props, occupied, sp)
     manifest = {"blueprint": "LakeCouncil", "scale": scale, "seed": seed, "window": [START.isoformat(), END.isoformat()], "days": len(days),
                 "planted": planted, "must_pass": must_pass, "patterns": patterns, "expected": expected, "files": len(W.files)}
     with open(os.path.join(out, "manifest.json"), "w", encoding="utf-8", newline="\n") as fh:

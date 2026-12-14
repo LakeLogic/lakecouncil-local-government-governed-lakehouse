@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "pl_data_residents_golden_record"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "14d960d1-f0a9-58b0-b8b0-1876e21e2f24"
+  }
+}

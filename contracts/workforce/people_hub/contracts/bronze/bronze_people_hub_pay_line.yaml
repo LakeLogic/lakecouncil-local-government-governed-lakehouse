@@ -1,0 +1,41 @@
+version: 1.0.0
+info:
+  title: Bronze — People Hub Pay Line
+  target_layer: bronze
+  description: One regular pay line with earning date, excluding retrospective adjustments.
+  table_name: '{bronze_layer}_people_hub_pay_line'
+  domain: workforce
+  system: people_hub
+model:
+  fields:
+  - name: line_id
+    type: string
+    required: true
+    description: Line id.
+  - name: employment_id
+    type: string
+    required: false
+    description: Employment id.
+    pii: true
+    classification: resident_identifier
+  - name: earned_on
+    type: date
+    required: false
+    description: Earned on.
+  - name: amount_gbp
+    type: decimal
+    required: false
+    description: Amount gbp.
+source:
+  type: landing
+  path: '{landing_root}/pay_line'
+  format: csv
+  partition:
+    format: y_%Y/m_%m/d_%d/h_%H
+  load_mode: incremental
+  watermark_strategy: pipeline_log
+primary_key:
+- line_id
+dataset: bronze_people_hub_pay_line
+compliance:
+  sensitivity: Restricted

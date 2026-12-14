@@ -1,0 +1,59 @@
+version: 1.0.0
+info:
+  title: Silver — Procurement Purchase Order
+  target_layer: silver
+  description: One approved order, net of VAT.
+  table_name: '{silver_layer}_procurement_purchase_order'
+  system: procurement
+  domain: finance
+model:
+  fields:
+  - name: order_id
+    type: string
+    required: true
+    description: Order id.
+  - name: supplier_id
+    type: string
+    required: false
+    description: Supplier id.
+  - name: service_code
+    type: string
+    required: false
+    description: Service code.
+  - name: authorised_gbp
+    type: decimal
+    required: false
+    description: Authorised gbp.
+primary_key:
+- order_id
+quality:
+  row_rules:
+  - name: order_id_not_null
+    sql: order_id IS NOT NULL
+    category: completeness
+    description: Require a record identifier.
+  - name: authorised_gbp_valid
+    sql: authorised_gbp IS NOT NULL AND authorised_gbp >= 0
+    category: validity
+    description: Expected a non-negative amount.
+transformations:
+- deduplicate:
+    by:
+    - order_id
+    sort_by:
+    - _lakelogic_processed_at
+    order: desc
+dataset: silver_procurement_purchase_order
+source:
+  type: table
+  path: table:{bronze_root}.{bronze_layer}_procurement_purchase_order
+  load_mode: incremental
+  watermark_field: _lakelogic_processed_at
+metadata:
+  run_log_table: '{domain_catalog}.lakelogic_run_log'
+compliance:
+  sensitivity: Internal
+  retention:
+    period: P90D
+    starts: record_created
+    basis: Synthetic exercise only.

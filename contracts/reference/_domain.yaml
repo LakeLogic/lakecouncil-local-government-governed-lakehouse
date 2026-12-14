@@ -114,3 +114,13 @@ observatory:
   - failed
   enabled: false
   endpoint: ''
+
+products:
+- id: shared_calendar
+  name: Shared Calendar
+  description: One calendar that every domain joins to.
+  lifecycle: active
+  expected_outputs:
+  - id: gold_dim_date
+    name: Gold — Dim Date
+    kind: table

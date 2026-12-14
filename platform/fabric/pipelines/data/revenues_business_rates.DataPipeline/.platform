@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "pl_data_revenues_business_rates"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "63bb3570-dd99-5396-bea2-6f9ea7fe00b4"
+  }
+}

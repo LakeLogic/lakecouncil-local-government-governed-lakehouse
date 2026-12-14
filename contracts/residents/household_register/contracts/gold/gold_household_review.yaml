@@ -1,0 +1,61 @@
+version: 1.0.0
+info:
+  data_product: household_membership
+  data_product_output: gold_household_review
+  title: Gold — Household Review
+  target_layer: gold
+  description: One membership period compared with the resident master for current memberships only.
+  table_name: '{gold_layer}_household_review'
+  system: household_register
+  domain: residents
+model:
+  fields:
+  - name: member_id
+    type: string
+    required: true
+    description: Member id.
+    pii: true
+    classification: resident_identifier
+  - name: household_id
+    type: string
+    required: false
+    description: Household id.
+    pii: true
+    classification: resident_identifier
+  - name: uprn
+    type: string
+    required: false
+    description: Uprn.
+  - name: valid_from
+    type: date
+    required: false
+    description: Valid from.
+  - name: valid_to
+    type: date
+    required: false
+    description: Valid to.
+  - name: review_status
+    type: string
+    required: false
+    description: Review status.
+primary_key:
+- member_id
+transformations:
+- phase: pre
+  sql: "SELECT m.member_id,m.household_id,m.uprn,m.valid_from,m.valid_to,\n CASE WHEN m.valid_from IS NULL OR m.valid_to<m.valid_from\
+    \ THEN 'invalid_dates'\n WHEN m.valid_to IS NOT NULL THEN 'historical' WHEN g.master_person_id IS NULL THEN\
+    \ 'identity_review'\n WHEN g.uprn IS NULL OR g.uprn<>m.uprn THEN 'address_review' ELSE 'consistent' END review_status\n\
+    \ FROM source m LEFT JOIN gold_golden_record g ON m.resident_id=g.master_person_id"
+dataset: gold_household_review
+source:
+  type: table
+  path: table:`{domain_catalog_prefix}_residents`.{silver_layer}.{silver_layer}_household_register_membership
+  load_mode: full
+metadata:
+  run_log_table: '{domain_catalog}.lakelogic_run_log'
+compliance:
+  sensitivity: Restricted
+links:
+- name: gold_golden_record
+  type: table
+  path: table:`{domain_catalog_prefix}_residents`.{gold_layer}.{gold_layer}_golden_record

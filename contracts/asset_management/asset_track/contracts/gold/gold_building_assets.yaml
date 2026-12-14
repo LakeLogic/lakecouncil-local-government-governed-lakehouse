@@ -1,0 +1,52 @@
+version: 1.0.0
+info:
+  data_product: building_safety
+  data_product_output: gold_building_assets
+  title: Gold — Building Assets
+  target_layer: gold
+  description: One building with distinct units and maintained components. Aggregate each side separately.
+  table_name: '{gold_layer}_building_assets'
+  system: asset_track
+  domain: asset_management
+model:
+  fields:
+  - name: building_id
+    type: string
+    required: true
+    description: Building id.
+  - name: estate_id
+    type: string
+    required: false
+    description: Estate id.
+  - name: properties
+    type: integer
+    required: false
+    description: Properties.
+  - name: components
+    type: integer
+    required: false
+    description: Components.
+primary_key:
+- building_id
+transformations:
+- phase: pre
+  sql: "WITH units AS (SELECT building_id,COUNT(DISTINCT uprn) n FROM silver_asset_track_building_unit GROUP BY\
+    \ building_id),\n components AS (SELECT building_id,COUNT(*) n FROM silver_asset_track_asset GROUP BY building_id)\n\
+    \ SELECT b.building_id,b.estate_id,CAST(COALESCE(u.n,0) AS INT) properties,CAST(COALESCE(c.n,0) AS INT) components\n\
+    \ FROM source b LEFT JOIN units u ON u.building_id=b.building_id LEFT JOIN components c ON c.building_id=b.building_id"
+dataset: gold_building_assets
+source:
+  type: table
+  path: table:`{domain_catalog_prefix}_asset_management`.{silver_layer}.{silver_layer}_asset_track_building
+  load_mode: full
+metadata:
+  run_log_table: '{domain_catalog}.lakelogic_run_log'
+compliance:
+  sensitivity: Internal
+links:
+- name: silver_asset_track_building_unit
+  type: table
+  path: table:`{domain_catalog_prefix}_asset_management`.{silver_layer}.{silver_layer}_asset_track_building_unit
+- name: silver_asset_track_asset
+  type: table
+  path: table:`{domain_catalog_prefix}_asset_management`.{silver_layer}.{silver_layer}_asset_track_asset

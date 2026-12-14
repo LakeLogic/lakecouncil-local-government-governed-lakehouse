@@ -2,6 +2,8 @@
 # Pull it into a Studio project with "Extend or update" before a design change there.
 version: 1.0.0
 info:
+  data_product: housing_repairs
+  data_product_output: gold_fact_repair_job
   title: Gold — Fact Repair Job
   target_layer: gold
   description: 'grain: one row per repair: hours taken less hours paused, against the priority''s target, and whether the

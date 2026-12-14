@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "pl_data_finance_statutory_reporting"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "a066c3bf-66a8-5eae-9882-10acdcd83d3c"
+  }
+}

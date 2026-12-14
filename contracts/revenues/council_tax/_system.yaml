@@ -56,6 +56,7 @@ environments:
     domain_catalog_prefix: lakecouncil
     landing_path: abfss://{project_root}@onelake.dfs.fabric.microsoft.com/{domain_catalog_prefix}_{domain}.Lakehouse/Files/landing/{system}
     log_path: /lakehouse/default/Files/lakelogic_logs
+
 contracts:
 - layer: bronze
   entity: bronze_council_tax_ct_account
@@ -119,6 +120,7 @@ contracts:
   enabled: true
   depends_on:
   - silver_council_tax_ct_account
+  - silver_council_tax_ct_bill
 - layer: gold
   entity: gold_fact_ct_account_monthly
   path: contracts/gold/gold_fact_ct_account_monthly.yaml

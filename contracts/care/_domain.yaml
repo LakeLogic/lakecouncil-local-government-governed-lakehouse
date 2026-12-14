@@ -79,7 +79,7 @@ ownership:
   domain_owner: Care Data Engineering
   jira_project: ''
 compliance:
-  purpose: Adult social care referrals, assessments, care packages and provider visits, kept to arrange and pay for care.
+  purpose: Adult and children's social care referrals, assessments, plans, care packages and provider visits, kept to arrange care and protect children.
     Special category data, restricted to care staff.
   dpo_reviewed: true
   dpo_review:
@@ -117,3 +117,98 @@ observatory:
   - failed
   enabled: false
   endpoint: ''
+
+products:
+- id: care_provider_delivery
+  name: Care Provider Delivery
+  description: Care hours delivered against hours invoiced.
+  lifecycle: active
+  expected_outputs:
+  - id: gold_care_invoice_check
+    name: Gold — Care Invoice Check
+    kind: table
+  - id: gold_fact_care_package_monthly
+    name: Gold — Fact Care Package Monthly
+    kind: table
+  - id: gold_dim_provider
+    name: Gold — Dim Provider
+    kind: table
+- id: care_at_property
+  name: Care at a Property
+  description: 'One fact other services may use: someone at this property receives care.'
+  lifecycle: active
+  expected_outputs:
+  - id: gold_care_flag
+    name: Gold — Care Flag
+    kind: table
+- id: childrens_services_timeliness
+  name: Children's Services Timeliness
+  description: Referrals decided and plans reviewed on time.
+  lifecycle: active
+  expected_outputs:
+  - id: gold_fact_child_referral
+    name: Gold — Fact Child Referral
+    kind: table
+  - id: gold_child_plan_review_check
+    name: Gold — Child Plan Review Check
+    kind: table
+
+relationships:
+- from: Care referral
+  verb: leads to
+  to: Care assessment
+  cardinality: one_to_many
+  x-columns:
+    Care referral: referral_id
+    Care assessment: referral_id
+- from: Care provider
+  verb: is paid for
+  to: Care package
+  cardinality: one_to_many
+  x-columns:
+    Care provider: provider_code
+    Care package: provider_code
+- from: Care package
+  verb: is delivered by
+  to: Care visit
+  cardinality: one_to_many
+  x-columns:
+    Care package: package_ref
+    Care visit: package_ref
+- from: Child referral
+  verb: can lead to
+  to: Child plan
+  cardinality: unknown
+  x-columns:
+    Child referral: child_id
+    Child plan: child_id
+
+concepts:
+  Care referral:
+    definition: A request for the council to look at an adult's care needs.
+    identifier: referral_id
+  Care assessment:
+    definition: A decision on whether a person is eligible for care.
+    identifier: assessment_id
+    also_called:
+    - Assessment
+  Care package:
+    definition: Weekly care hours agreed for one person with one provider.
+    identifier: package_ref
+  Care visit:
+    definition: One visit by a care provider, with the hours delivered and invoiced.
+    identifier: visit_id
+    also_called:
+    - Carewell visit
+    not_to_be_confused_with: Care package, which is what was agreed, not what was delivered.
+  Child referral:
+    definition: A concern about a child, and whether it was decided in time.
+    identifier: referral_id
+  Child plan:
+    definition: A plan to support or protect a child, with its review date.
+    identifier: plan_ref
+  Care provider:
+    definition: A company that delivers care at home.
+    identifier: provider_code
+    also_called:
+    - Provider

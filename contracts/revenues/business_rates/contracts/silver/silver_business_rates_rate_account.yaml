@@ -1,0 +1,59 @@
+version: 1.0.0
+info:
+  title: Silver — Business Rates Rate Account
+  target_layer: silver
+  description: One business rate liability period, inclusive of the final day.
+  table_name: '{silver_layer}_business_rates_rate_account'
+  system: business_rates
+  domain: revenues
+model:
+  fields:
+  - name: rate_account_id
+    type: string
+    required: true
+    description: Rate account id.
+  - name: uprn
+    type: string
+    required: false
+    description: Uprn.
+  - name: operator_id
+    type: string
+    required: false
+    description: Operator id.
+  - name: liable_from
+    type: date
+    required: false
+    description: Liable from.
+  - name: liable_to
+    type: date
+    required: false
+    description: Liable to.
+primary_key:
+- rate_account_id
+quality:
+  row_rules:
+  - name: rate_account_id_not_null
+    sql: rate_account_id IS NOT NULL
+    category: completeness
+    description: Require a record identifier.
+transformations:
+- deduplicate:
+    by:
+    - rate_account_id
+    sort_by:
+    - _lakelogic_processed_at
+    order: desc
+dataset: silver_business_rates_rate_account
+source:
+  type: table
+  path: table:{bronze_root}.{bronze_layer}_business_rates_rate_account
+  load_mode: incremental
+  watermark_field: _lakelogic_processed_at
+metadata:
+  run_log_table: '{domain_catalog}.lakelogic_run_log'
+compliance:
+  sensitivity: Internal
+  retention:
+    period: P90D
+    starts: record_created
+    basis: Synthetic exercise only.

@@ -1,0 +1,59 @@
+version: 1.0.0
+info:
+  title: Silver — Info Request Request
+  target_layer: silver
+  description: Information requests with an illustrative service target per case.
+  table_name: '{silver_layer}_info_request_request'
+  system: info_request
+  domain: corporate_services
+model:
+  fields:
+  - name: request_id
+    type: string
+    required: true
+    description: Request id.
+  - name: service_code
+    type: string
+    required: false
+    description: Service code.
+  - name: opened_on
+    type: date
+    required: false
+    description: Opened on.
+  - name: target_on
+    type: date
+    required: false
+    description: Target on.
+  - name: completed_on
+    type: date
+    required: false
+    description: Completed on.
+primary_key:
+- request_id
+quality:
+  row_rules:
+  - name: request_id_not_null
+    sql: request_id IS NOT NULL
+    category: completeness
+    description: Require a record identifier.
+transformations:
+- deduplicate:
+    by:
+    - request_id
+    sort_by:
+    - _lakelogic_processed_at
+    order: desc
+dataset: silver_info_request_request
+source:
+  type: table
+  path: table:{bronze_root}.{bronze_layer}_info_request_request
+  load_mode: incremental
+  watermark_field: _lakelogic_processed_at
+metadata:
+  run_log_table: '{domain_catalog}.lakelogic_run_log'
+compliance:
+  sensitivity: Internal
+  retention:
+    period: P90D
+    starts: record_created
+    basis: Synthetic exercise only.

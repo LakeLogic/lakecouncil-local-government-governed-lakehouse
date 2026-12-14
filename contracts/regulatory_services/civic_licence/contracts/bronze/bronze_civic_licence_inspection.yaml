@@ -1,0 +1,43 @@
+version: 1.0.0
+info:
+  title: Bronze — Civic Licence Inspection
+  target_layer: bronze
+  description: One food inspection with optional corrective action.
+  table_name: '{bronze_layer}_civic_licence_inspection'
+  domain: regulatory_services
+  system: civic_licence
+model:
+  fields:
+  - name: inspection_id
+    type: string
+    required: true
+    description: Inspection id.
+  - name: premises_id
+    type: string
+    required: false
+    description: Premises id.
+  - name: inspected_on
+    type: date
+    required: false
+    description: Inspected on.
+  - name: follow_up_due
+    type: date
+    required: false
+    description: Follow up due.
+  - name: resolved_on
+    type: date
+    required: false
+    description: Resolved on.
+source:
+  type: landing
+  path: '{landing_root}/inspection'
+  format: csv
+  partition:
+    format: y_%Y/m_%m/d_%d/h_%H
+  load_mode: incremental
+  watermark_strategy: pipeline_log
+primary_key:
+- inspection_id
+dataset: bronze_civic_licence_inspection
+compliance:
+  sensitivity: Internal

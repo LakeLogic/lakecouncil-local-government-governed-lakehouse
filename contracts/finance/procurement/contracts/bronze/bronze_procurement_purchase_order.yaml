@@ -1,0 +1,39 @@
+version: 1.0.0
+info:
+  title: Bronze — Procurement Purchase Order
+  target_layer: bronze
+  description: One approved order, net of VAT.
+  table_name: '{bronze_layer}_procurement_purchase_order'
+  domain: finance
+  system: procurement
+model:
+  fields:
+  - name: order_id
+    type: string
+    required: true
+    description: Order id.
+  - name: supplier_id
+    type: string
+    required: false
+    description: Supplier id.
+  - name: service_code
+    type: string
+    required: false
+    description: Service code.
+  - name: authorised_gbp
+    type: decimal
+    required: false
+    description: Authorised gbp.
+source:
+  type: landing
+  path: '{landing_root}/purchase_order'
+  format: csv
+  partition:
+    format: y_%Y/m_%m/d_%d/h_%H
+  load_mode: incremental
+  watermark_strategy: pipeline_log
+primary_key:
+- order_id
+dataset: bronze_procurement_purchase_order
+compliance:
+  sensitivity: Internal

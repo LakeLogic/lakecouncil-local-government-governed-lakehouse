@@ -1,0 +1,31 @@
+version: 1.0.0
+info:
+  title: Bronze — Procurement Supplier
+  target_layer: bronze
+  description: One registered organisation supplying the council.
+  table_name: '{bronze_layer}_procurement_supplier'
+  domain: finance
+  system: procurement
+model:
+  fields:
+  - name: supplier_id
+    type: string
+    required: true
+    description: Supplier id.
+  - name: supplier_name
+    type: string
+    required: false
+    description: Supplier name.
+source:
+  type: landing
+  path: '{landing_root}/supplier'
+  format: csv
+  partition:
+    format: y_%Y/m_%m/d_%d/h_%H
+  load_mode: incremental
+  watermark_strategy: pipeline_log
+primary_key:
+- supplier_id
+dataset: bronze_procurement_supplier
+compliance:
+  sensitivity: Internal

@@ -1,0 +1,61 @@
+version: 1.0.0
+info:
+  title: Silver — Housing Options Night Charge
+  target_layer: silver
+  description: One invoiced night of temporary accommodation.
+  table_name: '{silver_layer}_housing_options_night_charge'
+  system: housing_options
+  domain: housing
+model:
+  fields:
+  - name: charge_id
+    type: string
+    required: true
+    description: Charge id.
+  - name: placement_id
+    type: string
+    required: false
+    description: Placement id.
+    pii: true
+    classification: resident_identifier
+  - name: night_date
+    type: date
+    required: false
+    description: Night date.
+  - name: charge_gbp
+    type: decimal
+    required: false
+    description: Charge gbp.
+primary_key:
+- charge_id
+quality:
+  row_rules:
+  - name: charge_id_not_null
+    sql: charge_id IS NOT NULL
+    category: completeness
+    description: Require a record identifier.
+  - name: charge_gbp_valid
+    sql: charge_gbp IS NOT NULL AND charge_gbp >= 0
+    category: validity
+    description: Expected a non-negative amount.
+transformations:
+- deduplicate:
+    by:
+    - charge_id
+    sort_by:
+    - _lakelogic_processed_at
+    order: desc
+dataset: silver_housing_options_night_charge
+source:
+  type: table
+  path: table:{bronze_root}.{bronze_layer}_housing_options_night_charge
+  load_mode: incremental
+  watermark_field: _lakelogic_processed_at
+metadata:
+  run_log_table: '{domain_catalog}.lakelogic_run_log'
+compliance:
+  sensitivity: Restricted
+  retention:
+    period: P90D
+    starts: record_created
+    basis: Synthetic exercise only.

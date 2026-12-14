@@ -114,3 +114,47 @@ observatory:
   - failed
   enabled: false
   endpoint: ''
+
+products:
+- id: waste_collections
+  name: Waste Collections
+  description: Households collected, bins missed and where each lorry went.
+  lifecycle: active
+  expected_outputs:
+  - id: gold_fact_collection
+    name: Gold — Fact Collection
+    kind: table
+  - id: gold_fact_vehicle_day
+    name: Gold — Fact Vehicle Day
+    kind: table
+
+relationships:
+- from: Bin round
+  verb: runs as
+  to: Bin collection
+  cardinality: one_to_many
+  x-columns:
+    Bin round: round_code
+    Bin collection: round_code
+- from: Bin round
+  verb: is reported in
+  to: Missed bin
+  cardinality: one_to_many
+  x-columns:
+    Bin round: round_code
+    Missed bin: round_code
+
+concepts:
+  Bin round:
+    definition: A route a lorry collects on one day of the week.
+    identifier: round_code
+    also_called:
+    - Round
+  Bin collection:
+    definition: One round on one day.
+    identifier: collection_id
+    also_called:
+    - Collection
+  Missed bin:
+    definition: A bin reported as not collected.
+    identifier: missed_id

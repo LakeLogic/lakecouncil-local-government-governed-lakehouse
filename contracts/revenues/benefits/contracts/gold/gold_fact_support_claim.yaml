@@ -2,6 +2,8 @@
 # Pull it into a Studio project with "Extend or update" before a design change there.
 version: 1.0.0
 info:
+  data_product: council_tax_account_billing
+  data_product_output: gold_fact_support_claim
   title: Gold — Fact Support Claim
   target_layer: gold
   description: 'grain: one row per council tax support claim: decision and days to decide.'

@@ -1,0 +1,45 @@
+version: 1.0.0
+info:
+  data_product: planning_decisions
+  data_product_output: gold_planning_cases_timeliness
+  title: Gold — Planning Cases Timeliness
+  target_layer: gold
+  description: Planning decisions against recorded targets on 30 November 2026. No statutory determination.
+  table_name: '{gold_layer}_planning_cases_timeliness'
+  system: planning_cases
+  domain: planning
+model:
+  fields:
+  - name: application_id
+    type: string
+    required: true
+    description: Application id.
+  - name: uprn
+    type: string
+    required: false
+    description: Uprn.
+  - name: target_on
+    type: date
+    required: false
+    description: Target on.
+  - name: review_status
+    type: string
+    required: false
+    description: Review status.
+primary_key:
+- application_id
+transformations:
+- phase: pre
+  sql: "SELECT application_id,uprn,target_on,\n CASE WHEN target_on IS NULL OR opened_on IS NULL OR opened_on>target_on\
+    \ OR completed_on<opened_on THEN 'date_review'\n WHEN completed_on IS NULL OR completed_on>DATE '2026-11-30'\
+    \ THEN CASE WHEN target_on<DATE '2026-11-30' THEN 'overdue' ELSE 'open' END\n WHEN completed_on>target_on THEN\
+    \ 'completed_late' ELSE 'on_time' END review_status FROM source WHERE opened_on IS NULL OR opened_on<=DATE '2026-11-30'"
+dataset: gold_planning_cases_timeliness
+source:
+  type: table
+  path: table:`{domain_catalog_prefix}_planning`.{silver_layer}.{silver_layer}_planning_cases_application
+  load_mode: full
+metadata:
+  run_log_table: '{domain_catalog}.lakelogic_run_log'
+compliance:
+  sensitivity: Internal

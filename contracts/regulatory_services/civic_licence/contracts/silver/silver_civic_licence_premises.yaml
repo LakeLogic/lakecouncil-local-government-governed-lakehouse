@@ -1,0 +1,55 @@
+version: 1.0.0
+info:
+  title: Silver — Civic Licence Premises
+  target_layer: silver
+  description: One registered food premises and operator.
+  table_name: '{silver_layer}_civic_licence_premises'
+  system: civic_licence
+  domain: regulatory_services
+model:
+  fields:
+  - name: premises_id
+    type: string
+    required: true
+    description: Premises id.
+  - name: uprn
+    type: string
+    required: false
+    description: Uprn.
+  - name: operator_id
+    type: string
+    required: false
+    description: Operator id.
+  - name: opened_on
+    type: date
+    required: false
+    description: Opened on.
+primary_key:
+- premises_id
+quality:
+  row_rules:
+  - name: premises_id_not_null
+    sql: premises_id IS NOT NULL
+    category: completeness
+    description: Require a record identifier.
+transformations:
+- deduplicate:
+    by:
+    - premises_id
+    sort_by:
+    - _lakelogic_processed_at
+    order: desc
+dataset: silver_civic_licence_premises
+source:
+  type: table
+  path: table:{bronze_root}.{bronze_layer}_civic_licence_premises
+  load_mode: incremental
+  watermark_field: _lakelogic_processed_at
+metadata:
+  run_log_table: '{domain_catalog}.lakelogic_run_log'
+compliance:
+  sensitivity: Internal
+  retention:
+    period: P90D
+    starts: record_created
+    basis: Synthetic exercise only.

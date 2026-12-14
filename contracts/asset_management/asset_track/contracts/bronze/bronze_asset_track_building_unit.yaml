@@ -1,0 +1,35 @@
+version: 1.0.0
+info:
+  title: Bronze — Asset Track Building Unit
+  target_layer: bronze
+  description: A property address within a block. Shared equipment belongs to the block.
+  table_name: '{bronze_layer}_asset_track_building_unit'
+  domain: asset_management
+  system: asset_track
+model:
+  fields:
+  - name: unit_id
+    type: string
+    required: true
+    description: Unit id.
+  - name: building_id
+    type: string
+    required: false
+    description: Building id.
+  - name: uprn
+    type: string
+    required: false
+    description: Uprn.
+source:
+  type: landing
+  path: '{landing_root}/building_unit'
+  format: csv
+  partition:
+    format: y_%Y/m_%m/d_%d/h_%H
+  load_mode: incremental
+  watermark_strategy: pipeline_log
+primary_key:
+- unit_id
+dataset: bronze_asset_track_building_unit
+compliance:
+  sensitivity: Internal

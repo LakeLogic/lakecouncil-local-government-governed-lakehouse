@@ -1,0 +1,45 @@
+version: 1.0.0
+info:
+  data_product: supplier_assurance
+  data_product_output: gold_organisation_roles
+  title: Gold — Organisation Roles
+  target_layer: gold
+  description: One organisation with counts of distinct local IDs by role. No fuzzy name matching.
+  table_name: '{gold_layer}_organisation_roles'
+  system: procurement
+  domain: finance
+model:
+  fields:
+  - name: organisation_id
+    type: string
+    required: true
+    description: Organisation id.
+  - name: supplier_records
+    type: integer
+    required: false
+    description: Supplier records.
+  - name: premises_operators
+    type: integer
+    required: false
+    description: Premises operators.
+  - name: accommodation_providers
+    type: integer
+    required: false
+    description: Accommodation providers.
+primary_key:
+- organisation_id
+transformations:
+- phase: pre
+  sql: "SELECT organisation_id,\n CAST(COUNT(DISTINCT CASE WHEN role_type='supplier' THEN local_ref END) AS INT)\
+    \ supplier_records,\n CAST(COUNT(DISTINCT CASE WHEN role_type='operator' THEN local_ref END) AS INT) premises_operators,\n\
+    \ CAST(COUNT(DISTINCT CASE WHEN role_type='accommodation' THEN local_ref END) AS INT) accommodation_providers\n\
+    \ FROM source GROUP BY organisation_id"
+dataset: gold_organisation_roles
+source:
+  type: table
+  path: table:`{domain_catalog_prefix}_finance`.{silver_layer}.{silver_layer}_procurement_organisation_role
+  load_mode: full
+metadata:
+  run_log_table: '{domain_catalog}.lakelogic_run_log'
+compliance:
+  sensitivity: Internal

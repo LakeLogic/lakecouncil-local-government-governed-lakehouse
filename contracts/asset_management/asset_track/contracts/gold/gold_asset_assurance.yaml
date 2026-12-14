@@ -1,0 +1,50 @@
+version: 1.0.0
+info:
+  data_product: building_safety
+  data_product_output: gold_asset_assurance
+  title: Gold — Asset Assurance
+  target_layer: gold
+  description: Latest certificate per component at the exercise close, 30 November 2026.
+  table_name: '{gold_layer}_asset_assurance'
+  system: asset_track
+  domain: asset_management
+model:
+  fields:
+  - name: asset_id
+    type: string
+    required: true
+    description: Asset id.
+  - name: building_id
+    type: string
+    required: false
+    description: Building id.
+  - name: expires_on
+    type: date
+    required: false
+    description: Expires on.
+  - name: review_status
+    type: string
+    required: false
+    description: Review status.
+primary_key:
+- asset_id
+transformations:
+- phase: pre
+  sql: "WITH ranked AS (SELECT *,ROW_NUMBER() OVER(PARTITION BY asset_id ORDER BY checked_on DESC,inspection_id\
+    \ DESC) rn\n FROM silver_asset_track_inspection WHERE checked_on<=DATE '2026-11-30')\n SELECT a.asset_id,a.building_id,i.expires_on,CASE\
+    \ WHEN i.inspection_id IS NULL OR i.expires_on IS NULL THEN 'missing_certificate'\n WHEN i.outcome<>'pass' OR\
+    \ i.outcome IS NULL THEN 'inspect' WHEN i.expires_on<DATE '2026-11-30' THEN 'expired' ELSE 'current' END review_status\n\
+    \ FROM source a LEFT JOIN ranked i ON a.asset_id=i.asset_id AND i.rn=1"
+dataset: gold_asset_assurance
+source:
+  type: table
+  path: table:`{domain_catalog_prefix}_asset_management`.{silver_layer}.{silver_layer}_asset_track_asset
+  load_mode: full
+metadata:
+  run_log_table: '{domain_catalog}.lakelogic_run_log'
+compliance:
+  sensitivity: Internal
+links:
+- name: silver_asset_track_inspection
+  type: table
+  path: table:`{domain_catalog_prefix}_asset_management`.{silver_layer}.{silver_layer}_asset_track_inspection

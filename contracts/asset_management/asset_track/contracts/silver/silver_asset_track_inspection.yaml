@@ -1,0 +1,59 @@
+version: 1.0.0
+info:
+  title: Silver — Asset Track Inspection
+  target_layer: silver
+  description: One inspection certificate. Inspection ID breaks same-day ties.
+  table_name: '{silver_layer}_asset_track_inspection'
+  system: asset_track
+  domain: asset_management
+model:
+  fields:
+  - name: inspection_id
+    type: string
+    required: true
+    description: Inspection id.
+  - name: asset_id
+    type: string
+    required: false
+    description: Asset id.
+  - name: checked_on
+    type: date
+    required: false
+    description: Checked on.
+  - name: expires_on
+    type: date
+    required: false
+    description: Expires on.
+  - name: outcome
+    type: string
+    required: false
+    description: Outcome.
+primary_key:
+- inspection_id
+quality:
+  row_rules:
+  - name: inspection_id_not_null
+    sql: inspection_id IS NOT NULL
+    category: completeness
+    description: Require a record identifier.
+transformations:
+- deduplicate:
+    by:
+    - inspection_id
+    sort_by:
+    - _lakelogic_processed_at
+    order: desc
+dataset: silver_asset_track_inspection
+source:
+  type: table
+  path: table:{bronze_root}.{bronze_layer}_asset_track_inspection
+  load_mode: incremental
+  watermark_field: _lakelogic_processed_at
+metadata:
+  run_log_table: '{domain_catalog}.lakelogic_run_log'
+compliance:
+  sensitivity: Internal
+  retention:
+    period: P90D
+    starts: record_created
+    basis: Synthetic exercise only.

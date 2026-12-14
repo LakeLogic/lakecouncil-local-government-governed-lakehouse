@@ -4,11 +4,13 @@ version: 1.0.0
 info:
   title: Gold — Property Billing Check
   target_layer: gold
-  description: 'grain: one row per residential property: occupied (an elector registered or a tenancy active) against the
-    council tax accounts open on it. Every occupied property should be billed exactly once.'
+  description: One current residential property. Compare occupancy evidence and open accounts with November 2026
+    instalments. Flags prompt review.
   table_name: '{gold_layer}_property_billing_check'
   system: council_tax
   domain: revenues
+  data_product: property_and_premises_checks
+  data_product_output: gold_property_billing_check
 model:
   fields:
   - name: uprn
@@ -18,7 +20,7 @@ model:
   - name: occupied
     type: boolean
     required: false
-    description: Someone lives there.
+    description: Evidence from a tenancy or elector. False means unconfirmed.
   - name: open_accounts
     type: integer
     required: false
@@ -26,18 +28,25 @@ model:
   - name: billing_status
     type: string
     required: false
-    description: billed_once, occupied_not_billed, billed_twice, billed_but_empty or empty_not_billed.
+    description: Account, occupancy and monthly instalment review status.
+  - name: bill_count
+    type: integer
+    required: true
+    description: Distinct November instalments against open accounts.
 primary_key:
 - uprn
 transformations:
 - phase: pre
-  sql: "WITH occ AS (\n  SELECT uprn FROM silver_electoral_register_elector WHERE left_on IS NULL\n  UNION SELECT uprn FROM\
-    \ silver_housing_management_tenancy WHERE status = 'active'),\nacc AS (SELECT uprn, COUNT(*) AS n FROM silver_council_tax_ct_account\
-    \ WHERE status = 'open' GROUP BY uprn)\nSELECT p.uprn, o.uprn IS NOT NULL AS occupied, COALESCE(a.n, 0) AS open_accounts,\n\
-    \  CASE WHEN o.uprn IS NOT NULL AND COALESCE(a.n, 0) = 0 THEN 'occupied_not_billed'\n       WHEN COALESCE(a.n, 0) > 1\
-    \ THEN 'billed_twice'\n       WHEN o.uprn IS NULL AND COALESCE(a.n, 0) = 1 THEN 'billed_but_empty'\n       WHEN o.uprn\
-    \ IS NULL THEN 'empty_not_billed' ELSE 'billed_once' END AS billing_status\nFROM source p LEFT JOIN occ o ON o.uprn =\
-    \ p.uprn LEFT JOIN acc a ON a.uprn = p.uprn\nWHERE p.is_residential AND p.retired_on IS NULL"
+  sql: "WITH evidence AS (\n SELECT uprn FROM silver_electoral_register_elector WHERE left_on IS NULL\n UNION SELECT\
+    \ uprn FROM silver_housing_management_tenancy WHERE status='active'),\n accounts AS (\n SELECT a.uprn, COUNT(DISTINCT\
+    \ a.account_ref) AS n, COUNT(DISTINCT b.bill_id) AS bills\n FROM silver_council_tax_ct_account a LEFT JOIN silver_council_tax_ct_bill\
+    \ b\n ON a.account_ref=b.account_ref AND b.period_month=DATE '2026-11-01'\n WHERE a.status='open' GROUP BY a.uprn)\n\
+    SELECT p.uprn, e.uprn IS NOT NULL AS occupied, CAST(COALESCE(a.n,0) AS INT) AS open_accounts,\n CASE WHEN a.n>1\
+    \ THEN 'multiple_accounts'\n WHEN e.uprn IS NOT NULL AND a.n IS NULL THEN 'missing_account'\n WHEN a.n IS NULL\
+    \ THEN 'no_evidence'\n WHEN a.bills=0 THEN 'missing_instalment'\n WHEN a.bills>1 THEN 'multiple_instalments'\n\
+    \ WHEN e.uprn IS NULL THEN 'occupancy_unconfirmed'\n ELSE 'one_instalment' END AS billing_status, CAST(COALESCE(a.bills,0)\
+    \ AS INT) AS bill_count\nFROM source p LEFT JOIN evidence e ON e.uprn=p.uprn LEFT JOIN accounts a ON a.uprn=p.uprn\n\
+    WHERE p.is_residential AND p.retired_on IS NULL"
 links:
 - name: silver_electoral_register_elector
   type: table
@@ -48,19 +57,20 @@ links:
 - name: silver_council_tax_ct_account
   type: table
   path: table:`{domain_catalog_prefix}_revenues`.{silver_layer}.{silver_layer}_council_tax_ct_account
+- name: silver_council_tax_ct_bill
+  type: table
+  path: table:`{domain_catalog_prefix}_revenues`.{silver_layer}.{silver_layer}_council_tax_ct_bill
 dataset: gold_property_billing_check
 source:
   type: table
   path: table:`{domain_catalog_prefix}_places`.{silver_layer}.{silver_layer}_address_register_property
-  load_mode: incremental
-  watermark_field: _lakelogic_processed_at
+  load_mode: full
 metadata:
   run_log_table: '{domain_catalog}.lakelogic_run_log'
 compliance:
   sensitivity: Internal
-
 downstream:
-  - type: semantic_model
-    name: sm_lakecouncil_services
-    platform: powerbi
-    description: Council services model, DirectQuery on the Fabric Lakehouse SQL endpoint.
+- type: semantic_model
+  name: sm_lakecouncil_services
+  platform: powerbi
+  description: Council services model, DirectQuery on the Fabric Lakehouse SQL endpoint.

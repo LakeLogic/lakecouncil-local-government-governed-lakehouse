@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "pl_data_planning_planning_cases"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "1eae0b46-c41a-5bef-ae76-30d6938b3e9e"
+  }
+}

@@ -1,0 +1,59 @@
+version: 1.0.0
+info:
+  title: Silver — People Hub Employment
+  target_layer: silver
+  description: One employment period. End date inclusive.
+  table_name: '{silver_layer}_people_hub_employment'
+  system: people_hub
+  domain: workforce
+model:
+  fields:
+  - name: employment_id
+    type: string
+    required: true
+    description: Employment id.
+    pii: true
+    classification: resident_identifier
+  - name: employee_ref
+    type: string
+    required: false
+    description: Employee ref.
+    pii: true
+    classification: employee_identifier
+  - name: started_on
+    type: date
+    required: false
+    description: Started on.
+  - name: ended_on
+    type: date
+    required: false
+    description: Ended on.
+primary_key:
+- employment_id
+quality:
+  row_rules:
+  - name: employment_id_not_null
+    sql: employment_id IS NOT NULL
+    category: completeness
+    description: Require a record identifier.
+transformations:
+- deduplicate:
+    by:
+    - employment_id
+    sort_by:
+    - _lakelogic_processed_at
+    order: desc
+dataset: silver_people_hub_employment
+source:
+  type: table
+  path: table:{bronze_root}.{bronze_layer}_people_hub_employment
+  load_mode: incremental
+  watermark_field: _lakelogic_processed_at
+metadata:
+  run_log_table: '{domain_catalog}.lakelogic_run_log'
+compliance:
+  sensitivity: Restricted
+  retention:
+    period: P90D
+    starts: record_created
+    basis: Synthetic exercise only.

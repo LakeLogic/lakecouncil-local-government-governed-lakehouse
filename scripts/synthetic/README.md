@@ -60,6 +60,8 @@ This bundle gives every table plain contract-shaped rows. For the council story 
   - bronze_building_sensors_sensor_reading
   - bronze_care_providers_carewell_visit
   - bronze_care_providers_homeline_shift
+  - bronze_childrens_social_care_child_plan
+  - bronze_childrens_social_care_child_referral
   - bronze_contact_crm_complaint
   - bronze_contact_crm_contact
   - bronze_contact_crm_request
@@ -72,15 +74,26 @@ This bundle gives every table plain contract-shaped rows. For the council story 
   - bronze_council_tax_ct_disregard
   - bronze_council_tax_ct_liable_person
   - bronze_electoral_register_elector
+  - bronze_emergency_response_affected_property
+  - bronze_emergency_response_incident
+  - bronze_emergency_response_welfare_check
   - bronze_general_ledger_journal_entry
   - bronze_general_ledger_supplier_payment
   - bronze_housing_management_rent_charge
   - bronze_housing_management_rent_payment
   - bronze_housing_management_tenancy
   - bronze_online_forms_form_submission
+  - bronze_parking_permits_permit
   - bronze_payments_ct_payment
+  - bronze_penalty_charges_pcn_payment
+  - bronze_penalty_charges_penalty_charge
+  - bronze_pupil_records_attendance
+  - bronze_pupil_records_ehc_plan
+  - bronze_pupil_records_pupil
   - bronze_repairs_contractor
   - bronze_repairs_repair_job
+  - bronze_school_admissions_application
+  - bronze_school_admissions_school
   - bronze_street_works_street_work
   - bronze_valuation_list_valuation_band
   - bronze_vehicle_trackers_vehicle_position

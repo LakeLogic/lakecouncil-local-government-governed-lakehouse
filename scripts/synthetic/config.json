@@ -30,6 +30,12 @@
       "parent_column": "referral_id"
     },
     {
+      "child": "bronze_childrens_social_care_child_plan",
+      "child_column": "child_id",
+      "parent": "bronze_childrens_social_care_child_referral",
+      "parent_column": "child_id"
+    },
+    {
       "child": "bronze_council_tax_ct_bill",
       "child_column": "account_ref",
       "parent": "bronze_council_tax_ct_account",
@@ -54,6 +60,18 @@
       "parent_column": "account_ref"
     },
     {
+      "child": "bronze_emergency_response_affected_property",
+      "child_column": "incident_id",
+      "parent": "bronze_emergency_response_incident",
+      "parent_column": "incident_id"
+    },
+    {
+      "child": "bronze_emergency_response_welfare_check",
+      "child_column": "incident_id",
+      "parent": "bronze_emergency_response_incident",
+      "parent_column": "incident_id"
+    },
+    {
       "child": "bronze_housing_management_rent_charge",
       "child_column": "tenancy_ref",
       "parent": "bronze_housing_management_tenancy",
@@ -66,10 +84,40 @@
       "parent_column": "tenancy_ref"
     },
     {
+      "child": "bronze_penalty_charges_pcn_payment",
+      "child_column": "pcn_ref",
+      "parent": "bronze_penalty_charges_penalty_charge",
+      "parent_column": "pcn_ref"
+    },
+    {
+      "child": "bronze_pupil_records_attendance",
+      "child_column": "pupil_ref",
+      "parent": "bronze_pupil_records_pupil",
+      "parent_column": "pupil_ref"
+    },
+    {
+      "child": "bronze_pupil_records_ehc_plan",
+      "child_column": "pupil_ref",
+      "parent": "bronze_pupil_records_pupil",
+      "parent_column": "pupil_ref"
+    },
+    {
+      "child": "bronze_pupil_records_pupil",
+      "child_column": "school_code",
+      "parent": "bronze_school_admissions_school",
+      "parent_column": "school_code"
+    },
+    {
       "child": "bronze_repairs_repair_job",
       "child_column": "contractor_code",
       "parent": "bronze_repairs_contractor",
       "parent_column": "contractor_code"
+    },
+    {
+      "child": "bronze_school_admissions_application",
+      "child_column": "school_code",
+      "parent": "bronze_school_admissions_school",
+      "parent_column": "school_code"
     },
     {
       "child": "bronze_waste_collection_collection",

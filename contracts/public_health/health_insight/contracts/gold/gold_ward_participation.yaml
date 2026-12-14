@@ -1,0 +1,49 @@
+version: 1.0.0
+info:
+  data_product: health_participation
+  data_product_output: gold_ward_participation
+  title: Gold — Ward Participation
+  target_layer: gold
+  description: Illustrative suppression of small groups including complements. No public release implied.
+  table_name: '{gold_layer}_ward_participation'
+  system: health_insight
+  domain: public_health
+model:
+  fields:
+  - name: observation_id
+    type: string
+    required: true
+    description: Observation id.
+  - name: ward_code
+    type: string
+    required: false
+    description: Ward code.
+  - name: period_month
+    type: date
+    required: false
+    description: Period month.
+  - name: participation_rate
+    type: decimal
+    required: false
+    description: Participation rate.
+  - name: review_status
+    type: string
+    required: false
+    description: Review status.
+primary_key:
+- observation_id
+transformations:
+- phase: pre
+  sql: "SELECT observation_id,ward_code,period_month,\n CASE WHEN participants>=5 AND eligible-participants>=5 THEN\
+    \ CAST(1.0*participants/eligible AS DECIMAL(10,4)) END participation_rate,\n CASE WHEN eligible IS NULL OR participants\
+    \ IS NULL OR eligible<=0 OR participants<0 OR participants>eligible THEN 'invalid'\n WHEN participants<5 OR\
+    \ eligible-participants<5 THEN 'withheld' ELSE 'available' END review_status FROM source"
+dataset: gold_ward_participation
+source:
+  type: table
+  path: table:`{domain_catalog_prefix}_public_health`.{silver_layer}.{silver_layer}_health_insight_ward_indicator
+  load_mode: full
+metadata:
+  run_log_table: '{domain_catalog}.lakelogic_run_log'
+compliance:
+  sensitivity: Internal

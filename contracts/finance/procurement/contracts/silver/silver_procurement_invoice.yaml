@@ -1,0 +1,63 @@
+version: 1.0.0
+info:
+  title: Silver — Procurement Invoice
+  target_layer: silver
+  description: One accounts payable entry, net of VAT. A supplier reference may be submitted twice.
+  table_name: '{silver_layer}_procurement_invoice'
+  system: procurement
+  domain: finance
+model:
+  fields:
+  - name: invoice_id
+    type: string
+    required: true
+    description: Invoice id.
+  - name: supplier_id
+    type: string
+    required: false
+    description: Supplier id.
+  - name: supplier_ref
+    type: string
+    required: false
+    description: Supplier ref.
+  - name: order_id
+    type: string
+    required: false
+    description: Order id.
+  - name: invoice_gbp
+    type: decimal
+    required: false
+    description: Invoice gbp.
+primary_key:
+- invoice_id
+quality:
+  row_rules:
+  - name: invoice_id_not_null
+    sql: invoice_id IS NOT NULL
+    category: completeness
+    description: Require a record identifier.
+  - name: invoice_gbp_valid
+    sql: invoice_gbp IS NOT NULL AND invoice_gbp >= 0
+    category: validity
+    description: Expected a non-negative amount.
+transformations:
+- deduplicate:
+    by:
+    - invoice_id
+    sort_by:
+    - _lakelogic_processed_at
+    order: desc
+dataset: silver_procurement_invoice
+source:
+  type: table
+  path: table:{bronze_root}.{bronze_layer}_procurement_invoice
+  load_mode: incremental
+  watermark_field: _lakelogic_processed_at
+metadata:
+  run_log_table: '{domain_catalog}.lakelogic_run_log'
+compliance:
+  sensitivity: Internal
+  retention:
+    period: P90D
+    starts: record_created
+    basis: Synthetic exercise only.

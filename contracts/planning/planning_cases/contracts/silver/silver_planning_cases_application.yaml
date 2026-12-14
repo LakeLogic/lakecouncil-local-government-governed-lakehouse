@@ -1,0 +1,59 @@
+version: 1.0.0
+info:
+  title: Silver — Planning Cases Application
+  target_layer: silver
+  description: Planning decisions with an illustrative service target per case.
+  table_name: '{silver_layer}_planning_cases_application'
+  system: planning_cases
+  domain: planning
+model:
+  fields:
+  - name: application_id
+    type: string
+    required: true
+    description: Application id.
+  - name: uprn
+    type: string
+    required: false
+    description: Uprn.
+  - name: opened_on
+    type: date
+    required: false
+    description: Opened on.
+  - name: target_on
+    type: date
+    required: false
+    description: Target on.
+  - name: completed_on
+    type: date
+    required: false
+    description: Completed on.
+primary_key:
+- application_id
+quality:
+  row_rules:
+  - name: application_id_not_null
+    sql: application_id IS NOT NULL
+    category: completeness
+    description: Require a record identifier.
+transformations:
+- deduplicate:
+    by:
+    - application_id
+    sort_by:
+    - _lakelogic_processed_at
+    order: desc
+dataset: silver_planning_cases_application
+source:
+  type: table
+  path: table:{bronze_root}.{bronze_layer}_planning_cases_application
+  load_mode: incremental
+  watermark_field: _lakelogic_processed_at
+metadata:
+  run_log_table: '{domain_catalog}.lakelogic_run_log'
+compliance:
+  sensitivity: Internal
+  retention:
+    period: P90D
+    starts: record_created
+    basis: Synthetic exercise only.

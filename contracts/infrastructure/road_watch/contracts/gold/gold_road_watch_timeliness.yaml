@@ -1,0 +1,45 @@
+version: 1.0.0
+info:
+  data_product: highway_repairs
+  data_product_output: gold_road_watch_timeliness
+  title: Gold — Road Watch Timeliness
+  target_layer: gold
+  description: Highway repairs against recorded targets on 30 November 2026. No statutory determination.
+  table_name: '{gold_layer}_road_watch_timeliness'
+  system: road_watch
+  domain: infrastructure
+model:
+  fields:
+  - name: defect_id
+    type: string
+    required: true
+    description: Defect id.
+  - name: street_code
+    type: string
+    required: false
+    description: Street code.
+  - name: target_on
+    type: date
+    required: false
+    description: Target on.
+  - name: review_status
+    type: string
+    required: false
+    description: Review status.
+primary_key:
+- defect_id
+transformations:
+- phase: pre
+  sql: "SELECT defect_id,street_code,target_on,\n CASE WHEN target_on IS NULL OR opened_on IS NULL OR opened_on>target_on\
+    \ OR completed_on<opened_on THEN 'date_review'\n WHEN completed_on IS NULL OR completed_on>DATE '2026-11-30'\
+    \ THEN CASE WHEN target_on<DATE '2026-11-30' THEN 'overdue' ELSE 'open' END\n WHEN completed_on>target_on THEN\
+    \ 'completed_late' ELSE 'on_time' END review_status FROM source WHERE opened_on IS NULL OR opened_on<=DATE '2026-11-30'"
+dataset: gold_road_watch_timeliness
+source:
+  type: table
+  path: table:`{domain_catalog_prefix}_infrastructure`.{silver_layer}.{silver_layer}_road_watch_defect
+  load_mode: full
+metadata:
+  run_log_table: '{domain_catalog}.lakelogic_run_log'
+compliance:
+  sensitivity: Internal

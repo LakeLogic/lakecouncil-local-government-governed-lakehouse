@@ -1,0 +1,49 @@
+version: 1.0.0
+info:
+  data_product: food_premises
+  data_product_output: gold_premises_review
+  title: Gold — Premises Review
+  target_layer: gold
+  description: One premises with inspections and unresolved actions overdue on 30 November 2026.
+  table_name: '{gold_layer}_premises_review'
+  system: civic_licence
+  domain: regulatory_services
+model:
+  fields:
+  - name: premises_id
+    type: string
+    required: true
+    description: Premises id.
+  - name: uprn
+    type: string
+    required: false
+    description: Uprn.
+  - name: inspections
+    type: integer
+    required: false
+    description: Inspections.
+  - name: overdue_actions
+    type: integer
+    required: false
+    description: Overdue actions.
+primary_key:
+- premises_id
+transformations:
+- phase: pre
+  sql: "SELECT p.premises_id,p.uprn,CAST(COUNT(i.inspection_id) AS INT) inspections,\n CAST(SUM(CASE WHEN i.follow_up_due<DATE\
+    \ '2026-11-30' AND (i.resolved_on IS NULL OR i.resolved_on>DATE '2026-11-30') THEN 1 ELSE 0 END) AS INT) overdue_actions\n\
+    \ FROM source p LEFT JOIN silver_civic_licence_inspection i ON i.premises_id=p.premises_id AND i.inspected_on<=DATE\
+    \ '2026-11-30'\n GROUP BY p.premises_id,p.uprn"
+dataset: gold_premises_review
+source:
+  type: table
+  path: table:`{domain_catalog_prefix}_regulatory_services`.{silver_layer}.{silver_layer}_civic_licence_premises
+  load_mode: full
+metadata:
+  run_log_table: '{domain_catalog}.lakelogic_run_log'
+compliance:
+  sensitivity: Internal
+links:
+- name: silver_civic_licence_inspection
+  type: table
+  path: table:`{domain_catalog_prefix}_regulatory_services`.{silver_layer}.{silver_layer}_civic_licence_inspection

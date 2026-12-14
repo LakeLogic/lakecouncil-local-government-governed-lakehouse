@@ -1,0 +1,51 @@
+version: 1.0.0
+info:
+  title: Silver — Asset Track Building Unit
+  target_layer: silver
+  description: A property address within a block. Shared equipment belongs to the block.
+  table_name: '{silver_layer}_asset_track_building_unit'
+  system: asset_track
+  domain: asset_management
+model:
+  fields:
+  - name: unit_id
+    type: string
+    required: true
+    description: Unit id.
+  - name: building_id
+    type: string
+    required: false
+    description: Building id.
+  - name: uprn
+    type: string
+    required: false
+    description: Uprn.
+primary_key:
+- unit_id
+quality:
+  row_rules:
+  - name: unit_id_not_null
+    sql: unit_id IS NOT NULL
+    category: completeness
+    description: Require a record identifier.
+transformations:
+- deduplicate:
+    by:
+    - unit_id
+    sort_by:
+    - _lakelogic_processed_at
+    order: desc
+dataset: silver_asset_track_building_unit
+source:
+  type: table
+  path: table:{bronze_root}.{bronze_layer}_asset_track_building_unit
+  load_mode: incremental
+  watermark_field: _lakelogic_processed_at
+metadata:
+  run_log_table: '{domain_catalog}.lakelogic_run_log'
+compliance:
+  sensitivity: Internal
+  retention:
+    period: P90D
+    starts: record_created
+    basis: Synthetic exercise only.

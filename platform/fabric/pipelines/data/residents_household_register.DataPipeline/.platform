@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "pl_data_residents_household_register"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "bc7f3cd5-78c9-542a-8578-e56053adf170"
+  }
+}

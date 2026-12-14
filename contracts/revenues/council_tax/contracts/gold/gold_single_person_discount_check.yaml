@@ -4,11 +4,13 @@ version: 1.0.0
 info:
   title: Gold — Single Person Discount Check
   target_layer: gold
-  description: 'grain: one row per single person discount: adults on the electoral register at the property, less adults disregarded
-    (full-time students, carers).'
+  description: 'grain: one row per single person discount: adults on the electoral register at the property, less
+    adults disregarded (full-time students, carers).'
   table_name: '{gold_layer}_single_person_discount_check'
   system: council_tax
   domain: revenues
+  data_product: council_tax_account_billing
+  data_product_output: gold_single_person_discount_check
 model:
   fields:
   - name: account_ref
@@ -34,23 +36,25 @@ model:
   - name: discount_valid
     type: boolean
     required: false
-    description: One counted adult or fewer.
+    description: Register evidence is consistent. Null means no evidence. Never determines entitlement.
   - name: reason
     type: string
     required: false
-    description: valid or two_adults_on_register.
+    description: Register evidence only. Route conflicts or missing evidence to review.
 primary_key:
 - account_ref
 transformations:
 - phase: pre
-  sql: "WITH acc AS (SELECT account_ref, uprn FROM silver_council_tax_ct_account WHERE status = 'open'),\nel AS (SELECT uprn,\
-    \ elector_id FROM silver_electoral_register_elector WHERE left_on IS NULL),\ndis AS (SELECT DISTINCT elector_id FROM silver_council_tax_ct_disregard\
-    \ WHERE valid_to IS NULL OR valid_to >= CURRENT_DATE())\nSELECT d.account_ref, a.uprn, COUNT(e.elector_id) AS adults_on_register,\
-    \ COUNT(x.elector_id) AS disregarded_adults,\n  COUNT(e.elector_id) - COUNT(x.elector_id) AS counted_adults, COUNT(e.elector_id)\
-    \ - COUNT(x.elector_id) <= 1 AS discount_valid,\n  CASE WHEN COUNT(e.elector_id) - COUNT(x.elector_id) <= 1 THEN 'valid'\
-    \ ELSE 'two_adults_on_register' END AS reason\nFROM source d JOIN acc a ON a.account_ref = d.account_ref LEFT JOIN el\
-    \ e ON e.uprn = a.uprn LEFT JOIN dis x ON x.elector_id = e.elector_id\nWHERE d.discount_type = 'single_person' AND d.valid_to\
-    \ IS NULL\nGROUP BY d.account_ref, a.uprn"
+  sql: "WITH acc AS (SELECT account_ref, uprn FROM silver_council_tax_ct_account WHERE status = 'open'),\nel AS\
+    \ (SELECT uprn, elector_id FROM silver_electoral_register_elector WHERE left_on IS NULL),\ndis AS (SELECT DISTINCT\
+    \ elector_id FROM silver_council_tax_ct_disregard WHERE valid_to IS NULL OR valid_to >= DATE '2026-11-30')\n\
+    SELECT d.account_ref, a.uprn, COUNT(e.elector_id) AS adults_on_register, COUNT(x.elector_id) AS disregarded_adults,\n\
+    \  COUNT(e.elector_id) - COUNT(x.elector_id) AS counted_adults, CASE WHEN COUNT(e.elector_id)=0 THEN NULL ELSE\
+    \ COUNT(e.elector_id) - COUNT(x.elector_id) <= 1 END AS discount_valid,\n  CASE WHEN COUNT(e.elector_id)=0 THEN\
+    \ 'insufficient_evidence' WHEN COUNT(e.elector_id) - COUNT(x.elector_id) <= 1 THEN 'consistent' ELSE 'two_adults_on_register'\
+    \ END AS reason\nFROM source d JOIN acc a ON a.account_ref = d.account_ref LEFT JOIN el e ON e.uprn = a.uprn\
+    \ LEFT JOIN dis x ON x.elector_id = e.elector_id\nWHERE d.discount_type = 'single_person' AND d.valid_to IS\
+    \ NULL\nGROUP BY d.account_ref, a.uprn"
 links:
 - name: silver_council_tax_ct_account
   type: table

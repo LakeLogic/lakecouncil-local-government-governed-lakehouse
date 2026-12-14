@@ -1,0 +1,59 @@
+version: 1.0.0
+info:
+  title: Silver — Health Insight Ward Indicator
+  target_layer: silver
+  description: Aggregate programme participation by ward. No clinical records.
+  table_name: '{silver_layer}_health_insight_ward_indicator'
+  system: health_insight
+  domain: public_health
+model:
+  fields:
+  - name: observation_id
+    type: string
+    required: true
+    description: Observation id.
+  - name: ward_code
+    type: string
+    required: false
+    description: Ward code.
+  - name: period_month
+    type: date
+    required: false
+    description: Period month.
+  - name: participants
+    type: integer
+    required: false
+    description: Participants.
+  - name: eligible
+    type: integer
+    required: false
+    description: Eligible.
+primary_key:
+- observation_id
+quality:
+  row_rules:
+  - name: observation_id_not_null
+    sql: observation_id IS NOT NULL
+    category: completeness
+    description: Require a record identifier.
+transformations:
+- deduplicate:
+    by:
+    - observation_id
+    sort_by:
+    - _lakelogic_processed_at
+    order: desc
+dataset: silver_health_insight_ward_indicator
+source:
+  type: table
+  path: table:{bronze_root}.{bronze_layer}_health_insight_ward_indicator
+  load_mode: incremental
+  watermark_field: _lakelogic_processed_at
+metadata:
+  run_log_table: '{domain_catalog}.lakelogic_run_log'
+compliance:
+  sensitivity: Internal
+  retention:
+    period: P90D
+    starts: record_created
+    basis: Synthetic exercise only.

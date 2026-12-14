@@ -105,3 +105,9 @@ contracts:
   enabled: true
   depends_on:
   - silver_adult_social_care_care_package
+- layer: gold
+  entity: gold_care_flag
+  path: contracts/gold/gold_care_flag.yaml
+  enabled: true
+  depends_on:
+  - silver_adult_social_care_care_package

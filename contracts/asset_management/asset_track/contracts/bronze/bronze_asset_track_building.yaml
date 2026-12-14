@@ -1,0 +1,31 @@
+version: 1.0.0
+info:
+  title: Bronze — Asset Track Building
+  target_layer: bronze
+  description: One block or standalone facility within an estate.
+  table_name: '{bronze_layer}_asset_track_building'
+  domain: asset_management
+  system: asset_track
+model:
+  fields:
+  - name: building_id
+    type: string
+    required: true
+    description: Building id.
+  - name: estate_id
+    type: string
+    required: false
+    description: Estate id.
+source:
+  type: landing
+  path: '{landing_root}/building'
+  format: csv
+  partition:
+    format: y_%Y/m_%m/d_%d/h_%H
+  load_mode: incremental
+  watermark_strategy: pipeline_log
+primary_key:
+- building_id
+dataset: bronze_asset_track_building
+compliance:
+  sensitivity: Internal

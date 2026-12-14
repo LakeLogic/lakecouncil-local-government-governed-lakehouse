@@ -1,0 +1,74 @@
+version: 1.0.0
+info:
+  data_product: supplier_assurance
+  data_product_output: gold_order_reconciliation
+  title: Gold — Order Reconciliation
+  target_layer: gold
+  description: One order. Review repeated invoice references, supplier conflicts and payments above authority.
+  table_name: '{gold_layer}_order_reconciliation'
+  system: procurement
+  domain: finance
+model:
+  fields:
+  - name: order_id
+    type: string
+    required: true
+    description: Order id.
+  - name: supplier_id
+    type: string
+    required: false
+    description: Supplier id.
+  - name: authorised_gbp
+    type: decimal
+    required: false
+    description: Authorised gbp.
+  - name: invoiced_gbp
+    type: decimal
+    required: false
+    description: Invoiced gbp.
+  - name: paid_gbp
+    type: decimal
+    required: false
+    description: Paid gbp.
+  - name: duplicate_lines
+    type: integer
+    required: false
+    description: Duplicate lines.
+  - name: review_status
+    type: string
+    required: false
+    description: Review status.
+primary_key:
+- order_id
+transformations:
+- phase: pre
+  sql: "WITH lines AS (\n SELECT *, COUNT(*) OVER(PARTITION BY supplier_id,supplier_ref) AS copies FROM silver_procurement_invoice),\n\
+    \ i AS (SELECT order_id, SUM(invoice_gbp) billed, SUM(CASE WHEN copies>1 THEN 1 ELSE 0 END) repeats,\n MIN(supplier_id)\
+    \ lo, MAX(supplier_id) hi FROM lines GROUP BY order_id),\n p AS (SELECT purchase_order, SUM(amount) paid, MIN(supplier_name)\
+    \ lo, MAX(supplier_name) hi\n FROM silver_general_ledger_supplier_payment GROUP BY purchase_order)\nSELECT o.order_id,o.supplier_id,o.authorised_gbp,COALESCE(i.billed,0)\
+    \ invoiced_gbp,COALESCE(p.paid,0) paid_gbp,\n CAST(COALESCE(i.repeats,0) AS INT) duplicate_lines,\n CASE WHEN\
+    \ s.supplier_id IS NULL OR i.lo<>o.supplier_id OR i.hi<>o.supplier_id OR p.lo<>s.supplier_name OR p.hi<>s.supplier_name\
+    \ THEN 'supplier_review'\n WHEN i.repeats>0 THEN 'duplicate_reference' WHEN p.paid>o.authorised_gbp THEN 'above_authority'\n\
+    \ WHEN i.billed IS NULL THEN 'missing_invoice' WHEN i.billed>o.authorised_gbp THEN 'invoice_over_order'\n WHEN\
+    \ p.paid IS NULL OR p.paid<>i.billed THEN 'payment_review' ELSE 'matched' END review_status\nFROM source o LEFT\
+    \ JOIN i ON i.order_id=o.order_id LEFT JOIN p ON p.purchase_order=o.order_id\nLEFT JOIN silver_procurement_supplier\
+    \ s ON s.supplier_id=o.supplier_id"
+dataset: gold_order_reconciliation
+source:
+  type: table
+  path: table:`{domain_catalog_prefix}_finance`.{silver_layer}.{silver_layer}_procurement_purchase_order
+  load_mode: full
+metadata:
+  run_log_table: '{domain_catalog}.lakelogic_run_log'
+compliance:
+  sensitivity: Internal
+links:
+- name: silver_procurement_supplier
+  type: table
+  path: table:`{domain_catalog_prefix}_finance`.{silver_layer}.{silver_layer}_procurement_supplier
+- name: silver_procurement_invoice
+  type: table
+  path: table:`{domain_catalog_prefix}_finance`.{silver_layer}.{silver_layer}_procurement_invoice
+- name: silver_general_ledger_supplier_payment
+  type: table
+  path: table:`{domain_catalog_prefix}_finance`.{silver_layer}.{silver_layer}_general_ledger_supplier_payment

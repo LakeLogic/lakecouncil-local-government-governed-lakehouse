@@ -1,0 +1,39 @@
+version: 1.0.0
+info:
+  title: Bronze — Asset Track Asset
+  target_layer: bronze
+  description: One maintained component in the council portfolio.
+  table_name: '{bronze_layer}_asset_track_asset'
+  domain: asset_management
+  system: asset_track
+model:
+  fields:
+  - name: asset_id
+    type: string
+    required: true
+    description: Asset id.
+  - name: building_id
+    type: string
+    required: false
+    description: Building id.
+  - name: asset_type
+    type: string
+    required: false
+    description: Asset type.
+  - name: commissioned_on
+    type: date
+    required: false
+    description: Commissioned on.
+source:
+  type: landing
+  path: '{landing_root}/asset'
+  format: csv
+  partition:
+    format: y_%Y/m_%m/d_%d/h_%H
+  load_mode: incremental
+  watermark_strategy: pipeline_log
+primary_key:
+- asset_id
+dataset: bronze_asset_track_asset
+compliance:
+  sensitivity: Internal
