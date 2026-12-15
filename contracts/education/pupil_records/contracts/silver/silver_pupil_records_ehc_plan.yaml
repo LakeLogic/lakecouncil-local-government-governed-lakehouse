@@ -14,17 +14,17 @@ model:
   - name: plan_ref
     type: string
     required: true
-    description: Request (EHC-nnnnn).
+    description: "Identifier of the education, health and care plan request."
   - name: pupil_ref
     type: string
     required: false
-    description: Pupil.
+    description: "Pupil record reference linking school enrolment, attendance and support."
     pii: true
     classification: child_identifier
   - name: primary_need
     type: string
     required: false
-    description: Main need recorded.
+    description: "Main support need recorded for the education, health and care plan."
     pii: true
     classification: health
     sensitive: true
@@ -32,19 +32,19 @@ model:
   - name: requested_on
     type: date
     required: false
-    description: Assessment requested.
+    description: "Date the council received the request for an education, health and care needs assessment."
   - name: issued_on
     type: date
     required: false
-    description: Final plan issued.
+    description: "Date the council issued the final education, health and care plan."
   - name: status
     type: string
     required: false
-    description: in_assessment or issued.
+    description: "Whether the request is under assessment or a final plan has been issued."
   - name: updated_at
     type: timestamp
     required: false
-    description: When the row last changed.
+    description: "Date and time the source system last changed this record."
 primary_key:
 - plan_ref
 quality:
@@ -73,10 +73,10 @@ source:
 metadata:
   run_log_table: '{domain_catalog}.lakelogic_run_log'
 compliance:
+  erasure:
+    subject_id_column: pupil_ref
   sensitivity: Restricted
   retention:
     period: P7Y
-    starts: record_closed
+    starts: relationship_ended
     basis: 'Demonstration policy: EHC plans 7 years after they end.'
-retention:
-  subject_identifier: pupil_ref

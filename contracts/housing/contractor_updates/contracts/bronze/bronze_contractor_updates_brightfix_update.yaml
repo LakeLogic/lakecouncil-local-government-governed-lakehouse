@@ -12,22 +12,22 @@ model:
   fields:
   - name: eventId
     type: string
-    description: Event.
+    description: "BrightFix's identifier for the work order event."
   - name: workOrder
     type: string
-    description: Job.
+    description: "BrightFix's work order reference, mapped to the council repair reference."
   - name: eventType
     type: string
-    description: ON_SITE, AWAITING_PARTS or JOB_COMPLETE.
+    description: "Original BrightFix event code before conversion to the shared repair vocabulary."
   - name: occurredAt
     type: string
-    description: When, ISO 8601.
+    description: "Date and time of the repair event as supplied by BrightFix."
   - name: engineer
     type: string
-    description: Engineer's team code.
+    description: "BrightFix team code identifying who carried out the work."
   - name: comment
     type: string
-    description: Comment.
+    description: "BrightFix's free-text note about the repair event."
 source:
   type: landing
   path: '{landing_root}/brightfix_update'

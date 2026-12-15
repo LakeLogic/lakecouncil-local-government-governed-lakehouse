@@ -1,0 +1,64 @@
+version: 1.0.0
+info:
+  title: Silver Rent Adjustment
+  target_layer: silver
+  description: One signed account adjustment or opening entry per transaction.
+  table_name: '{silver_layer}_housing_management_rent_adjustment'
+  system: housing_management
+  domain: housing
+model:
+  fields:
+  - name: entry_id
+    type: string
+    description: "Ledger reference identifying an opening balance or signed adjustment."
+    required: true
+  - name: tenancy_ref
+    type: string
+    description: "Housing reference linking the tenancy agreement to its rent transactions and repairs."
+    required: true
+  - name: posted_on
+    type: date
+    description: "Date the opening entry or adjustment was posted to the rent account."
+    required: true
+  - name: entry_kind
+    type: string
+    description: "Type of rent account entry indicating an opening balance, debit or credit."
+    required: true
+  - name: amount
+    type: decimal
+    description: "Signed entry in pounds. Debits increase the amount owed and credits reduce it."
+    required: true
+primary_key:
+- entry_id
+quality:
+  row_rules:
+  - name: entry_id_present
+    sql: entry_id IS NOT NULL AND TRIM(entry_id) <> ''
+    category: completeness
+    description: Entry id present.
+  - name: valid_posting
+    sql: posted_on IS NOT NULL AND tenancy_ref IS NOT NULL AND amount IS NOT NULL AND (entry_kind = 'opening' OR (entry_kind='credit'
+      AND amount<0) OR (entry_kind='debit' AND amount>0))
+    category: consistency
+    description: Valid posting.
+transformations:
+- deduplicate:
+    by:
+    - entry_id
+    sort_by:
+    - _lakelogic_processed_at
+    order: desc
+dataset: silver_housing_management_rent_adjustment
+source:
+  type: table
+  path: table:{bronze_root}.{bronze_layer}_housing_management_rent_adjustment
+  load_mode: incremental
+  watermark_field: _lakelogic_processed_at
+metadata:
+  run_log_table: '{domain_catalog}.lakelogic_run_log'
+compliance:
+  sensitivity: Internal
+  retention:
+    period: P6Y
+    starts: record_created
+    basis: 'Demonstration policy: 6 years.'

@@ -12,19 +12,19 @@ model:
   fields:
   - name: charge_id
     type: string
-    description: Charge.
+    description: "Reference for a weekly rent charge against a tenancy."
   - name: tenancy_ref
     type: string
-    description: Tenancy.
+    description: "Housing reference linking the tenancy agreement to its rent transactions and repairs."
     foreign_key:
       contract: bronze_housing_management_tenancy
       column: tenancy_ref
   - name: week_start
     type: date
-    description: Monday of the week.
+    description: "First day of the rental week to which the charge applies."
   - name: amount
     type: decimal
-    description: Pounds.
+    description: "Rent charged for the tenancy for this week in pounds."
 source:
   type: landing
   path: '{landing_root}/rent_charge'

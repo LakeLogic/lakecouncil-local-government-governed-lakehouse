@@ -13,27 +13,27 @@ model:
   - name: visit_id
     type: string
     required: true
-    description: Visit.
+    description: "CareWell's identifier for an individual care visit."
   - name: package_ref
     type: string
     required: false
-    description: Package.
+    description: "Care package reference linking authorised support to provider visits and charges."
   - name: visit_date
     type: date
     required: false
-    description: Date.
+    description: "Date the provider delivered the care visit."
   - name: hours_delivered
     type: decimal
     required: false
-    description: Hours delivered.
+    description: "Hours of care the provider recorded as delivered during the visit."
   - name: hours_invoiced
     type: decimal
     required: false
-    description: Hours invoiced.
+    description: "Hours of care the provider billed for the visit."
   - name: invoice_ref
     type: string
     required: false
-    description: Invoice.
+    description: "Provider invoice reference covering the visit."
 primary_key:
 - visit_id
 quality:
@@ -61,5 +61,5 @@ compliance:
   sensitivity: Confidential
   retention:
     period: P8Y
-    starts: record_closed
+    starts: relationship_ended
     basis: 'Demonstration policy: care records 8 years after care ends.'

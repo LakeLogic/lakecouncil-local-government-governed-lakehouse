@@ -16,23 +16,23 @@ model:
   - name: resident_id
     type: string
     required: true
-    description: Resident.
+    description: "Resident reference used to link the service record to the council's contact system."
     pii: true
     classification: resident_identifier
   - name: matched_system
     type: string
     required: true
-    description: electoral_register or council_tax.
+    description: "Source system containing the candidate record compared with the resident."
   - name: matched_key
     type: string
     required: true
-    description: The other system's key.
+    description: "Identifier of the candidate record in its source system."
     pii: true
     classification: person_identifier
   - name: match_basis
     type: string
     required: false
-    description: How they were matched.
+    description: "Fields used to link the resident to another service, using name and date of birth and, for electors, the property reference."
 primary_key:
 - resident_id
 - matched_system
@@ -68,6 +68,6 @@ source:
 metadata:
   run_log_table: '{domain_catalog}.lakelogic_run_log'
 compliance:
+  erasure:
+    subject_id_column: resident_id
   sensitivity: Restricted
-retention:
-  subject_identifier: resident_id

@@ -14,37 +14,37 @@ model:
   - name: tenancy_ref
     type: string
     required: true
-    description: Tenancy (TEN-nnnnn).
+    description: "Housing reference linking the tenancy agreement to its rent transactions and repairs."
   - name: uprn
     type: string
     required: true
-    description: Home.
+    description: "Unique Property Reference Number (UPRN) of the home covered by the tenancy."
   - name: resident_id
     type: string
     required: false
-    description: Lead tenant.
+    description: "Resident reference used to link the service record to the council's contact system."
     pii: true
     classification: resident_identifier
   - name: start_date
     type: date
     required: false
-    description: Start.
+    description: "First day the tenancy agreement covers the home."
   - name: end_date
     type: date
     required: false
-    description: End; empty while active.
+    description: "Last day of the tenancy, blank for a continuing agreement."
   - name: status
     type: string
     required: true
-    description: active or ended.
+    description: "Whether the tenancy is currently active or has ended."
   - name: weekly_rent
     type: decimal
     required: false
-    description: Weekly rent, pounds.
+    description: "Agreed weekly rent for the tenancy in pounds."
   - name: updated_at
     type: timestamp
     required: false
-    description: When the row last changed.
+    description: "Date and time the source system last changed this record."
 primary_key:
 - tenancy_ref
 quality:
@@ -81,10 +81,10 @@ source:
 metadata:
   run_log_table: '{domain_catalog}.lakelogic_run_log'
 compliance:
+  erasure:
+    subject_id_column: resident_id
   sensitivity: Confidential
   retention:
     period: P6Y
-    starts: record_closed
+    starts: relationship_ended
     basis: 'Demonstration policy: tenancy records 6 years after the tenancy ends.'
-retention:
-  subject_identifier: resident_id

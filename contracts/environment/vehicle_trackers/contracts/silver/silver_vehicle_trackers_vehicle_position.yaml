@@ -13,27 +13,27 @@ model:
   - name: position_id
     type: string
     required: true
-    description: Position.
+    description: "Identifier for a single tracking observation from the vehicle."
   - name: vehicle_id
     type: string
     required: false
-    description: Bin lorry.
+    description: "Fleet reference linking a vehicle to route assignments and tracking data."
   - name: recorded_at
     type: timestamp
     required: false
-    description: When.
+    description: "Date and time the tracker recorded the vehicle's position and speed."
   - name: lat
     type: decimal
     required: false
-    description: Latitude.
+    description: "Latitude of the recorded vehicle position in decimal degrees."
   - name: lon
     type: decimal
     required: false
-    description: Longitude.
+    description: "Longitude of the recorded vehicle position in decimal degrees."
   - name: speed_kph
     type: decimal
     required: false
-    description: Speed.
+    description: "Vehicle speed at the time of the observation in kilometres per hour."
 primary_key:
 - position_id
 quality:

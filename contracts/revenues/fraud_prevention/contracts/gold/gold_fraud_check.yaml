@@ -16,23 +16,23 @@ model:
   - name: check_type
     type: string
     required: true
-    description: parking_permit, school_application, council_tenancy, council_tax_support or single_person_discount.
+    description: "Type of cross-service comparison used to identify a possible discrepancy."
   - name: record_key
     type: string
     required: true
-    description: The claim in its own system.
+    description: "Reference for the source record examined by the check."
   - name: uprn
     type: string
     required: false
-    description: Address claimed.
+    description: "Unique Property Reference Number (UPRN) linking the property to the council address register."
   - name: check_result
     type: string
     required: false
-    description: consistent or for_review.
+    description: "Outcome of the comparison used to prioritise a manual review."
   - name: reason
     type: string
     required: false
-    description: Why, in words an investigator can act on.
+    description: "Evidence behind the review flag, such as an address discrepancy or inconsistent household count."
 primary_key:
 - check_type
 - record_key

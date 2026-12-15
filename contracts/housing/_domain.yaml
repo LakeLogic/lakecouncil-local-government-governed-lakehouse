@@ -9,16 +9,16 @@ retention:
 slo:
   freshness:
     bronze:
-      max_delay_minutes: 11580
+      max_delay_minutes: 1440
       check_columns:
       - event_ts
       - _lakelogic_processed_at
     silver:
-      max_delay_minutes: 11640
+      max_delay_minutes: 1500
       check_columns:
       - _lakelogic_processed_at
     gold:
-      max_delay_minutes: 11700
+      max_delay_minutes: 1560
       check_columns:
       - _lakelogic_processed_at
   row_count:
@@ -151,6 +151,20 @@ products:
     kind: table
 
 relationships:
+- from: Repair job
+  verb: has current details in
+  to: Work order detail
+  cardinality: one_to_one
+  x-columns:
+    Repair job: job_ref
+    Work order detail: job_ref
+- from: Tenancy
+  verb: has adjustments in
+  to: Rent adjustment
+  cardinality: one_to_many
+  x-columns:
+    Tenancy: tenancy_ref
+    Rent adjustment: tenancy_ref
 - from: Tenancy
   verb: is charged by
   to: Rent charge
@@ -181,6 +195,15 @@ relationships:
     Nightly accommodation charge: placement_id
 
 concepts:
+  Work order detail:
+    definition: The delivery route and latest known visit and safety milestones for a repair.
+    identifier: job_ref
+  Rent adjustment:
+    definition: A signed ledger entry for a tenancy including opening balances.
+    identifier: entry_id
+  Service standard:
+    definition: A versioned target and deadline milestone for a repair priority.
+    identifier: standard_id
   Tenancy:
     definition: An agreement to rent a council home.
     identifier: tenancy_ref

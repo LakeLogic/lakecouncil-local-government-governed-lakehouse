@@ -11,23 +11,23 @@ model:
   - name: inspection_id
     type: string
     required: true
-    description: Inspection id.
+    description: "Reference for an inspection of licensed premises."
   - name: premises_id
     type: string
     required: false
-    description: Premises id.
+    description: "Licensing reference for the premises being inspected or checked."
   - name: inspected_on
     type: date
     required: false
-    description: Inspected on.
+    description: "Date the licensing team inspected the premises."
   - name: follow_up_due
     type: date
     required: false
-    description: Follow up due.
+    description: "Date by which the action arising from the premises inspection should be completed."
   - name: resolved_on
     type: date
     required: false
-    description: Resolved on.
+    description: "Date the inspection action was resolved, blank if no resolution is recorded."
 source:
   type: landing
   path: '{landing_root}/inspection'

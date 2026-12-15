@@ -1,0 +1,46 @@
+version: 1.0.0
+info:
+  title: Bronze Service Standard
+  target_layer: bronze
+  description: One synthetic service policy per priority and effective interval. End date is exclusive.
+  table_name: '{bronze_layer}_repairs_service_standard'
+  domain: housing
+  system: repairs
+model:
+  fields:
+  - name: standard_id
+    type: string
+    description: "Identifier for the version of the repair service standard in force."
+    required: true
+  - name: priority
+    type: string
+    description: "Repair priority to which this version of the service standard applies."
+    required: true
+  - name: effective_from
+    type: date
+    description: "First date on which the service standard applies to newly reported repairs."
+    required: true
+  - name: effective_to
+    type: date
+    description: "First date the standard no longer applies, blank while the standard remains in force."
+    required: false
+  - name: milestone
+    type: string
+    description: "Event required by the policy deadline, either make_safe or complete."
+    required: true
+  - name: limit_hours
+    type: integer
+    description: "Maximum elapsed hours from reporting the repair to the required milestone."
+    required: true
+source:
+  type: landing
+  path: '{landing_root}/service_standard'
+  format: csv
+  partition:
+    format: y_%Y/m_%m/d_%d/h_%H
+  load_mode: full
+primary_key:
+- standard_id
+dataset: bronze_repairs_service_standard
+compliance:
+  sensitivity: Internal

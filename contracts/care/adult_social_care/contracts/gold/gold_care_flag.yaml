@@ -16,11 +16,11 @@ model:
   - name: uprn
     type: string
     required: true
-    description: Property.
+    description: "Unique Property Reference Number (UPRN) linking the property to the council address register."
   - name: receives_care
     type: boolean
     required: false
-    description: Someone there receives arranged care now.
+    description: "Whether anyone linked to the address has a care package with no recorded end date."
 primary_key:
 - uprn
 transformations:

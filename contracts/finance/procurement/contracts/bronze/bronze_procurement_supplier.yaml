@@ -11,11 +11,11 @@ model:
   - name: supplier_id
     type: string
     required: true
-    description: Supplier id.
+    description: "Supplier register reference linking orders, invoices and payments to the organisation."
   - name: supplier_name
     type: string
     required: false
-    description: Supplier name.
+    description: "Trading name recorded for the supplier."
 source:
   type: landing
   path: '{landing_root}/supplier'

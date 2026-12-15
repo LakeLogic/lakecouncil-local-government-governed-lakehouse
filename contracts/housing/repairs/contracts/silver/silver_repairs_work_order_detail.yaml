@@ -1,0 +1,71 @@
+version: 1.0.0
+info:
+  title: Silver Work Order Detail
+  target_layer: silver
+  description: One current assignment and milestone snapshot per work order.
+  table_name: '{silver_layer}_repairs_work_order_detail'
+  system: repairs
+  domain: housing
+model:
+  fields:
+  - name: job_ref
+    type: string
+    description: "Council repair reference linking a work order to its milestones and contractor evidence."
+    required: true
+  - name: delivery_method
+    type: string
+    description: "Whether council staff or an external contractor carry out the repair."
+    required: true
+  - name: attended_at
+    type: timestamp
+    description: "Date and time of the first visit to the repair, blank if no visit is recorded."
+    required: false
+  - name: made_safe_at
+    type: timestamp
+    description: "Date and time the immediate hazard was made safe, blank if the event has not been recorded."
+    required: false
+  - name: as_of_at
+    type: timestamp
+    description: "Source snapshot time used to assess outstanding repairs and contractor evidence."
+    required: true
+primary_key:
+- job_ref
+quality:
+  row_rules:
+  - name: job_ref_present
+    sql: job_ref IS NOT NULL AND TRIM(job_ref) <> ''
+    category: completeness
+    description: Job ref present.
+  - name: known_delivery
+    sql: delivery_method IN ('internal','external')
+    category: validity
+    description: Known delivery.
+  - name: visit_before_snapshot
+    sql: as_of_at IS NOT NULL AND (attended_at IS NULL OR attended_at <= as_of_at)
+    category: consistency
+    description: Visit before snapshot.
+  - name: made_safe_after_visit
+    sql: made_safe_at IS NULL OR (attended_at IS NOT NULL AND made_safe_at BETWEEN attended_at AND as_of_at)
+    category: consistency
+    description: Made safe after visit.
+transformations:
+- deduplicate:
+    by:
+    - job_ref
+    sort_by:
+    - _lakelogic_processed_at
+    order: desc
+dataset: silver_repairs_work_order_detail
+source:
+  type: table
+  path: table:{bronze_root}.{bronze_layer}_repairs_work_order_detail
+  load_mode: incremental
+  watermark_field: _lakelogic_processed_at
+metadata:
+  run_log_table: '{domain_catalog}.lakelogic_run_log'
+compliance:
+  sensitivity: Internal
+  retention:
+    period: P6Y
+    starts: record_created
+    basis: 'Demonstration policy: 6 years.'

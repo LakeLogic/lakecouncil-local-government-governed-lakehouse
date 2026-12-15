@@ -15,39 +15,39 @@ model:
   - name: request_id
     type: string
     required: true
-    description: Request.
+    description: "Reference for the resident's service request."
   - name: service
     type: string
     required: false
-    description: Service.
+    description: "Council service responsible for handling the enquiry or complaint."
   - name: request_type
     type: string
     required: false
-    description: Type.
+    description: "Type of assistance or service requested by the resident."
   - name: channel
     type: string
     required: false
-    description: Channel.
+    description: "How the resident contacted the council, such as by telephone or online."
   - name: opened_date
     type: date
     required: false
-    description: Opened.
+    description: "Calendar date the council opened the service request."
   - name: closed_date
     type: date
     required: false
-    description: Closed.
+    description: "Calendar date the council closed the request, blank for open requests."
   - name: hours_to_close
     type: decimal
     required: false
-    description: Hours open.
+    description: "Elapsed hours from opening to closure, blank while the request remains open."
   - name: resolved_first_contact
     type: boolean
     required: false
-    description: Closed on the first contact.
+    description: "Whether the service request was resolved during the first contact."
   - name: status
     type: string
     required: false
-    description: open or closed.
+    description: "Whether the resident's service request is open or closed."
 primary_key:
 - request_id
 transformations:

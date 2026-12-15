@@ -11,23 +11,23 @@ model:
   - name: budget_id
     type: string
     required: true
-    description: Budget id.
+    description: "Identifier for a service budget and its spending period."
   - name: service_code
     type: string
     required: false
-    description: Service code.
+    description: "Council service responsible for the record."
   - name: from_date
     type: date
     required: false
-    description: From date.
+    description: "First payment date included in the budget period."
   - name: to_date
     type: date
     required: false
-    description: To date.
+    description: "Last payment date included in the budget period."
   - name: budget_gbp
     type: decimal
     required: false
-    description: Budget gbp.
+    description: "Amount allocated to the service for the budget period in pounds."
 source:
   type: landing
   path: '{landing_root}/budget'

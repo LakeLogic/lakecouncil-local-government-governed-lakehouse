@@ -14,41 +14,41 @@ model:
   - name: pcn_ref
     type: string
     required: true
-    description: Notice (PCN-nnnnnnn).
+    description: "Penalty charge notice reference linking a parking contravention to payments."
   - name: vehicle_reg
     type: string
     required: false
-    description: Vehicle.
+    description: "Vehicle registration recorded on the parking permit or penalty notice."
     pii: true
     classification: vehicle_registration
   - name: contravention
     type: string
     required: false
-    description: no_permit, no_ticket, loading_bay or double_yellow.
+    description: "Parking restriction the vehicle was recorded as breaching."
   - name: street_code
     type: string
     required: false
-    description: Street.
+    description: "Street register identifier linking the location to its named street."
   - name: zone_code
     type: string
     required: false
-    description: 'Parking zone: the ward code.'
+    description: "Parking zone in which the permit applies or the contravention occurred."
   - name: issued_at
     type: timestamp
     required: false
-    description: Issued.
+    description: "Date and time the enforcement officer issued the penalty charge notice."
   - name: charge_amount
     type: decimal
     required: false
-    description: Full charge, pounds. Halved when paid within 14 days.
+    description: "Original parking penalty amount in pounds."
   - name: status
     type: string
     required: false
-    description: issued, challenged, cancelled or paid.
+    description: "Current state of the penalty notice, including issued, challenged, cancelled or paid."
   - name: updated_at
     type: timestamp
     required: false
-    description: When the row last changed.
+    description: "Date and time the source system last changed this record."
 primary_key:
 - pcn_ref
 quality:
@@ -77,10 +77,10 @@ source:
 metadata:
   run_log_table: '{domain_catalog}.lakelogic_run_log'
 compliance:
+  erasure:
+    subject_id_column: vehicle_reg
   sensitivity: Restricted
   retention:
     period: P2Y
-    starts: record_closed
+    starts: relationship_ended
     basis: 'Demonstration policy: penalty charges 2 years after they close.'
-retention:
-  subject_identifier: vehicle_reg

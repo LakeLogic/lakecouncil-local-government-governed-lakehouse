@@ -14,25 +14,25 @@ model:
   - name: claim_ref
     type: string
     required: true
-    description: Claim, as printed.
+    description: "Claim reference printed on the supporting evidence document."
   - name: evidence_type
     type: string
     required: false
-    description: Evidence type, as printed.
+    description: "Type of document supplied to support the claim."
   - name: monthly_income
     type: string
     required: false
-    description: Monthly income, as printed.
+    description: "Monthly income as printed on the evidence document, before conversion to a number."
     pii: true
     classification: financial
   - name: issued_on
     type: string
     required: false
-    description: Issue date, as printed.
+    description: "Issue date printed on the evidence document."
   - name: monthly_income_value
     type: decimal
     required: false
-    description: Monthly income, pounds.
+    description: "Monthly income in pounds parsed from the supporting document."
 primary_key: &id001
 - claim_ref
 quality:

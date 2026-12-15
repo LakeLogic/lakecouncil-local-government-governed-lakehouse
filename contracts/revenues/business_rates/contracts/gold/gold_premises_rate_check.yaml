@@ -13,19 +13,19 @@ model:
   - name: premises_id
     type: string
     required: true
-    description: Premises id.
+    description: "Licensing reference for the premises being inspected or checked."
   - name: uprn
     type: string
     required: false
-    description: Uprn.
+    description: "Unique Property Reference Number (UPRN) linking the property to the council address register."
   - name: active_accounts
     type: integer
     required: false
-    description: Active accounts.
+    description: "Number of business rates accounts covering the property on the review date."
   - name: review_status
     type: string
     required: false
-    description: Review status.
+    description: "Whether the premises has one active rates account with a matching operator or needs further review."
 primary_key:
 - premises_id
 transformations:

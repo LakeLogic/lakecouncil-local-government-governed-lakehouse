@@ -12,45 +12,45 @@ model:
   fields:
   - name: application_id
     type: string
-    description: Application (ADM-nnnnnn).
+    description: "Reference for the school place application."
   - name: child_ref
     type: string
-    description: Child, in admissions' own numbering. No child's name is held.
+    description: "Admissions reference identifying the child applying for a school place."
     pii: true
     classification: child_identifier
   - name: first_name
     type: string
-    description: Applicant's first name.
+    description: "Given name recorded for the school place applicant."
     pii: true
     classification: person_name
   - name: last_name
     type: string
-    description: Applicant's last name.
+    description: "Family name recorded for the school place applicant."
     pii: true
     classification: person_name
   - name: date_of_birth
     type: date
-    description: Applicant's date of birth.
+    description: "Date of birth recorded for the school place applicant."
     pii: true
     classification: date_of_birth
   - name: uprn
     type: string
-    description: Home address given on the application.
+    description: "Unique Property Reference Number (UPRN) of the home given on the application."
   - name: school_code
     type: string
-    description: First preference school.
+    description: "School the applicant listed as first preference."
   - name: entry_year
     type: integer
-    description: Year of entry.
+    description: "Year for which the applicant requested a school place."
   - name: applied_on
     type: date
-    description: Received.
+    description: "Date the school place application was submitted."
   - name: status
     type: string
-    description: submitted, offered, refused or withdrawn.
+    description: "Current application outcome, including submitted, offered, refused or withdrawn."
   - name: updated_at
     type: timestamp
-    description: When the row last changed.
+    description: "Date and time the source system last changed this record."
 source:
   type: landing
   path: '{landing_root}/application'

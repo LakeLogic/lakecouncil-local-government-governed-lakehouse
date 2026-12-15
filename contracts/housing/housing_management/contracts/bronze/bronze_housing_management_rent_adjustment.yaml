@@ -1,0 +1,42 @@
+version: 1.0.0
+info:
+  title: Bronze Rent Adjustment
+  target_layer: bronze
+  description: One signed account adjustment or opening entry per transaction.
+  table_name: '{bronze_layer}_housing_management_rent_adjustment'
+  domain: housing
+  system: housing_management
+model:
+  fields:
+  - name: entry_id
+    type: string
+    description: "Ledger reference identifying an opening balance or signed adjustment."
+    required: true
+  - name: tenancy_ref
+    type: string
+    description: "Housing reference linking the tenancy agreement to its rent transactions and repairs."
+    required: true
+  - name: posted_on
+    type: date
+    description: "Date the opening entry or adjustment was posted to the rent account."
+    required: true
+  - name: entry_kind
+    type: string
+    description: "Type of rent account entry indicating an opening balance, debit or credit."
+    required: true
+  - name: amount
+    type: decimal
+    description: "Signed entry in pounds. Debits increase the amount owed and credits reduce it."
+    required: true
+source:
+  type: landing
+  path: '{landing_root}/rent_adjustment'
+  format: csv
+  partition:
+    format: y_%Y/m_%m/d_%d/h_%H
+  load_mode: full
+primary_key:
+- entry_id
+dataset: bronze_housing_management_rent_adjustment
+compliance:
+  sensitivity: Internal

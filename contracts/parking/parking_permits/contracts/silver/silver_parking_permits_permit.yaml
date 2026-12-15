@@ -13,59 +13,59 @@ model:
   - name: permit_id
     type: string
     required: true
-    description: Permit (PP-nnnnnn).
+    description: "Identifier for the parking permit issued for a vehicle and zone."
   - name: permit_type
     type: string
     required: false
-    description: resident or business.
+    description: "Whether the parking permit is for a resident or a business."
   - name: first_name
     type: string
     required: false
-    description: Holder's first name.
+    description: "Given name recorded for the permit holder."
     pii: true
     classification: person_name
   - name: last_name
     type: string
     required: false
-    description: Holder's last name.
+    description: "Family name recorded for the permit holder."
     pii: true
     classification: person_name
   - name: date_of_birth
     type: date
     required: false
-    description: Holder's date of birth, from proof of identity.
+    description: "Date of birth recorded for the permit holder."
     pii: true
     classification: date_of_birth
   - name: uprn
     type: string
     required: false
-    description: Address the permit was given for.
+    description: "Unique Property Reference Number (UPRN) of the address used for the permit application."
   - name: vehicle_reg
     type: string
     required: false
-    description: Vehicle (made-up format).
+    description: "Vehicle registration recorded on the parking permit or penalty notice."
     pii: true
     classification: vehicle_registration
   - name: zone_code
     type: string
     required: false
-    description: 'Parking zone: the ward code.'
+    description: "Parking zone in which the permit applies or the contravention occurred."
   - name: valid_from
     type: date
     required: false
-    description: Start.
+    description: "First day the parking permit covers the vehicle."
   - name: valid_to
     type: date
     required: false
-    description: End.
+    description: "Last day the parking permit covers the vehicle."
   - name: status
     type: string
     required: false
-    description: active, expired or cancelled.
+    description: "Whether the permit is active, expired or cancelled."
   - name: updated_at
     type: timestamp
     required: false
-    description: When the row last changed.
+    description: "Date and time the source system last changed this record."
 primary_key:
 - permit_id
 quality:
@@ -98,10 +98,10 @@ source:
 metadata:
   run_log_table: '{domain_catalog}.lakelogic_run_log'
 compliance:
+  erasure:
+    subject_id_column: vehicle_reg
   sensitivity: Restricted
   retention:
     period: P2Y
-    starts: record_closed
+    starts: relationship_ended
     basis: 'Demonstration policy: parking permits 2 years after they end.'
-retention:
-  subject_identifier: vehicle_reg

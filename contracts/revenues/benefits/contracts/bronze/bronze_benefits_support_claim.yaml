@@ -12,27 +12,27 @@ model:
   fields:
   - name: claim_id
     type: string
-    description: Claim (CTS-nnnnn).
+    description: "Reference for an application for council tax support."
   - name: account_ref
     type: string
-    description: Account.
+    description: "Council tax account for which the resident requested support."
   - name: resident_id
     type: string
-    description: Claimant.
+    description: "Resident reference used to link the service record to the council's contact system."
     pii: true
     classification: resident_identifier
   - name: received_on
     type: date
-    description: Received.
+    description: "Date the council received the application for council tax support."
   - name: decided_on
     type: date
-    description: Decided.
+    description: "Date the council reached a decision on the support claim, blank while pending."
   - name: decision
     type: string
-    description: awarded, refused or pending.
+    description: "Outcome of the council tax support claim, either awarded, refused or pending."
   - name: weekly_award
     type: decimal
-    description: Weekly award, pounds.
+    description: "Weekly council tax support awarded in pounds."
     pii: true
     classification: financial
 source:

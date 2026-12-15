@@ -13,23 +13,23 @@ model:
   - name: budget_id
     type: string
     required: true
-    description: Budget id.
+    description: "Identifier for a service budget and its spending period."
   - name: service_code
     type: string
     required: false
-    description: Service code.
+    description: "Council service responsible for the record."
   - name: budget_gbp
     type: decimal
     required: false
-    description: Budget gbp.
+    description: "Amount allocated to the service for the budget period in pounds."
   - name: paid_gbp
     type: decimal
     required: false
-    description: Paid gbp.
+    description: "Total payments in pounds for the service within the budget period, including both boundary dates."
   - name: remaining_gbp
     type: decimal
     required: false
-    description: Remaining gbp.
+    description: "Service budget less payments in the period, in pounds. A negative balance indicates overspend."
 primary_key:
 - budget_id
 transformations:

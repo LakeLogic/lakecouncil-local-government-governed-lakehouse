@@ -16,31 +16,31 @@ model:
   - name: uprn
     type: string
     required: true
-    description: Home.
+    description: "Unique Property Reference Number (UPRN) of the home where the sensor recorded these conditions."
   - name: reading_date
     type: date
     required: true
-    description: Day.
+    description: "Calendar date on which the sensor recorded the readings."
   - name: avg_humidity
     type: decimal
     required: false
-    description: Average humidity.
+    description: "Mean relative humidity across the home's readings that day, as a percentage."
   - name: max_humidity
     type: decimal
     required: false
-    description: Peak humidity.
+    description: "Highest relative humidity recorded in the home that day, as a percentage."
   - name: avg_temperature
     type: decimal
     required: false
-    description: Average temperature.
+    description: "Mean temperature across the home's readings that day in degrees Celsius."
   - name: readings
     type: integer
     required: false
-    description: Readings.
+    description: "Number of sensor observations for the home on the reporting day."
   - name: humid_day
     type: boolean
     required: false
-    description: Average humidity above 70%.
+    description: "Whether mean relative humidity exceeded the demonstration threshold of 70% that day."
 primary_key:
 - uprn
 - reading_date
@@ -53,8 +53,7 @@ dataset: gold_fact_home_conditions_daily
 source:
   type: table
   path: table:`{domain_catalog_prefix}_housing`.{silver_layer}.{silver_layer}_building_sensors_sensor_reading
-  load_mode: incremental
-  watermark_field: _lakelogic_processed_at
+  load_mode: full
 metadata:
   run_log_table: '{domain_catalog}.lakelogic_run_log'
 compliance:

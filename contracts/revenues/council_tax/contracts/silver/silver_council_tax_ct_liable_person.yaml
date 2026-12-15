@@ -14,37 +14,37 @@ model:
   - name: account_ref
     type: string
     required: true
-    description: Account.
+    description: "Council tax account reference linking the property to bills, payments and support."
   - name: person_seq
     type: integer
     required: true
-    description: 1 for the first liable person.
+    description: "Sequence number distinguishing liable people on the same council tax account."
   - name: first_name
     type: string
     required: false
-    description: First name.
+    description: "Given name recorded for the person liable for council tax."
     pii: true
     classification: person_name
   - name: last_name
     type: string
     required: false
-    description: Last name.
+    description: "Family name recorded for the person liable for council tax."
     pii: true
     classification: person_name
   - name: date_of_birth
     type: date
     required: false
-    description: Date of birth.
+    description: "Date of birth recorded for the person liable for council tax."
     pii: true
     classification: date_of_birth
   - name: liable_from
     type: date
     required: false
-    description: From.
+    description: "First date of liability for the account."
   - name: liable_to
     type: date
     required: false
-    description: To; empty while liable.
+    description: "Last date of liability, blank where no end date is recorded."
 primary_key:
 - account_ref
 - person_seq

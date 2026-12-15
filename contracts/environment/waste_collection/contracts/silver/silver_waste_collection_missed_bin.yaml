@@ -13,31 +13,31 @@ model:
   - name: missed_id
     type: string
     required: true
-    description: Report.
+    description: "Reference for a reported missed bin collection."
   - name: round_code
     type: string
     required: false
-    description: Round.
+    description: "Waste collection route shared by scheduled runs and missed-bin reports."
   - name: uprn
     type: string
     required: false
-    description: Property.
+    description: "Unique Property Reference Number (UPRN) of the address where the missed collection was reported."
   - name: collection_date
     type: date
     required: false
-    description: Day it was missed.
+    description: "Date of the collection run to which the record relates."
   - name: reported_at
     type: timestamp
     required: false
-    description: Reported.
+    description: "Date and time the missed collection was reported."
   - name: source
     type: string
     required: false
-    description: online_form, phone or crew.
+    description: "Channel through which the missed collection was reported."
   - name: reason
     type: string
     required: false
-    description: not_out, blocked_access, crew_missed or contaminated.
+    description: "Reported cause of the missed collection, such as blocked access or a missed stop."
 primary_key:
 - missed_id
 quality:

@@ -11,23 +11,23 @@ model:
   - name: observation_id
     type: string
     required: true
-    description: Observation id.
+    description: "Reference for a ward's public health participation figures for one reporting period."
   - name: ward_code
     type: string
     required: false
-    description: Ward code.
+    description: "Code identifying the electoral ward in the council's geographic register."
   - name: period_month
     type: date
     required: false
-    description: Period month.
+    description: "Month covered by the ward's participation figures."
   - name: participants
     type: integer
     required: false
-    description: Participants.
+    description: "Number of eligible people who took part in the activity during the month."
   - name: eligible
     type: integer
     required: false
-    description: Eligible.
+    description: "Number of people in the ward eligible to take part during the reporting month."
 source:
   type: landing
   path: '{landing_root}/ward_indicator'

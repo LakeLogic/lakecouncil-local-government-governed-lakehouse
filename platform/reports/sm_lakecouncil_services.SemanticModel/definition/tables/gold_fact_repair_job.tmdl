@@ -4,7 +4,7 @@ table gold_fact_repair_job
 	lineageTag: 43c3969b-1600-5355-a07e-77dfb3891619
 
 	/// Metric 'Repairs completed': jobs with status complete.
-	measure 'Repairs Completed' = CALCULATE(COUNT(gold_fact_repair_job[job_ref]), gold_fact_repair_job[status] = "complete")
+	measure 'Repairs Completed' = CALCULATE(COUNT(gold_fact_repair_job[job_ref]), gold_fact_repair_job[status] = "complete", NOT ISBLANK(gold_fact_repair_job[completed_on_time]))
 		formatString: #,0
 
 	/// Metric 'Repairs completed on time': jobs completed within target.
@@ -24,12 +24,18 @@ table gold_fact_repair_job
 		formatString: #,0
 
 	/// Marked complete with no completion update from the contractor.
-	measure 'Completed Without Contractor Update' = CALCULATE(COUNT(gold_fact_repair_job[job_ref]), gold_fact_repair_job[status] = "complete", gold_fact_repair_job[has_contractor_completion] = FALSE())
+	measure 'Completed Without Contractor Update' = CALCULATE(COUNT(gold_fact_repair_job[job_ref]), gold_fact_repair_job[status] = "complete", gold_fact_repair_job[evidence_status] = "missing")
 		formatString: #,0
 
 	/// Hours to complete, less agreed pauses.
-	measure 'Average Repair Hours' = CALCULATE(AVERAGE(gold_fact_repair_job[effective_hours]), gold_fact_repair_job[status] = "complete")
+	measure 'Average Repair Hours' = CALCULATE(AVERAGE(gold_fact_repair_job[effective_hours]), gold_fact_repair_job[status] = "complete", NOT ISBLANK(gold_fact_repair_job[completed_on_time]))
 		formatString: #,0.0
+
+	measure 'Open Overdue Repairs' = CALCULATE(COUNTROWS(gold_fact_repair_job), gold_fact_repair_job[service_status] = "open_overdue")
+		formatString: #,0
+
+	measure 'Repairs Needing Review' = CALCULATE(COUNTROWS(gold_fact_repair_job), gold_fact_repair_job[service_status] IN {"invalid", "missing_milestone", "review_pause"} || gold_fact_repair_job[evidence_status] IN {"mismatch", "duplicate", "status_conflict", "unknown"})
+		formatString: #,0
 
 	/// Repair job.
 	column job_ref
@@ -100,12 +106,37 @@ table gold_fact_repair_job
 		sourceColumn: has_contractor_completion
 		summarizeBy: none
 
+	column service_status
+		dataType: string
+		sourceColumn: service_status
+		summarizeBy: none
+
+	column evidence_status
+		dataType: string
+		sourceColumn: evidence_status
+		summarizeBy: none
+
+	column delivery_method
+		dataType: string
+		sourceColumn: delivery_method
+		summarizeBy: none
+
+	column milestone
+		dataType: string
+		sourceColumn: milestone
+		summarizeBy: none
+
+	column as_of_at
+		dataType: dateTime
+		sourceColumn: as_of_at
+		summarizeBy: none
+
 	partition gold_fact_repair_job = m
 		mode: directQuery
 		source =
 				let
 					Catalog = Sql.Database(FabricSqlEndpoint, LakehousePrefix & "_housing"),
 					Table = Catalog{[Schema = "gold", Item = "gold_fact_repair_job"]}[Data],
-					Result = Table.SelectColumns(Table, {"job_ref", "uprn", "category", "priority", "target_hours", "reported_date", "status", "contractor_code", "effective_hours", "completed_on_time", "has_contractor_completion"})
+					Result = Table.SelectColumns(Table, {"job_ref", "uprn", "category", "priority", "target_hours", "reported_date", "status", "contractor_code", "effective_hours", "completed_on_time", "has_contractor_completion", "service_status", "evidence_status", "delivery_method", "milestone", "as_of_at"})
 				in
 					Result

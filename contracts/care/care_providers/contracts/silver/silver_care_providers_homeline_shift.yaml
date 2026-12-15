@@ -14,43 +14,43 @@ model:
   - name: ShiftRef
     type: string
     required: true
-    description: Shift.
+    description: "HomeLine's identifier for the care shift."
   - name: PackageID
     type: string
     required: false
-    description: Package.
+    description: "HomeLine's reference for the care package associated with the shift."
   - name: ShiftDate
     type: date
     required: false
-    description: Date.
+    description: "Service date as supplied by HomeLine."
   - name: MinutesWorked
     type: integer
     required: false
-    description: Minutes worked.
+    description: "Minutes of care HomeLine recorded for this shift."
   - name: MinutesBilled
     type: integer
     required: false
-    description: Minutes billed.
+    description: "Minutes HomeLine billed for this shift."
   - name: InvoiceNo
     type: string
     required: false
-    description: Invoice.
+    description: "HomeLine invoice number covering this shift."
   - name: package_ref
     type: string
     required: false
-    description: Package, in the shared vocabulary.
+    description: "Care package reference linking authorised support to provider visits and charges."
   - name: visit_date
     type: date
     required: false
-    description: Date.
+    description: "Date the provider delivered the care visit."
   - name: hours_delivered
     type: decimal
     required: false
-    description: Hours delivered.
+    description: "Minutes worked divided by 60 to express the shift length in hours."
   - name: hours_invoiced
     type: decimal
     required: false
-    description: Hours invoiced.
+    description: "Minutes billed divided by 60 to express the chargeable time in hours."
 primary_key:
 - ShiftRef
 quality:
@@ -94,5 +94,5 @@ compliance:
   sensitivity: Confidential
   retention:
     period: P8Y
-    starts: record_closed
+    starts: relationship_ended
     basis: 'Demonstration policy: care records 8 years after care ends.'

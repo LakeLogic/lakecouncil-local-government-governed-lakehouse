@@ -15,35 +15,35 @@ model:
   - name: incident_id
     type: string
     required: true
-    description: Incident.
+    description: "Incident reference shared by emergency declarations, affected homes and welfare checks."
   - name: incident_type
     type: string
     required: false
-    description: Type.
+    description: "Type of emergency that prompted the council response."
   - name: ward_code
     type: string
     required: false
-    description: Ward.
+    description: "Code identifying the electoral ward in the council's geographic register."
   - name: declared_date
     type: date
     required: false
-    description: Declared.
+    description: "Calendar date on which the council declared the incident."
   - name: severity
     type: string
     required: false
-    description: Severity.
+    description: "Level of impact assigned to the emergency incident."
   - name: homes_affected
     type: integer
     required: false
-    description: Homes inside the cordon.
+    description: "Number of distinct homes linked to the incident."
   - name: homes_evacuated
     type: integer
     required: false
-    description: Homes evacuated.
+    description: "Number of distinct affected homes recorded as evacuated."
   - name: hours_open
     type: decimal
     required: false
-    description: Hours from declared to stood down.
+    description: "Elapsed hours from declaration to stand-down, blank for an open incident."
 primary_key:
 - incident_id
 transformations:

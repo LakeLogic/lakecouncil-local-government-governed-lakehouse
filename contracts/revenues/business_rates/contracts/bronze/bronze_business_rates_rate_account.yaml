@@ -11,23 +11,23 @@ model:
   - name: rate_account_id
     type: string
     required: true
-    description: Rate account id.
+    description: "Business rates account reference for the premises and period of liability."
   - name: uprn
     type: string
     required: false
-    description: Uprn.
+    description: "Unique Property Reference Number (UPRN) linking the property to the council address register."
   - name: operator_id
     type: string
     required: false
-    description: Operator id.
+    description: "Organisation shown as responsible for business rates at the property."
   - name: liable_from
     type: date
     required: false
-    description: Liable from.
+    description: "First date of liability for the account."
   - name: liable_to
     type: date
     required: false
-    description: Liable to.
+    description: "Last date of liability, blank where no end date is recorded."
 source:
   type: landing
   path: '{landing_root}/rate_account'

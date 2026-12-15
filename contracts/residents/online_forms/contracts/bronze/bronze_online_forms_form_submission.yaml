@@ -13,32 +13,32 @@ model:
   fields:
   - name: submission_id
     type: string
-    description: Submission identifier.
+    description: "Online form reference shared by events for the same submission."
   - name: event_type
     type: string
-    description: submitted or withdrawn.
+    description: "Change recorded for the form submission, including a deletion event."
   - name: form_type
     type: string
-    description: missed_bin, pothole, fly_tipping or repair.
+    description: "Type of council service form submitted online."
   - name: submitted_at
     type: timestamp
-    description: When the event happened.
+    description: "Date and time the online form submission was recorded."
   - name: email
     type: string
-    description: Email given (@example.test).
+    description: "Email address supplied by the resident for correspondence."
     pii: true
     classification: email
   - name: address_text
     type: string
-    description: Address as typed.
+    description: "Free-text address supplied by the resident before matching to a registered property."
     pii: true
     classification: address
   - name: uprn
     type: string
-    description: Property picked from the map, when picked.
+    description: "Unique Property Reference Number (UPRN) selected on the form, blank if the resident entered an address instead."
   - name: details
     type: string
-    description: What the resident wrote.
+    description: "Free-text information supplied by the person completing the form."
 source:
   type: landing
   path: '{landing_root}/form_submission'

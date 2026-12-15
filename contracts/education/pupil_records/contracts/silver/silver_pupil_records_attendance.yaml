@@ -13,29 +13,29 @@ model:
   - name: attendance_id
     type: string
     required: true
-    description: Row.
+    description: "Identifier for a pupil's weekly attendance record."
   - name: pupil_ref
     type: string
     required: false
-    description: Pupil.
+    description: "Pupil record reference linking school enrolment, attendance and support."
     pii: true
     classification: child_identifier
   - name: school_code
     type: string
     required: false
-    description: School.
+    description: "Identifier for the school in the admissions register."
   - name: week_start
     type: date
     required: false
-    description: Monday of the week.
+    description: "Monday of the school week covered by the attendance record."
   - name: sessions_possible
     type: integer
     required: false
-    description: Sessions the school was open (ten in a full week).
+    description: "Number of school sessions the pupil could attend that week."
   - name: sessions_attended
     type: integer
     required: false
-    description: Sessions attended.
+    description: "Number of sessions the pupil attended that week."
 primary_key:
 - attendance_id
 quality:
@@ -64,10 +64,10 @@ source:
 metadata:
   run_log_table: '{domain_catalog}.lakelogic_run_log'
 compliance:
+  erasure:
+    subject_id_column: pupil_ref
   sensitivity: Restricted
   retention:
     period: P7Y
     starts: record_created
     basis: 'Demonstration policy: attendance 7 years.'
-retention:
-  subject_identifier: pupil_ref

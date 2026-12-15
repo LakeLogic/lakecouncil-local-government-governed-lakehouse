@@ -15,31 +15,31 @@ model:
   - name: uprn
     type: string
     required: true
-    description: Property.
+    description: "Unique Property Reference Number (UPRN) linking the property to the council address register."
   - name: street_name
     type: string
     required: false
-    description: Street.
+    description: "Registered name of the street."
   - name: ward_code
     type: string
     required: false
-    description: Ward.
+    description: "Code identifying the electoral ward in the council's geographic register."
   - name: postcode
     type: string
     required: false
-    description: Postcode.
+    description: "Postal code recorded for the property."
   - name: property_type
     type: string
     required: false
-    description: Type.
+    description: "Classification of the property in the address register."
   - name: is_residential
     type: boolean
     required: false
-    description: A home.
+    description: "Whether the address register classifies the property as residential."
   - name: council_owned
     type: boolean
     required: false
-    description: A council home.
+    description: "Whether the address register identifies the council as the property owner."
 primary_key:
 - uprn
 transformations:

@@ -15,23 +15,23 @@ model:
   - name: school_code
     type: string
     required: true
-    description: School.
+    description: "Identifier for the school in the admissions register."
   - name: month_start
     type: date
     required: true
-    description: Month of the week's Monday.
+    description: "First day of the month containing the Monday of each attendance week."
   - name: pupils
     type: integer
     required: false
-    description: Pupils with a return.
+    description: "Number of distinct pupils with attendance records for the school that month."
   - name: sessions_possible
     type: integer
     required: false
-    description: Sessions possible.
+    description: "Total possible attendance sessions across all pupils and weeks assigned to this school month."
   - name: sessions_attended
     type: integer
     required: false
-    description: Sessions attended.
+    description: "Total sessions pupils attended across the weeks assigned to this school month."
 primary_key:
 - school_code
 - month_start

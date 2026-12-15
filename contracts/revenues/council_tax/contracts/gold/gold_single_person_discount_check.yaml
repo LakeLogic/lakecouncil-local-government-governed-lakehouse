@@ -16,31 +16,31 @@ model:
   - name: account_ref
     type: string
     required: true
-    description: Account.
+    description: "Council tax account reference linking the property to bills, payments and support."
   - name: uprn
     type: string
     required: false
-    description: Property.
+    description: "Unique Property Reference Number (UPRN) of the property linked to the council tax account."
   - name: adults_on_register
     type: integer
     required: false
-    description: Electors registered.
+    description: "Number of current electoral registrations at the property used as evidence for the discount check."
   - name: disregarded_adults
     type: integer
     required: false
-    description: Electors disregarded.
+    description: "Registered adults excluded from the count by a recorded disregard."
   - name: counted_adults
     type: integer
     required: false
-    description: Adults who count.
+    description: "Registered adults remaining after recorded disregards are excluded."
   - name: discount_valid
     type: boolean
     required: false
-    description: Register evidence is consistent. Null means no evidence. Never determines entitlement.
+    description: "Whether at most one adult remains in the register check, blank if evidence is missing. This is a review indicator."
   - name: reason
     type: string
     required: false
-    description: Register evidence only. Route conflicts or missing evidence to review.
+    description: "Whether the register supports the discount, lacks evidence or suggests more than one countable adult."
 primary_key:
 - account_ref
 transformations:

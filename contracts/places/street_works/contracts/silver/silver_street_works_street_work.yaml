@@ -13,31 +13,31 @@ model:
   - name: permit_id
     type: string
     required: true
-    description: Permit.
+    description: "Street works permit reference linking the promoter to the authorised work."
   - name: street_code
     type: string
     required: false
-    description: Street.
+    description: "Street register identifier linking the location to its named street."
   - name: promoter
     type: string
     required: false
-    description: Who is digging (fictional utilities).
+    description: "Organisation responsible for arranging the street works."
   - name: works_type
     type: string
     required: false
-    description: minor, standard or major.
+    description: "Type of work authorised on the street."
   - name: start_date
     type: date
     required: false
-    description: Start.
+    description: "Start date recorded for the permitted street works."
   - name: end_date
     type: date
     required: false
-    description: End.
+    description: "End date recorded for the permitted street works."
   - name: status
     type: string
     required: false
-    description: planned, in_progress or closed.
+    description: "Whether the works are planned, in progress or closed."
 primary_key:
 - permit_id
 quality:

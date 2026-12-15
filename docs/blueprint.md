@@ -163,7 +163,7 @@ Three scales, one generator, one seed:
 - **Integration:** about 10%. Several files per source, a restart mid-run, late and resent files.
 - **Benchmark:** the volumes below, with compute and timings recorded alongside the results.
 
-52 Bronze tables, 52 Silver, 39 Gold, 10 domains plus Reference. Benchmark: 120,000 properties, 200,000
+76 Bronze tables, 76 Silver, 53 Gold, 18 domains including Reference. Benchmark: 120,000 properties, 200,000
 residents, 15,000 tenancies, 60,000 repairs, 5M sensor readings.
 
 ## Open questions

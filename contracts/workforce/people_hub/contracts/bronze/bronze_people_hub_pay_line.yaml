@@ -11,21 +11,21 @@ model:
   - name: line_id
     type: string
     required: true
-    description: Line id.
+    description: "Reference for one payroll entry linked to a period of employment."
   - name: employment_id
     type: string
     required: false
-    description: Employment id.
+    description: "Identifier for a period of employment against which payroll entries are checked."
     pii: true
     classification: resident_identifier
   - name: earned_on
     type: date
     required: false
-    description: Earned on.
+    description: "Date the employee earned the pay shown on this line."
   - name: amount_gbp
     type: decimal
     required: false
-    description: Amount gbp.
+    description: "Value of the payroll entry in pounds."
 source:
   type: landing
   path: '{landing_root}/pay_line'

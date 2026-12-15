@@ -12,24 +12,24 @@ model:
   fields:
   - name: attendance_id
     type: string
-    description: Row.
+    description: "Identifier for a pupil's weekly attendance record."
   - name: pupil_ref
     type: string
-    description: Pupil.
+    description: "Pupil record reference linking school enrolment, attendance and support."
     pii: true
     classification: child_identifier
   - name: school_code
     type: string
-    description: School.
+    description: "Identifier for the school in the admissions register."
   - name: week_start
     type: date
-    description: Monday of the week.
+    description: "Monday of the school week covered by the attendance record."
   - name: sessions_possible
     type: integer
-    description: Sessions the school was open (ten in a full week).
+    description: "Number of school sessions the pupil could attend that week."
   - name: sessions_attended
     type: integer
-    description: Sessions attended.
+    description: "Number of sessions the pupil attended that week."
 source:
   type: landing
   path: '{landing_root}/attendance'

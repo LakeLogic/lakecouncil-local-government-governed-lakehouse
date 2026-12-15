@@ -12,31 +12,31 @@ model:
   fields:
   - name: plan_ref
     type: string
-    description: Request (EHC-nnnnn).
+    description: "Identifier of the education, health and care plan request."
   - name: pupil_ref
     type: string
-    description: Pupil.
+    description: "Pupil record reference linking school enrolment, attendance and support."
     pii: true
     classification: child_identifier
   - name: primary_need
     type: string
-    description: Main need recorded.
+    description: "Main support need recorded for the education, health and care plan."
     pii: true
     classification: health
     sensitive: true
     phi: true
   - name: requested_on
     type: date
-    description: Assessment requested.
+    description: "Date the council received the request for an education, health and care needs assessment."
   - name: issued_on
     type: date
-    description: Final plan issued.
+    description: "Date the council issued the final education, health and care plan."
   - name: status
     type: string
-    description: in_assessment or issued.
+    description: "Whether the request is under assessment or a final plan has been issued."
   - name: updated_at
     type: timestamp
-    description: When the row last changed.
+    description: "Date and time the source system last changed this record."
 source:
   type: landing
   path: '{landing_root}/ehc_plan'

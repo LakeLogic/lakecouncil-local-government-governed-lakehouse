@@ -12,22 +12,22 @@ model:
   fields:
   - name: reading_id
     type: string
-    description: Reading.
+    description: "Identifier for one observation from a home monitoring sensor."
   - name: sensor_id
     type: string
-    description: Sensor.
+    description: "Device reference linking readings from the same sensor."
   - name: uprn
     type: string
-    description: Home.
+    description: "Unique Property Reference Number (UPRN) of the home where the sensor recorded these conditions."
   - name: read_at
     type: timestamp
-    description: When.
+    description: "Date and time the sensor measured the conditions in the home."
   - name: humidity_pct
     type: decimal
-    description: Relative humidity, percent.
+    description: "Relative humidity measured in the home as a percentage."
   - name: temperature_c
     type: decimal
-    description: Temperature, Celsius.
+    description: "Air temperature measured in the home in degrees Celsius."
 source:
   type: landing
   path: '{landing_root}/sensor_reading'

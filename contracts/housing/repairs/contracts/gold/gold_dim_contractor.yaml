@@ -15,15 +15,15 @@ model:
   - name: contractor_code
     type: string
     required: true
-    description: Contractor.
+    description: "Code for the team assigned to the work, including INT for council operatives."
   - name: contractor_name
     type: string
     required: false
-    description: Name.
+    description: "Name of the repair provider or internal council team."
   - name: update_format
     type: string
     required: false
-    description: Update layout.
+    description: "Format used to report work order updates, or internal for the council team."
 primary_key:
 - contractor_code
 transformations:

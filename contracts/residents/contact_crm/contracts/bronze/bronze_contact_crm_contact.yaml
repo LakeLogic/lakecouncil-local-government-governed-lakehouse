@@ -12,27 +12,27 @@ model:
   fields:
   - name: contact_id
     type: string
-    description: Contact identifier.
+    description: "Reference for a single interaction between a resident and the contact centre."
   - name: resident_id
     type: string
-    description: The resident.
+    description: "Resident reference used to link the service record to the council's contact system."
     pii: true
     classification: resident_identifier
   - name: service
     type: string
-    description: council_tax, housing, care, waste or other.
+    description: "Council service responsible for handling the enquiry or complaint."
   - name: channel
     type: string
-    description: phone, email, visit or web.
+    description: "How the resident contacted the council, such as by telephone or online."
   - name: contacted_at
     type: timestamp
-    description: When.
+    description: "Date and time the contact centre recorded the interaction."
   - name: agent_team
     type: string
-    description: The team that took the contact.
+    description: "Contact centre team that handled the interaction."
   - name: notes
     type: string
-    description: Agent's free-text note.
+    description: "Free-text account of the interaction recorded by the contact centre."
     pii: true
     classification: free_text
 source:

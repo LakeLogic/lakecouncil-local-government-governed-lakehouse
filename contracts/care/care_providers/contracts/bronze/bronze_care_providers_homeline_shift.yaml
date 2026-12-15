@@ -13,22 +13,22 @@ model:
   fields:
   - name: ShiftRef
     type: string
-    description: Shift.
+    description: "HomeLine's identifier for the care shift."
   - name: PackageID
     type: string
-    description: Package.
+    description: "HomeLine's reference for the care package associated with the shift."
   - name: ShiftDate
     type: date
-    description: Date.
+    description: "Service date as supplied by HomeLine."
   - name: MinutesWorked
     type: integer
-    description: Minutes worked.
+    description: "Minutes of care HomeLine recorded for this shift."
   - name: MinutesBilled
     type: integer
-    description: Minutes billed.
+    description: "Minutes HomeLine billed for this shift."
   - name: InvoiceNo
     type: string
-    description: Invoice.
+    description: "HomeLine invoice number covering this shift."
 source:
   type: landing
   path: '{landing_root}/homeline_shift'

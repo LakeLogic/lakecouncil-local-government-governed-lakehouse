@@ -13,37 +13,37 @@ model:
   fields:
   - name: record_type
     type: string
-    description: VB for a band line.
+    description: "Record code identifying the kind of entry in the valuation list."
     range:
     - 0
     - 2
   - name: uprn
     type: string
-    description: Property.
+    description: "Unique Property Reference Number (UPRN) linking the property to the council address register."
     range:
     - 2
     - 14
   - name: band
     type: string
-    description: Band A to H.
+    description: "Council tax valuation band assigned to the property, from A to H."
     range:
     - 14
     - 15
   - name: effective_from
     type: string
-    description: Effective date, YYYYMMDD.
+    description: "Date the property band took effect as supplied in YYYYMMDD format."
     range:
     - 15
     - 23
   - name: change_reason
     type: string
-    description: Why the band changed.
+    description: "Reason the valuation list records a change to the property's band."
     range:
     - 23
     - 43
   - name: list_ref
     type: string
-    description: List entry reference.
+    description: "Source reference for the valuation list entry."
     range:
     - 43
     - 60

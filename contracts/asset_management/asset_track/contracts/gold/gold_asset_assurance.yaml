@@ -13,19 +13,19 @@ model:
   - name: asset_id
     type: string
     required: true
-    description: Asset id.
+    description: "Identifier of the installed component in the asset register."
   - name: building_id
     type: string
     required: false
-    description: Building id.
+    description: "Building reference linking housing units and installed components to their parent building."
   - name: expires_on
     type: date
     required: false
-    description: Expires on.
+    description: "Last date the inspection certificate remains valid."
   - name: review_status
     type: string
     required: false
-    description: Review status.
+    description: "Whether the latest inspection certificate is missing, requires investigation, has expired or remains current."
 primary_key:
 - asset_id
 transformations:

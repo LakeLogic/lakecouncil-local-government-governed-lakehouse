@@ -11,31 +11,31 @@ model:
   - name: placement_id
     type: string
     required: true
-    description: Placement id.
+    description: "Temporary accommodation placement reference used to check nightly charges."
     pii: true
     classification: resident_identifier
   - name: household_id
     type: string
     required: false
-    description: Household id.
+    description: "Household reference linking the accommodation placement to the people housed."
     pii: true
     classification: resident_identifier
   - name: supplier_id
     type: string
     required: false
-    description: Supplier id.
+    description: "Reference for the provider supplying the temporary accommodation."
   - name: start_date
     type: date
     required: false
-    description: Start date.
+    description: "First night covered by the temporary accommodation placement."
   - name: end_date
     type: date
     required: false
-    description: End date.
+    description: "First date outside the agreed stay. A charge for this night falls outside the placement."
   - name: nightly_gbp
     type: decimal
     required: false
-    description: Nightly gbp.
+    description: "Agreed cost of one night at the placement in pounds."
 primary_key:
 - placement_id
 quality:

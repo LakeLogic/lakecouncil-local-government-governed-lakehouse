@@ -12,19 +12,19 @@ model:
   fields:
   - name: check_id
     type: string
-    description: Check.
+    description: "Identifier for an attempt to check the welfare of people at an affected home."
   - name: incident_id
     type: string
-    description: Incident.
+    description: "Incident reference shared by emergency declarations, affected homes and welfare checks."
   - name: uprn
     type: string
-    description: Home.
+    description: "Unique Property Reference Number (UPRN) of the home affected by the incident."
   - name: checked_at
     type: timestamp
-    description: When.
+    description: "Date and time of the welfare check."
   - name: outcome
     type: string
-    description: safe, needs_help or no_answer.
+    description: "Result of the welfare check, indicating safe, needs help or no answer."
 source:
   type: landing
   path: '{landing_root}/welfare_check'

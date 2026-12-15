@@ -18,59 +18,59 @@ model:
   - name: master_person_id
     type: string
     required: true
-    description: 'The person: the oldest resident_id of the records merged.'
+    description: "Reference retained for the resident after merging matched contact centre records."
     pii: true
     classification: resident_identifier
   - name: contact_records
     type: integer
     required: false
-    description: Contact centre records merged into this one.
+    description: "Number of contact centre records combined into this resident profile."
   - name: uprn
     type: string
     required: false
-    description: Home address.
+    description: "Unique Property Reference Number (UPRN) shared by the merged records, blank if no single address can be established."
   - name: address_confirmed_by
     type: string
     required: false
-    description: council_tax or electoral_register; null when neither holds this person at this address.
+    description: "Service whose records corroborate the resident's address, blank if neither council tax nor the electoral register confirms it."
   - name: name_system
     type: string
     required: false
-    description: System whose spelling of the name to use.
+    description: "Source selected for the spelling of the resident's name."
   - name: name_key
     type: string
     required: false
-    description: That system's key for the person.
+    description: "Record identifier in the source selected for the resident's name."
     pii: true
     classification: person_identifier
   - name: on_electoral_register
     type: boolean
     required: false
-    description: Matched to electoral registration.
+    description: "Whether a matched electoral registration was found for the resident."
   - name: pays_council_tax
     type: boolean
     required: false
-    description: Matched to an open council tax account.
+    description: "Whether the resident matches an open council tax account. This does not establish that a payment was made."
   - name: holds_parking_permit
     type: boolean
     required: false
-    description: Matched to an active parking permit.
+    description: "Whether the resident matches an active parking permit."
   - name: applied_for_school_place
     type: boolean
     required: false
-    description: Matched to a school application.
+    description: "Whether the resident matches a school admissions application."
   - name: lowest_match_score
     type: integer
     required: false
-    description: The weakest match relied on, out of 100; null when nothing matched.
+    description: "Lowest score out of 100 among accepted matches, blank when there are no matches."
   - name: needs_review
     type: boolean
     required: false
-    description: A possible match is waiting for a person to decide.
+    description: "Whether the merged profile lacks a single agreed property or has a possible match awaiting review."
   - name: other_address_reported
     type: boolean
     required: false
-    description: 'A possible match gives a different address: the person may have moved.'
+    description: "Whether a candidate record gives a different property for the resident."
 primary_key:
 - master_person_id
 transformations:
@@ -123,6 +123,6 @@ source:
 metadata:
   run_log_table: '{domain_catalog}.lakelogic_run_log'
 compliance:
+  erasure:
+    subject_id_column: master_person_id
   sensitivity: Restricted
-retention:
-  subject_identifier: master_person_id

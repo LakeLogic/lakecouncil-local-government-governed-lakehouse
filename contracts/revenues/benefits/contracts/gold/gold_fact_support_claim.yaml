@@ -15,27 +15,27 @@ model:
   - name: claim_id
     type: string
     required: true
-    description: Claim.
+    description: "Reference for an application for council tax support."
   - name: account_ref
     type: string
     required: false
-    description: Account.
+    description: "Council tax account for which the resident requested support."
   - name: received_on
     type: date
     required: false
-    description: Received.
+    description: "Date the council received the application for council tax support."
   - name: decision
     type: string
     required: false
-    description: Decision.
+    description: "Outcome of the council tax support claim, either awarded, refused or pending."
   - name: days_to_decide
     type: integer
     required: false
-    description: Days from receipt to decision.
+    description: "Calendar days between receipt of the claim and the decision, blank for a pending claim."
   - name: weekly_award
     type: decimal
     required: false
-    description: Weekly award, pounds.
+    description: "Weekly council tax support awarded in pounds."
 primary_key:
 - claim_id
 transformations:

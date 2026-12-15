@@ -13,11 +13,11 @@ model:
   - name: line_id
     type: string
     required: true
-    description: Line id.
+    description: "Reference for one payroll entry linked to a period of employment."
   - name: review_status
     type: string
     required: false
-    description: Review status.
+    description: "Whether pay was earned within the employment period, outside it or without enough evidence to decide."
 primary_key:
 - line_id
 transformations:

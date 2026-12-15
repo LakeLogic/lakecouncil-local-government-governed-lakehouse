@@ -13,27 +13,27 @@ model:
   - name: school_code
     type: string
     required: true
-    description: School (SCH-nn).
+    description: "Identifier for the school in the admissions register."
   - name: school_name
     type: string
     required: false
-    description: School name.
+    description: "Name under which the school appears in the admissions register."
   - name: phase
     type: string
     required: false
-    description: primary or secondary.
+    description: "Stage of education provided by the school."
   - name: uprn
     type: string
     required: false
-    description: The school's property.
+    description: "Unique Property Reference Number (UPRN) of the school site."
   - name: ward_code
     type: string
     required: false
-    description: Ward.
+    description: "Code identifying the electoral ward in the council's geographic register."
   - name: places_per_year
     type: integer
     required: false
-    description: Places in each year group.
+    description: "Number of places available for each annual intake."
 primary_key:
 - school_code
 quality:

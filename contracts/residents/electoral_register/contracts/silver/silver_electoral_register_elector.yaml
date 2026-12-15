@@ -14,43 +14,43 @@ model:
   - name: elector_id
     type: string
     required: true
-    description: Elector number.
+    description: "Electoral register reference identifying a registered person at an address."
     pii: true
     classification: elector_identifier
   - name: uprn
     type: string
     required: true
-    description: Registered address.
+    description: "Unique Property Reference Number (UPRN) linking the property to the council address register."
   - name: first_name
     type: string
     required: false
-    description: First name.
+    description: "Given name recorded for the elector."
     pii: true
     classification: person_name
   - name: last_name
     type: string
     required: false
-    description: Last name.
+    description: "Family name recorded for the elector."
     pii: true
     classification: person_name
   - name: date_of_birth
     type: date
     required: false
-    description: Date of birth.
+    description: "Date of birth recorded for the elector."
     pii: true
     classification: date_of_birth
   - name: registered_on
     type: date
     required: false
-    description: Added to the register.
+    description: "Date the elector joined the register at the recorded property."
   - name: left_on
     type: date
     required: false
-    description: Removed; empty while registered.
+    description: "Date the elector left the register at this address, blank while registered."
   - name: open_register
     type: boolean
     required: false
-    description: On the open (public) version.
+    description: "Whether the elector appears on the open version of the electoral register."
 primary_key:
 - elector_id
 quality:
@@ -79,10 +79,10 @@ source:
 metadata:
   run_log_table: '{domain_catalog}.lakelogic_run_log'
 compliance:
+  erasure:
+    subject_id_column: elector_id
   sensitivity: Restricted
   retention:
     period: P6Y
     starts: record_created
     basis: 'Demonstration policy: 6 years.'
-retention:
-  subject_identifier: elector_id

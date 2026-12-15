@@ -13,31 +13,31 @@ model:
   - name: order_id
     type: string
     required: true
-    description: Order id.
+    description: "Purchase order identifier linking spending authority to invoices and payments."
   - name: supplier_id
     type: string
     required: false
-    description: Supplier id.
+    description: "Supplier register reference linking orders, invoices and payments to the organisation."
   - name: authorised_gbp
     type: decimal
     required: false
-    description: Authorised gbp.
+    description: "Maximum expenditure approved for the purchase order in pounds."
   - name: invoiced_gbp
     type: decimal
     required: false
-    description: Invoiced gbp.
+    description: "Total invoice value in pounds against the order, including potential duplicates."
   - name: paid_gbp
     type: decimal
     required: false
-    description: Paid gbp.
+    description: "Total amount in pounds paid against the purchase order."
   - name: duplicate_lines
     type: integer
     required: false
-    description: Duplicate lines.
+    description: "Number of invoice rows whose supplier and invoice reference occur more than once."
   - name: review_status
     type: string
     required: false
-    description: Review status.
+    description: "Result of comparing the supplier, invoice references, authorised spend and payments for this order."
 primary_key:
 - order_id
 transformations:

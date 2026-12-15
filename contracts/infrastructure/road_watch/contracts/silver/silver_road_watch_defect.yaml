@@ -11,23 +11,23 @@ model:
   - name: defect_id
     type: string
     required: true
-    description: Defect id.
+    description: "Reference for the highway defect reported to the maintenance team."
   - name: street_code
     type: string
     required: false
-    description: Street code.
+    description: "Street register identifier linking the location to its named street."
   - name: opened_on
     type: date
     required: false
-    description: Opened on.
+    description: "Date the highways team logged the street defect."
   - name: target_on
     type: date
     required: false
-    description: Target on.
+    description: "Target date for resolving the highway defect."
   - name: completed_on
     type: date
     required: false
-    description: Completed on.
+    description: "Date the highways team completed the work, blank while open."
 primary_key:
 - defect_id
 quality:

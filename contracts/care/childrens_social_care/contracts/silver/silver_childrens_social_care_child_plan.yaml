@@ -14,36 +14,36 @@ model:
   - name: plan_ref
     type: string
     required: true
-    description: Plan (CPL-nnnn).
+    description: "Reference for the child's care plan."
   - name: child_id
     type: string
     required: false
-    description: Child.
+    description: "Children's services identifier linking a child's referrals and care plans."
     pii: true
     classification: child_identifier
   - name: plan_type
     type: string
     required: false
-    description: child_in_need, child_protection or child_in_care.
+    description: "Type of plan under which children's services provide support."
     pii: true
     classification: social_circumstances
     sensitive: true
   - name: started_on
     type: date
     required: false
-    description: Started.
+    description: "Date the care plan came into effect."
   - name: review_due_on
     type: date
     required: false
-    description: Review due.
+    description: "Deadline for the next review of the child's plan."
   - name: reviewed_on
     type: date
     required: false
-    description: Review held.
+    description: "Date the plan review took place, blank if no review is recorded."
   - name: case_note
     type: string
     required: false
-    description: Social worker's note.
+    description: "Social worker's notes on the child's current plan."
     pii: true
     classification: health
     sensitive: true
@@ -51,7 +51,7 @@ model:
   - name: updated_at
     type: timestamp
     required: false
-    description: When the row last changed.
+    description: "Date and time the source system last changed this record."
 primary_key:
 - plan_ref
 quality:
@@ -80,10 +80,10 @@ source:
 metadata:
   run_log_table: '{domain_catalog}.lakelogic_run_log'
 compliance:
+  erasure:
+    subject_id_column: child_id
   sensitivity: Restricted
   retention:
     period: P25Y
-    starts: record_closed
+    starts: relationship_ended
     basis: 'Demonstration policy: children''s social care records 25 years after the case closes.'
-retention:
-  subject_identifier: child_id

@@ -12,22 +12,22 @@ model:
   fields:
   - name: update_id
     type: string
-    description: Update.
+    description: "Ashby's reference for a work order update."
   - name: job_ref
     type: string
-    description: Job.
+    description: "Council repair reference linking a work order to its milestones and contractor evidence."
   - name: update_type
     type: string
-    description: attended, parts_ordered or completed.
+    description: "Repair event expressed in the council's shared terms, such as attendance or completion."
   - name: update_time
     type: timestamp
-    description: When it happened.
+    description: "Date and time the contractor reports the repair event occurred."
   - name: operative
     type: string
-    description: Operative's team code.
+    description: "Ashby team code identifying who carried out the work."
   - name: notes
     type: string
-    description: Note.
+    description: "Contractor comments accompanying the work order update."
 source:
   type: landing
   path: '{landing_root}/ashby_update'

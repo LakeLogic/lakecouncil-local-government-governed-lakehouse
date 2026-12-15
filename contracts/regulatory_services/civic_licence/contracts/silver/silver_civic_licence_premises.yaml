@@ -11,19 +11,19 @@ model:
   - name: premises_id
     type: string
     required: true
-    description: Premises id.
+    description: "Licensing reference for the premises being inspected or checked."
   - name: uprn
     type: string
     required: false
-    description: Uprn.
+    description: "Unique Property Reference Number (UPRN) of the premises in the licensing register."
   - name: operator_id
     type: string
     required: false
-    description: Operator id.
+    description: "Organisation recorded as operating the premises."
   - name: opened_on
     type: date
     required: false
-    description: Opened on.
+    description: "Date the premises opened according to the licensing register."
 primary_key:
 - premises_id
 quality:

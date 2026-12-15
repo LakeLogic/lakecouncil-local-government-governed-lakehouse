@@ -13,27 +13,27 @@ model:
   - name: inspection_ref
     type: string
     required: true
-    description: Inspection, as printed.
+    description: "Reference printed on the damp and mould inspection report."
   - name: uprn
     type: string
     required: false
-    description: Property, as printed.
+    description: "Unique Property Reference Number (UPRN) printed on the inspection report."
   - name: inspected_on
     type: string
     required: false
-    description: Date, as printed.
+    description: "Inspection date as printed on the report, before conversion to a calendar date."
   - name: severity
     type: string
     required: false
-    description: Severity, as printed.
+    description: "Severity of the damp or mould findings as recorded on the inspection report."
   - name: job_ref
     type: string
     required: false
-    description: Repair raised, as printed.
+    description: "Work order reference printed on the inspection report, where a repair is linked."
   - name: inspected_date
     type: date
     required: false
-    description: Inspection date.
+    description: "Calendar date parsed from the inspection report for comparison with the current humidity episode."
 primary_key: &id001
 - inspection_ref
 quality:

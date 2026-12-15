@@ -15,21 +15,21 @@ model:
   - name: resident_id
     type: string
     required: true
-    description: Resident.
+    description: "Resident reference used to link the service record to the council's contact system."
     pii: true
     classification: resident_identifier
   - name: uprn
     type: string
     required: false
-    description: Home.
+    description: "Unique Property Reference Number (UPRN) linking the property to the council address register."
   - name: age_band
     type: string
     required: false
-    description: 18-34, 35-64 or 65+.
+    description: "Age group calculated from the resident's date of birth when the report runs."
   - name: created_at
     type: timestamp
     required: false
-    description: First known.
+    description: "Date and time the contact centre created the resident record."
 primary_key:
 - resident_id
 transformations:
@@ -45,6 +45,6 @@ source:
 metadata:
   run_log_table: '{domain_catalog}.lakelogic_run_log'
 compliance:
+  erasure:
+    subject_id_column: resident_id
   sensitivity: Confidential
-retention:
-  subject_identifier: resident_id

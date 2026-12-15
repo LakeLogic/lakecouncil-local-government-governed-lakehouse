@@ -13,19 +13,19 @@ model:
   - name: premises_id
     type: string
     required: true
-    description: Premises id.
+    description: "Licensing reference for the premises being inspected or checked."
   - name: uprn
     type: string
     required: false
-    description: Uprn.
+    description: "Unique Property Reference Number (UPRN) of the premises in the licensing register."
   - name: inspections
     type: integer
     required: false
-    description: Inspections.
+    description: "Number of inspections counted for the premises by the review date."
   - name: overdue_actions
     type: integer
     required: false
-    description: Overdue actions.
+    description: "Number of inspection actions past their due date and unresolved at the review date."
 primary_key:
 - premises_id
 transformations:

@@ -12,40 +12,40 @@ model:
   fields:
   - name: pupil_ref
     type: string
-    description: Pupil (PU-nnnnnn). No pupil's name is held.
+    description: "Pupil record reference linking school enrolment, attendance and support."
     pii: true
     classification: child_identifier
   - name: school_code
     type: string
-    description: School.
+    description: "Identifier for the school in the admissions register."
   - name: uprn
     type: string
-    description: Home address.
+    description: "Unique Property Reference Number (UPRN) linking the property to the council address register."
   - name: year_group
     type: integer
-    description: Year group.
+    description: "School year group in which the pupil is enrolled."
   - name: sen_support
     type: string
-    description: 'Special educational needs: none, sen_support or ehc_plan.'
+    description: "Level of special educational needs support recorded for the pupil."
     pii: true
     classification: health
     sensitive: true
     phi: true
   - name: free_school_meals
     type: boolean
-    description: Eligible for free school meals.
+    description: "Whether the school records the pupil as eligible for free school meals."
     pii: true
     classification: social_circumstances
     sensitive: true
   - name: enrolled_on
     type: date
-    description: Joined the school.
+    description: "Date the pupil joined the school."
   - name: left_on
     type: date
-    description: Left, when known.
+    description: "Date the pupil left the school, blank if no leaving date is recorded."
   - name: updated_at
     type: timestamp
-    description: When the row last changed.
+    description: "Date and time the source system last changed this record."
 source:
   type: landing
   path: '{landing_root}/pupil'

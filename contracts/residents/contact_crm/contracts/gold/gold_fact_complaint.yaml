@@ -15,35 +15,35 @@ model:
   - name: complaint_id
     type: string
     required: true
-    description: Complaint.
+    description: "Case reference assigned to the resident's complaint."
   - name: service
     type: string
     required: false
-    description: Service.
+    description: "Council service that is the subject of the complaint."
   - name: stage
     type: integer
     required: false
-    description: Stage.
+    description: "Step the complaint has reached in the council's complaints process."
   - name: received_on
     type: date
     required: false
-    description: Received.
+    description: "Date the council received the complaint."
   - name: due_on
     type: date
     required: false
-    description: Due.
+    description: "Deadline for responding to the complaint at its recorded stage."
   - name: responded_on
     type: date
     required: false
-    description: Responded.
+    description: "Date the council responded, blank if no response is recorded."
   - name: answered_on_time
     type: boolean
     required: false
-    description: Responded by the due date.
+    description: "Whether the council recorded a response on or before the deadline. Unanswered complaints count as false."
   - name: upheld
     type: boolean
     required: false
-    description: Upheld.
+    description: "Whether the council upheld the complaint."
 primary_key:
 - complaint_id
 transformations:

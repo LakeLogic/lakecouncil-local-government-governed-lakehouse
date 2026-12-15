@@ -12,19 +12,19 @@ model:
   fields:
   - name: affected_id
     type: string
-    description: Row.
+    description: "Identifier linking one affected property to the emergency incident."
   - name: incident_id
     type: string
-    description: Incident.
+    description: "Incident reference shared by emergency declarations, affected homes and welfare checks."
   - name: uprn
     type: string
-    description: Home.
+    description: "Unique Property Reference Number (UPRN) of the home affected by the incident."
   - name: evacuated
     type: boolean
-    description: Residents were moved out.
+    description: "Whether the incident team recorded an evacuation at the property."
   - name: recorded_at
     type: timestamp
-    description: Recorded.
+    description: "Date and time the incident team recorded the affected property."
 source:
   type: landing
   path: '{landing_root}/affected_property'

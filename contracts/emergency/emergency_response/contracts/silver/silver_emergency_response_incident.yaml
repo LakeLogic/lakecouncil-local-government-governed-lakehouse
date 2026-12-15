@@ -14,35 +14,35 @@ model:
   - name: incident_id
     type: string
     required: true
-    description: Incident (INC-nnnn).
+    description: "Incident reference shared by emergency declarations, affected homes and welfare checks."
   - name: incident_type
     type: string
     required: false
-    description: flood, power_cut, fire or gas_leak.
+    description: "Type of emergency that prompted the council response."
   - name: ward_code
     type: string
     required: false
-    description: Ward.
+    description: "Code identifying the electoral ward in the council's geographic register."
   - name: declared_at
     type: timestamp
     required: false
-    description: Declared.
+    description: "Date and time the council declared the incident."
   - name: stood_down_at
     type: timestamp
     required: false
-    description: Stood down.
+    description: "Date and time the emergency response ended, blank while open."
   - name: severity
     type: string
     required: false
-    description: minor or major.
+    description: "Level of impact assigned to the emergency incident."
   - name: status
     type: string
     required: false
-    description: open or closed.
+    description: "Whether the emergency response is open or closed."
   - name: updated_at
     type: timestamp
     required: false
-    description: When the row last changed.
+    description: "Date and time the source system last changed this record."
 primary_key:
 - incident_id
 quality:
@@ -74,5 +74,5 @@ compliance:
   sensitivity: Internal
   retention:
     period: P7Y
-    starts: record_closed
+    starts: relationship_ended
     basis: 'Demonstration policy: emergency records 7 years.'

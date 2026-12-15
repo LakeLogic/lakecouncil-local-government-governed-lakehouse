@@ -12,10 +12,10 @@ model:
   fields:
   - name: ward_code
     type: string
-    description: Ward code.
+    description: "Code identifying the electoral ward in the council's geographic register."
   - name: ward_name
     type: string
-    description: Name.
+    description: "Name of the electoral ward associated with the ward code."
 source:
   type: landing
   path: '{landing_root}/ward'

@@ -12,19 +12,19 @@ model:
   - name: role_id
     type: string
     required: true
-    description: Role id.
+    description: "Identifier for the link between an organisation and a service-specific role."
   - name: organisation_id
     type: string
     required: false
-    description: Organisation id.
+    description: "Shared identifier linking the same organisation across council services."
   - name: local_ref
     type: string
     required: false
-    description: Local ref.
+    description: "Identifier used for the organisation by the service that recorded the role."
   - name: role_type
     type: string
     required: false
-    description: Role type.
+    description: "Capacity in which the organisation deals with the council."
 primary_key:
 - role_id
 quality:

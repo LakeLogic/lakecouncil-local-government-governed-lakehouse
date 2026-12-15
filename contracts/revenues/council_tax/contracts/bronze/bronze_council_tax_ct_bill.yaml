@@ -12,34 +12,34 @@ model:
   fields:
   - name: bill_id
     type: string
-    description: Instalment.
+    description: "Identifier of a council tax bill for the account and billing period."
   - name: account_ref
     type: string
-    description: Account.
+    description: "Council tax account reference linking the property to bills, payments and support."
     foreign_key:
       contract: bronze_council_tax_ct_account
       column: account_ref
   - name: period_month
     type: date
-    description: First day of the month billed.
+    description: "First day of the month covered by the council tax bill."
   - name: band
     type: string
-    description: Band A to H.
+    description: "Council tax valuation band assigned to the property, from A to H."
   - name: gross_charge
     type: decimal
-    description: Band charge for the month, pounds.
+    description: "Council tax charge in pounds before discounts and support."
   - name: discount_amount
     type: decimal
-    description: Discounts, pounds.
+    description: "Amount in pounds deducted from the bill for council tax discounts."
   - name: support_amount
     type: decimal
-    description: Council tax support, pounds.
+    description: "Council tax support credited to the bill in pounds."
   - name: net_charge
     type: decimal
-    description: Due, pounds.
+    description: "Council tax due in pounds after discounts and support."
   - name: issued_on
     type: date
-    description: Issued.
+    description: "Date the council issued this instalment of the council tax bill."
 source:
   type: landing
   path: '{landing_root}/ct_bill'

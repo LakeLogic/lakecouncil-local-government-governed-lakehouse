@@ -12,22 +12,22 @@ model:
   fields:
   - name: payment_id
     type: string
-    description: Payment.
+    description: "Transaction reference for an individual council tax receipt."
   - name: account_ref
     type: string
-    description: Account paid.
+    description: "Council tax account reference linking the property to bills, payments and support."
   - name: paid_on
     type: date
-    description: Date paid.
+    description: "Date the council tax payment was received."
   - name: amount
     type: decimal
-    description: Pounds.
+    description: "Amount received against the council tax account in pounds."
   - name: method
     type: string
-    description: direct_debit, card, bank_transfer or cash.
+    description: "Method used to pay council tax, such as direct debit or bank transfer."
   - name: reference
     type: string
-    description: Payer's reference.
+    description: "Payment reference supplied by the council tax payer."
 source:
   type: landing
   path: '{landing_root}/ct_payment'

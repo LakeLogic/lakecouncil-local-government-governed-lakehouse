@@ -11,11 +11,11 @@ model:
   - name: building_id
     type: string
     required: true
-    description: Building id.
+    description: "Building reference linking housing units and installed components to their parent building."
   - name: estate_id
     type: string
     required: false
-    description: Estate id.
+    description: "Housing estate to which the building belongs."
 primary_key:
 - building_id
 quality:

@@ -16,27 +16,27 @@ model:
   - name: measure
     type: string
     required: true
-    description: school_attendance, ehc_plans_within_20_weeks, childrens_referrals_within_one_day or council_tax_collection.
+    description: "Reporting indicator used to interpret the monthly numerator and denominator."
   - name: month_start
     type: date
     required: true
-    description: Month.
+    description: "First day of the reporting month."
   - name: numerator
     type: decimal
     required: false
-    description: Null when withheld.
+    description: "Count or monetary amount used as the top of the published ratio, blank when withheld."
   - name: denominator
     type: decimal
     required: false
-    description: Null when withheld.
+    description: "Total eligible count or monetary amount used as the base of the ratio, blank when withheld."
   - name: rate
     type: decimal
     required: false
-    description: Numerator divided by denominator; null when withheld.
+    description: "Numerator divided by denominator, blank if withheld or the denominator is zero."
   - name: withheld
     type: boolean
     required: false
-    description: '1 to 4 cases on either side: not published.'
+    description: "Whether the sample suppresses a plan or referral measure because one to four cases met or missed the target."
 primary_key:
 - measure
 - month_start

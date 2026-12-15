@@ -11,23 +11,23 @@ model:
   - name: invoice_id
     type: string
     required: true
-    description: Invoice id.
+    description: "Council identifier for the supplier invoice."
   - name: supplier_id
     type: string
     required: false
-    description: Supplier id.
+    description: "Supplier register reference linking orders, invoices and payments to the organisation."
   - name: supplier_ref
     type: string
     required: false
-    description: Supplier ref.
+    description: "Supplier's own invoice reference, checked for reuse by the same supplier."
   - name: order_id
     type: string
     required: false
-    description: Order id.
+    description: "Purchase order identifier linking spending authority to invoices and payments."
   - name: invoice_gbp
     type: decimal
     required: false
-    description: Invoice gbp.
+    description: "Amount billed on the invoice in pounds."
 primary_key:
 - invoice_id
 quality:

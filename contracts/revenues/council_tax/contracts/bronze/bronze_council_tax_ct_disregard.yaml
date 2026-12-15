@@ -12,30 +12,30 @@ model:
   fields:
   - name: disregard_id
     type: string
-    description: Disregard.
+    description: "Reference for the decision to exclude an adult from the council tax headcount."
   - name: account_ref
     type: string
-    description: Account.
+    description: "Council tax account reference linking the property to bills, payments and support."
     foreign_key:
       contract: bronze_council_tax_ct_account
       column: account_ref
   - name: elector_id
     type: string
-    description: The adult disregarded.
+    description: "Electoral register reference identifying a registered person at an address."
     pii: true
     classification: elector_identifier
   - name: reason
     type: string
-    description: full_time_student, carer or severe_mental_impairment.
+    description: "Recorded basis for excluding this adult from the council tax headcount."
   - name: evidence_ref
     type: string
-    description: Certificate seen.
+    description: "Reference for the evidence supporting the council tax disregard."
   - name: valid_from
     type: date
-    description: From.
+    description: "First day the council tax reduction or disregard applies."
   - name: valid_to
     type: date
-    description: To.
+    description: "Last day the council tax reduction or disregard applies, blank while ongoing."
 source:
   type: landing
   path: '{landing_root}/ct_disregard'

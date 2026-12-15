@@ -14,27 +14,27 @@ model:
   - name: update_id
     type: string
     required: true
-    description: Update.
+    description: "Ashby's reference for a work order update."
   - name: job_ref
     type: string
     required: false
-    description: Job.
+    description: "Council repair reference linking a work order to its milestones and contractor evidence."
   - name: update_type
     type: string
     required: false
-    description: attended, parts_ordered or completed.
+    description: "Repair event expressed in the council's shared terms, such as attendance or completion."
   - name: update_time
     type: timestamp
     required: false
-    description: When it happened.
+    description: "Date and time the contractor reports the repair event occurred."
   - name: operative
     type: string
     required: false
-    description: Operative's team code.
+    description: "Ashby team code identifying who carried out the work."
   - name: notes
     type: string
     required: false
-    description: Note.
+    description: "Contractor comments accompanying the work order update."
 primary_key:
 - update_id
 quality:

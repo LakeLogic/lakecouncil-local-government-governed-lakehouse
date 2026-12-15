@@ -16,23 +16,23 @@ model:
   - name: plan_ref
     type: string
     required: true
-    description: Request.
+    description: "Identifier of the education, health and care plan request."
   - name: requested_on
     type: date
     required: false
-    description: Assessment requested.
+    description: "Date the council received the request for an education, health and care needs assessment."
   - name: issued_on
     type: date
     required: false
-    description: Final plan issued.
+    description: "Date the council issued the final education, health and care plan."
   - name: days_to_issue
     type: integer
     required: false
-    description: Days from request to final plan.
+    description: "Calendar days from the assessment request to issue of the final plan, blank while pending."
   - name: issued_within_20_weeks
     type: boolean
     required: false
-    description: Issued within 140 days.
+    description: "Whether the final plan was issued within 140 calendar days of the request. Pending plans count as false."
 primary_key:
 - plan_ref
 transformations:

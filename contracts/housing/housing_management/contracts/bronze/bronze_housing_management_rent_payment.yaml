@@ -12,22 +12,22 @@ model:
   fields:
   - name: payment_id
     type: string
-    description: Payment.
+    description: "Reference identifying an individual rent payment."
   - name: tenancy_ref
     type: string
-    description: Tenancy.
+    description: "Housing reference linking the tenancy agreement to its rent transactions and repairs."
     foreign_key:
       contract: bronze_housing_management_tenancy
       column: tenancy_ref
   - name: paid_on
     type: date
-    description: Paid.
+    description: "Date the rent payment was received."
   - name: amount
     type: decimal
-    description: Pounds.
+    description: "Amount received against the tenancy in pounds."
   - name: method
     type: string
-    description: direct_debit, universal_credit, card or cash.
+    description: "Payment channel or source recorded for the rent receipt."
 source:
   type: landing
   path: '{landing_root}/rent_payment'

@@ -16,27 +16,27 @@ model:
   - name: referral_id
     type: string
     required: true
-    description: Referral.
+    description: "Identifier linking the referral to the assessment or decision that followed."
   - name: source
     type: string
     required: false
-    description: Who referred.
+    description: "Person or organisation that initiated the referral."
   - name: referred_on
     type: date
     required: false
-    description: Received.
+    description: "Date the council received the referral."
   - name: decided_on
     type: date
     required: false
-    description: Decided.
+    description: "Date children's services recorded a decision on the referral."
   - name: outcome
     type: string
     required: false
-    description: Outcome.
+    description: "Decision on the referral, including early help, assessment, no further action or a pending decision."
   - name: decided_within_one_working_day
     type: boolean
     required: false
-    description: Decided by the end of the next working day.
+    description: "Whether the decision met the sample one-working-day target, allowing for weekends and counting missing decisions as false."
 primary_key:
 - referral_id
 transformations:

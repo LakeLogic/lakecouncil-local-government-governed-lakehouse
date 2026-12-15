@@ -11,23 +11,23 @@ model:
   - name: employment_id
     type: string
     required: true
-    description: Employment id.
+    description: "Identifier for a period of employment against which payroll entries are checked."
     pii: true
     classification: resident_identifier
   - name: employee_ref
     type: string
     required: false
-    description: Employee ref.
+    description: "Workforce reference identifying the employee across periods of employment."
     pii: true
     classification: employee_identifier
   - name: started_on
     type: date
     required: false
-    description: Started on.
+    description: "First day of the employment period used to check payroll entries."
   - name: ended_on
     type: date
     required: false
-    description: Ended on.
+    description: "Last date of employment, blank for an ongoing employment record."
 primary_key:
 - employment_id
 quality:

@@ -12,34 +12,34 @@ model:
   fields:
   - name: assessment_id
     type: string
-    description: Assessment.
+    description: "Reference for the adult social care needs assessment."
   - name: referral_id
     type: string
-    description: Referral.
+    description: "Identifier linking the referral to the assessment or decision that followed."
     foreign_key:
       contract: bronze_adult_social_care_care_referral
       column: referral_id
   - name: person_id
     type: string
-    description: Person.
+    description: "Adult social care identifier for the person receiving or requesting support."
     pii: true
     classification: care_person_identifier
   - name: assessed_on
     type: date
-    description: Assessed.
+    description: "Date the social worker assessed the person's care needs."
   - name: needs_summary
     type: string
-    description: Needs found.
+    description: "Summary of the support needs identified during assessment."
     pii: true
     classification: health
     sensitive: true
     phi: true
   - name: eligible
     type: boolean
-    description: Eligible for care.
+    description: "Whether the assessment recorded the person as eligible for care services."
   - name: social_worker
     type: string
-    description: Social worker team code.
+    description: "Team code for the social workers responsible for the assessment."
 source:
   type: landing
   path: '{landing_root}/assessment'

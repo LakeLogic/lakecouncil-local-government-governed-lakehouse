@@ -12,39 +12,39 @@ model:
   fields:
   - name: request_id
     type: string
-    description: Request identifier.
+    description: "Reference for the resident's service request."
   - name: resident_id
     type: string
-    description: The resident.
+    description: "Resident reference used to link the service record to the council's contact system."
     pii: true
     classification: resident_identifier
   - name: uprn
     type: string
-    description: Property the request is about.
+    description: "Unique Property Reference Number (UPRN) linking the property to the council address register."
   - name: service
     type: string
-    description: council_tax, housing, care, waste or other.
+    description: "Council service responsible for handling the enquiry or complaint."
   - name: request_type
     type: string
-    description: What was asked for.
+    description: "Type of assistance or service requested by the resident."
   - name: channel
     type: string
-    description: phone, email, visit or web.
+    description: "How the resident contacted the council, such as by telephone or online."
   - name: opened_at
     type: timestamp
-    description: Opened.
+    description: "Date and time the council opened the service request."
   - name: closed_at
     type: timestamp
-    description: Closed; empty while open.
+    description: "Date and time the request was closed, blank while it remains open."
   - name: contacts_to_resolve
     type: integer
-    description: Contacts it took to close.
+    description: "Number of contacts needed to resolve the service request."
   - name: resolved_first_contact
     type: boolean
-    description: Closed on the first contact.
+    description: "Whether the service request was resolved during the first contact."
   - name: status
     type: string
-    description: open or closed.
+    description: "Whether the resident's service request is open or closed."
 source:
   type: landing
   path: '{landing_root}/request'

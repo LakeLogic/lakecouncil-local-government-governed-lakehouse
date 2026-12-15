@@ -13,37 +13,37 @@ model:
   - name: complaint_id
     type: string
     required: true
-    description: Complaint identifier.
+    description: "Case reference assigned to the resident's complaint."
   - name: resident_id
     type: string
     required: false
-    description: The resident.
+    description: "Resident reference used to link the service record to the council's contact system."
     pii: true
     classification: resident_identifier
   - name: service
     type: string
     required: false
-    description: Service complained about.
+    description: "Council service that is the subject of the complaint."
   - name: stage
     type: integer
     required: false
-    description: 1 or 2.
+    description: "Step the complaint has reached in the council's complaints process."
   - name: received_on
     type: date
     required: false
-    description: Received.
+    description: "Date the council received the complaint."
   - name: due_on
     type: date
     required: false
-    description: 'Response due (stage 1: 10 working days).'
+    description: "Deadline for responding to the complaint at its recorded stage."
   - name: responded_on
     type: date
     required: false
-    description: Responded; empty while open.
+    description: "Date the council responded, blank if no response is recorded."
   - name: upheld
     type: boolean
     required: false
-    description: Upheld.
+    description: "Whether the council upheld the complaint."
 primary_key:
 - complaint_id
 quality:
@@ -72,10 +72,10 @@ source:
 metadata:
   run_log_table: '{domain_catalog}.lakelogic_run_log'
 compliance:
+  erasure:
+    subject_id_column: resident_id
   sensitivity: Confidential
   retention:
     period: P2Y
     starts: record_created
     basis: 'Demonstration policy: contact history erased 2 years after the contact.'
-retention:
-  subject_identifier: resident_id

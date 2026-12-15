@@ -12,25 +12,25 @@ model:
   fields:
   - name: permit_id
     type: string
-    description: Permit.
+    description: "Street works permit reference linking the promoter to the authorised work."
   - name: street_code
     type: string
-    description: Street.
+    description: "Street register identifier linking the location to its named street."
   - name: promoter
     type: string
-    description: Who is digging (fictional utilities).
+    description: "Organisation responsible for arranging the street works."
   - name: works_type
     type: string
-    description: minor, standard or major.
+    description: "Type of work authorised on the street."
   - name: start_date
     type: date
-    description: Start.
+    description: "Start date recorded for the permitted street works."
   - name: end_date
     type: date
-    description: End.
+    description: "End date recorded for the permitted street works."
   - name: status
     type: string
-    description: planned, in_progress or closed.
+    description: "Whether the works are planned, in progress or closed."
 source:
   type: landing
   path: '{landing_root}/street_work'

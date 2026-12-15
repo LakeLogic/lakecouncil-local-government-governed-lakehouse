@@ -11,15 +11,15 @@ model:
   - name: unit_id
     type: string
     required: true
-    description: Unit id.
+    description: "Identifier of the individual unit within the building register."
   - name: building_id
     type: string
     required: false
-    description: Building id.
+    description: "Building reference linking housing units and installed components to their parent building."
   - name: uprn
     type: string
     required: false
-    description: Uprn.
+    description: "Unique Property Reference Number (UPRN) linking the property to the council address register."
 primary_key:
 - unit_id
 quality:

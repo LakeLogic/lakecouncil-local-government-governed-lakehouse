@@ -1,0 +1,42 @@
+version: 1.0.0
+info:
+  title: Bronze Work Order Detail
+  target_layer: bronze
+  description: One current assignment and milestone snapshot per work order.
+  table_name: '{bronze_layer}_repairs_work_order_detail'
+  domain: housing
+  system: repairs
+model:
+  fields:
+  - name: job_ref
+    type: string
+    description: "Council repair reference linking a work order to its milestones and contractor evidence."
+    required: true
+  - name: delivery_method
+    type: string
+    description: "Whether council staff or an external contractor carry out the repair."
+    required: true
+  - name: attended_at
+    type: timestamp
+    description: "Date and time of the first visit to the repair, blank if no visit is recorded."
+    required: false
+  - name: made_safe_at
+    type: timestamp
+    description: "Date and time the immediate hazard was made safe, blank if the event has not been recorded."
+    required: false
+  - name: as_of_at
+    type: timestamp
+    description: "Source snapshot time used to assess outstanding repairs and contractor evidence."
+    required: true
+source:
+  type: landing
+  path: '{landing_root}/work_order_detail'
+  format: csv
+  partition:
+    format: y_%Y/m_%m/d_%d/h_%H
+  load_mode: full
+primary_key:
+- job_ref
+dataset: bronze_repairs_work_order_detail
+compliance:
+  sensitivity: Internal

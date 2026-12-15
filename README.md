@@ -12,7 +12,7 @@ LakeCouncil is fictional and all data is synthetic. Nothing here is any real cou
 | --- | --- |
 | Domains | 18: Residents, Places, Revenues, Housing, Care, Education, Parking, Emergency, Environment, Finance, Asset Management, Corporate Services, Infrastructure, Planning, Public Health, Regulatory Services, Workforce, Reference |
 | Systems | 41, each with a `_system.yaml` registry |
-| Contracts | 199: 73 Bronze, 73 Silver, 53 Gold |
+| Contracts | 205: 76 Bronze, 76 Silver, 53 Gold |
 | Data products | 30, each owned by one domain |
 | Sources | CSV, JSON, XML, a fixed-width valuation list, and PDF documents |
 | Storage | One lakehouse per domain, with quarantine and run log tables |
@@ -27,6 +27,8 @@ LakeCouncil is fictional and all data is synthetic. Nothing here is any real cou
 </picture>
 
 *The main business concepts, the key that joins them and the domain that owns each one. Circle size is how many Silver contracts carry the key. The [business case](docs/business-case.md) defines each one.*
+
+See [Housing controls and test cases](docs/housing-controls.md) before running the extended example.
 
 ## Data products
 

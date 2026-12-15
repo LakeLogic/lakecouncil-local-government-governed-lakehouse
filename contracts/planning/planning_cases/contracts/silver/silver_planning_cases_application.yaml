@@ -11,23 +11,23 @@ model:
   - name: application_id
     type: string
     required: true
-    description: Application id.
+    description: "Planning application reference for the proposed work at the property."
   - name: uprn
     type: string
     required: false
-    description: Uprn.
+    description: "Unique Property Reference Number (UPRN) of the site named in the planning application."
   - name: opened_on
     type: date
     required: false
-    description: Opened on.
+    description: "Date the planning application was opened for assessment."
   - name: target_on
     type: date
     required: false
-    description: Target on.
+    description: "Target date for completing the planning application."
   - name: completed_on
     type: date
     required: false
-    description: Completed on.
+    description: "Date the planning case was completed, blank while open."
 primary_key:
 - application_id
 quality:

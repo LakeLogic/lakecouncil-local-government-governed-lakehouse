@@ -12,28 +12,28 @@ model:
   fields:
   - name: missed_id
     type: string
-    description: Report.
+    description: "Reference for a reported missed bin collection."
   - name: round_code
     type: string
-    description: Round.
+    description: "Waste collection route shared by scheduled runs and missed-bin reports."
     foreign_key:
       contract: bronze_waste_collection_round
       column: round_code
   - name: uprn
     type: string
-    description: Property.
+    description: "Unique Property Reference Number (UPRN) of the address where the missed collection was reported."
   - name: collection_date
     type: date
-    description: Day it was missed.
+    description: "Date of the collection run to which the record relates."
   - name: reported_at
     type: timestamp
-    description: Reported.
+    description: "Date and time the missed collection was reported."
   - name: source
     type: string
-    description: online_form, phone or crew.
+    description: "Channel through which the missed collection was reported."
   - name: reason
     type: string
-    description: not_out, blocked_access, crew_missed or contaminated.
+    description: "Reported cause of the missed collection, such as blocked access or a missed stop."
 source:
   type: landing
   path: '{landing_root}/missed_bin'

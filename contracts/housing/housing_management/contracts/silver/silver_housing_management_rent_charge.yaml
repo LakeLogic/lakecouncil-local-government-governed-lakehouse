@@ -13,19 +13,19 @@ model:
   - name: charge_id
     type: string
     required: true
-    description: Charge.
+    description: "Reference for a weekly rent charge against a tenancy."
   - name: tenancy_ref
     type: string
     required: false
-    description: Tenancy.
+    description: "Housing reference linking the tenancy agreement to its rent transactions and repairs."
   - name: week_start
     type: date
     required: false
-    description: Monday of the week.
+    description: "First day of the rental week to which the charge applies."
   - name: amount
     type: decimal
     required: false
-    description: Pounds.
+    description: "Rent charged for the tenancy for this week in pounds."
 primary_key:
 - charge_id
 quality:
@@ -53,5 +53,5 @@ compliance:
   sensitivity: Internal
   retention:
     period: P6Y
-    starts: record_closed
+    starts: relationship_ended
     basis: 'Demonstration policy: tenancy records 6 years after the tenancy ends.'

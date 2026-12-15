@@ -15,27 +15,27 @@ model:
   - name: payment_id
     type: string
     required: true
-    description: Payment.
+    description: "Identifier of the supplier payment in the general ledger."
   - name: supplier_name
     type: string
     required: false
-    description: Supplier.
+    description: "Trading name recorded for the supplier."
   - name: service_code
     type: string
     required: false
-    description: Service.
+    description: "Council service responsible for the record."
   - name: paid_on
     type: date
     required: false
-    description: Paid.
+    description: "Date the council paid the supplier."
   - name: amount
     type: decimal
     required: false
-    description: Pounds.
+    description: "Published supplier payment in pounds excluding VAT."
   - name: expense_type
     type: string
     required: false
-    description: Expense type.
+    description: "Spending category used to classify the supplier payment."
 primary_key:
 - payment_id
 transformations:

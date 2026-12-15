@@ -12,19 +12,19 @@ model:
   fields:
   - name: payment_id
     type: string
-    description: Payment.
+    description: "Reference for an individual payment against the penalty notice."
   - name: pcn_ref
     type: string
-    description: Notice.
+    description: "Penalty charge notice reference linking a parking contravention to payments."
   - name: paid_on
     type: date
-    description: Paid.
+    description: "Date the payment against the penalty notice was received."
   - name: amount
     type: decimal
-    description: Amount, pounds.
+    description: "Payment received against the penalty charge notice in pounds."
   - name: method
     type: string
-    description: card or phone.
+    description: "Channel used to pay the penalty notice."
 source:
   type: landing
   path: '{landing_root}/pcn_payment'

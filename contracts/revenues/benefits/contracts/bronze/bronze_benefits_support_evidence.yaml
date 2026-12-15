@@ -12,22 +12,22 @@ model:
   fields:
   - name: file_path
     type: string
-    description: The landing path of the document.
+    description: "Source location of the evidence document submitted with the support claim."
   - name: claim_ref
     type: string
-    description: Claim, as printed.
+    description: "Claim reference printed on the supporting evidence document."
     extraction_task: metadata
     extraction_examples:
     - Claim:\s*(CTS-\d{5})
   - name: evidence_type
     type: string
-    description: Evidence type, as printed.
+    description: "Type of document supplied to support the claim."
     extraction_task: metadata
     extraction_examples:
     - Evidence type:\s*(.+?)\n
   - name: monthly_income
     type: string
-    description: Monthly income, as printed.
+    description: "Monthly income as printed on the evidence document, before conversion to a number."
     extraction_task: metadata
     extraction_examples:
     - Monthly income:\s*GBP\s*([0-9.]+)
@@ -35,7 +35,7 @@ model:
     classification: financial
   - name: issued_on
     type: string
-    description: Issue date, as printed.
+    description: "Issue date printed on the evidence document."
     extraction_task: metadata
     extraction_examples:
     - Issued:\s*(\d{4}-\d{2}-\d{2})

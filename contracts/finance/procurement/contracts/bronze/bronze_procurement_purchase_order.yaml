@@ -11,19 +11,19 @@ model:
   - name: order_id
     type: string
     required: true
-    description: Order id.
+    description: "Purchase order identifier linking spending authority to invoices and payments."
   - name: supplier_id
     type: string
     required: false
-    description: Supplier id.
+    description: "Supplier register reference linking orders, invoices and payments to the organisation."
   - name: service_code
     type: string
     required: false
-    description: Service code.
+    description: "Council service responsible for the record."
   - name: authorised_gbp
     type: decimal
     required: false
-    description: Authorised gbp.
+    description: "Maximum expenditure approved for the purchase order in pounds."
 source:
   type: landing
   path: '{landing_root}/purchase_order'

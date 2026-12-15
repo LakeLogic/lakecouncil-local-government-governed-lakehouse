@@ -16,27 +16,27 @@ model:
   - name: package_ref
     type: string
     required: true
-    description: Package.
+    description: "Care package reference linking authorised support to provider visits and charges."
   - name: provider_code
     type: string
     required: false
-    description: Provider.
+    description: "Code identifying the organisation delivering the care package."
   - name: month_start
     type: date
     required: true
-    description: Month.
+    description: "First day of the reporting month."
   - name: hours_delivered
     type: decimal
     required: false
-    description: Hours delivered.
+    description: "Total hours delivered in the month, excluding visits after the package end date."
   - name: hours_invoiced
     type: decimal
     required: false
-    description: Hours invoiced.
+    description: "Total hours providers billed for the package during the month, including disputed hours."
   - name: cost
     type: decimal
     required: false
-    description: Hours invoiced times the hourly rate, pounds.
+    description: "Total invoiced hours for the month multiplied by the package rate in pounds."
 primary_key:
 - package_ref
 - month_start

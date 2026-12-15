@@ -16,35 +16,35 @@ model:
   - name: line_ref
     type: string
     required: true
-    description: Visit or shift.
+    description: "Provider's reference for the care visit or shift being checked."
   - name: provider_code
     type: string
     required: false
-    description: Provider.
+    description: "Code identifying the organisation delivering the care package."
   - name: package_ref
     type: string
     required: false
-    description: Package.
+    description: "Care package reference linking authorised support to provider visits and charges."
   - name: visit_date
     type: date
     required: false
-    description: Date.
+    description: "Date the provider delivered the care visit."
   - name: hours_delivered
     type: decimal
     required: false
-    description: Delivered.
+    description: "Hours of care the provider recorded as delivered during the visit."
   - name: hours_invoiced
     type: decimal
     required: false
-    description: Invoiced.
+    description: "Hours of care the provider billed for the visit."
   - name: package_end_date
     type: date
     required: false
-    description: Package end.
+    description: "Last day of the care package, blank if no end date is recorded."
   - name: reason
     type: string
     required: false
-    description: ok, package_ended or invoiced_more_than_delivered.
+    description: "Whether the visit falls after the package ended or the billed hours exceed the hours delivered."
 primary_key:
 - line_ref
 transformations:

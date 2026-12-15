@@ -53,7 +53,7 @@ STREET_NAMES = ["Mill Lane", "Station Road", "Orchard Way", "Church Street", "Me
 BANDS = "ABCDEFGH"
 BAND_D = 2280.00
 BAND_RATIO = {"A": 6 / 9, "B": 7 / 9, "C": 8 / 9, "D": 1, "E": 11 / 9, "F": 13 / 9, "G": 15 / 9, "H": 18 / 9}
-TARGET = {"emergency": 24, "urgent": 120, "routine": 672}
+TARGET = {"emergency": 24, "urgent": 240, "routine": 840, "planned": 3000}
 CATEGORIES = ["plumbing", "electrical", "roofing", "heating", "joinery", "damp_mould"]
 CONTRACTORS = [("ASH", "Ashby Building Services", "csv"), ("BFX", "BrightFix Maintenance", "json")]
 PROVIDERS = {"CW": ("CareWell Homecare", 24.50), "HL": ("Homeline Support", 26.00)}
@@ -393,9 +393,18 @@ def generate(scale: str, out: str, seed: int) -> dict:
               ["payment_id", "tenancy_ref", "paid_on", "amount", "method"],
               [[p["id"], p["ten"], p["paid_on"].isoformat(), money(p["amount"]), p["method"]] for p in grp])
 
+    W.csv(landed("housing", "housing_management", "rent_adjustment", START, "entries.csv"),
+          ["entry_id", "tenancy_ref", "posted_on", "entry_kind", "amount"],
+          [[f"OB-{i}", t["ref"], max(START, t["start"]).isoformat(), "opening", "200.00" if i == 0 else "0.00"]
+           for i, t in enumerate(all_tenancies)] +
+          [["AD-1", all_tenancies[0]["ref"], END.isoformat(), "credit", "-10.00"]])
+    W.csv(landed("housing", "repairs", "service_standard", START, "standards.csv"),
+          ["standard_id", "priority", "effective_from", "effective_to", "milestone", "limit_hours"],
+          [[f"V1-{p}", p, "2026-01-01", "", "make_safe" if p in ("emergency", "urgent") else "complete", h]
+           for p, h in TARGET.items()])
     # ------------------------------------------------------------ housing: repairs and contractor updates
     W.csv(landed("housing", "repairs", "contractor", START, "contractor.csv"), ["contractor_code", "contractor_name", "update_format"],
-          [list(c) for c in CONTRACTORS])
+          [list(c) for c in CONTRACTORS] + [["INT", "Council team", "internal"]])
     active_homes = sorted(t["uprn"] for t in tenancies)
     ten_by_uprn = {t["uprn"]: t["ref"] for t in tenancies}
     damp_homes = active_homes[: max(8, len(active_homes) // 18)]
@@ -421,9 +430,9 @@ def generate(scale: str, out: str, seed: int) -> dict:
         if pri == "emergency":
             h = rng.uniform(2, 20)
         elif pri == "urgent":
-            h = rng.uniform(130, 160) if rng.random() < 0.08 else rng.uniform(12, 110)
+            h = rng.uniform(245, 280) if rng.random() < 0.08 else rng.uniform(12, 110)
         else:
-            h = rng.uniform(700, 900) if rng.random() < 0.08 else rng.uniform(48, 600)
+            h = rng.uniform(850, 950) if rng.random() < 0.08 else rng.uniform(48, 600)
         cat = rng.choice([c for c in CATEGORIES if c != "damp_mould"] + (["damp_mould"] if pri == "routine" else []))
         j = job(rng.choice(normal_homes), cat, pri, rep, round(h, 2))
         if j["cat"] == "damp_mould" and j["status"] != "complete":
@@ -435,6 +444,7 @@ def generate(scale: str, out: str, seed: int) -> dict:
     p4 = job(normal_homes[0], "plumbing", "emergency", at(date(2026, 11, 3), 9), 30.0)   # planted 4: emergency done in 30 h
     p5 = job(normal_homes[1], "electrical", "routine", at(date(2026, 10, 6), 11), 200.0)  # planted 5: complete, no contractor completion
     mp_pause = job(normal_homes[2], "heating", "emergency", at(date(2026, 10, 20), 8), 18.0, pause=20.0, reason="tenant_appointment")
+    next(j for j in jobs if j["status"] == "complete" and j["cat"] == "heating")["contractor"] = "INT"
     job_header = ["job_ref", "uprn", "tenancy_ref", "category", "priority", "target_hours", "reported_at", "contractor_code", "status", "paused_hours",
                   "pause_reason", "completed_at", "updated_at"]
     events = []
@@ -449,9 +459,18 @@ def generate(scale: str, out: str, seed: int) -> dict:
               [[j["ref"], j["uprn"], j["ten"], j["cat"], j["pri"], j["target"], iso(j["reported"]), j["contractor"], st,
                 money(j["paused"]) if (j["paused"] and st != "open") else "0.00", j["reason"] if (j["paused"] and st != "open") else "",
                 iso(done) if done else "", iso(ts)] for ts, j, st, done in sorted(grp, key=lambda e: (e[0], e[1]["ref"]))])
+    snapshot = at(END, 23, 59)
+    details = []
+    for j in jobs:
+        attended = min(j["reported"] + timedelta(hours=1), j["completed"] or snapshot)
+        safe = j["completed"] if j["pri"] in ("emergency", "urgent") else None
+        details.append([j["ref"], "internal" if j["contractor"] == "INT" else "external",
+                        "" if j["status"] == "cancelled" else iso(attended), iso(safe) if safe else "", iso(snapshot)])
+    W.csv(landed("housing", "repairs", "work_order_detail", END, "details.csv"),
+          ["job_ref", "delivery_method", "attended_at", "made_safe_at", "as_of_at"], details)
     ash, bfx, un = [], [], 0
     for j in jobs:
-        if j["status"] == "cancelled":
+        if j["status"] == "cancelled" or j["contractor"] == "INT":
             continue
         ups = [("attended", j["reported"] + timedelta(hours=min(1.5, (j["completed"] - j["reported"]).total_seconds() / 7200) if j["completed"] else 3))]
         if j["status"] == "complete" and j is not p5:

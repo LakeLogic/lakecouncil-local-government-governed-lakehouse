@@ -13,29 +13,29 @@ model:
   - name: referral_id
     type: string
     required: true
-    description: Referral (CSR-nnnnn).
+    description: "Identifier linking the referral to the assessment or decision that followed."
   - name: child_id
     type: string
     required: false
-    description: Child, in children's services' own numbering. No child's name is held.
+    description: "Children's services identifier linking a child's referrals and care plans."
     pii: true
     classification: child_identifier
   - name: uprn
     type: string
     required: false
-    description: Home address.
+    description: "Unique Property Reference Number (UPRN) linking the property to the council address register."
   - name: referred_on
     type: date
     required: false
-    description: Received.
+    description: "Date the council received the referral."
   - name: source
     type: string
     required: false
-    description: school, police, health, family or other.
+    description: "Person or organisation that initiated the referral."
   - name: reason
     type: string
     required: false
-    description: Why referred.
+    description: "Reason the person was referred for social care."
     pii: true
     classification: health
     sensitive: true
@@ -43,15 +43,15 @@ model:
   - name: decided_on
     type: date
     required: false
-    description: Decision made on what happens next.
+    description: "Date children's services recorded a decision on the referral."
   - name: outcome
     type: string
     required: false
-    description: assessment, early_help, no_further_action or pending.
+    description: "Decision on the referral, including early help, assessment, no further action or a pending decision."
   - name: updated_at
     type: timestamp
     required: false
-    description: When the row last changed.
+    description: "Date and time the source system last changed this record."
 primary_key:
 - referral_id
 quality:
@@ -84,10 +84,10 @@ source:
 metadata:
   run_log_table: '{domain_catalog}.lakelogic_run_log'
 compliance:
+  erasure:
+    subject_id_column: child_id
   sensitivity: Restricted
   retention:
     period: P25Y
-    starts: record_closed
+    starts: relationship_ended
     basis: 'Demonstration policy: children''s social care records 25 years after the case closes.'
-retention:
-  subject_identifier: child_id

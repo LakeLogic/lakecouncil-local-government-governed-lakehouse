@@ -12,25 +12,25 @@ model:
   fields:
   - name: journal_id
     type: string
-    description: Journal.
+    description: "Ledger reference grouping the lines of one financial posting."
   - name: line_no
     type: integer
-    description: Line.
+    description: "Line number within the journal, used with the journal reference to identify a posting."
   - name: posted_on
     type: date
-    description: Posted.
+    description: "Date the council posted the journal line to the ledger."
   - name: service_code
     type: string
-    description: Service.
+    description: "Council service responsible for the record."
   - name: account_code
     type: string
-    description: Nominal account.
+    description: "General ledger account against which the amount was posted."
   - name: amount
     type: decimal
-    description: 'Pounds: income positive, spending negative.'
+    description: "Signed journal value in pounds. Income is positive and expenditure is negative."
   - name: description
     type: string
-    description: Description.
+    description: "Narrative explaining the purpose of the journal posting."
 source:
   type: landing
   path: '{landing_root}/journal_entry'

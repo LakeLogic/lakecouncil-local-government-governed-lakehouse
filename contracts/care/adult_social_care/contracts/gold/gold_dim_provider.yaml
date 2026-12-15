@@ -15,15 +15,15 @@ model:
   - name: provider_code
     type: string
     required: true
-    description: Provider.
+    description: "Code identifying the organisation delivering the care package."
   - name: provider_name
     type: string
     required: false
-    description: Name.
+    description: "Name of the care provider associated with the provider code."
   - name: return_layout
     type: string
     required: false
-    description: Return layout.
+    description: "Unit the provider uses to report care time, either hours or minutes."
 primary_key:
 - provider_code
 transformations:

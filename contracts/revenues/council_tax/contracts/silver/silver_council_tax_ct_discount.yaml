@@ -13,27 +13,27 @@ model:
   - name: discount_id
     type: string
     required: true
-    description: Discount.
+    description: "Reference for a discount applied to the council tax account."
   - name: account_ref
     type: string
     required: false
-    description: Account.
+    description: "Council tax account reference linking the property to bills, payments and support."
   - name: discount_type
     type: string
     required: false
-    description: single_person, disabled_band_reduction or empty_home.
+    description: "Category of council tax discount claimed on the account."
   - name: percent
     type: decimal
     required: false
-    description: Percent off the band charge.
+    description: "Percentage reduction associated with the discount."
   - name: valid_from
     type: date
     required: false
-    description: From.
+    description: "First day the council tax reduction or disregard applies."
   - name: valid_to
     type: date
     required: false
-    description: To; empty while valid.
+    description: "Last day the council tax reduction or disregard applies, blank while ongoing."
 primary_key:
 - discount_id
 quality:

@@ -15,27 +15,27 @@ model:
   - name: submission_id
     type: string
     required: true
-    description: Submission.
+    description: "Online form reference shared by events for the same submission."
   - name: form_type
     type: string
     required: false
-    description: Form.
+    description: "Type of council service form submitted online."
   - name: matched_uprn
     type: string
     required: false
-    description: Property matched; empty when none.
+    description: "Property reference found in the address register for the submission, blank if unmatched."
   - name: match_basis
     type: string
     required: false
-    description: uprn_picked, address_text or none.
+    description: "How the form matched a property, using the selected UPRN or normalised address text when no UPRN was supplied."
   - name: reason
     type: string
     required: false
-    description: matched or no_matching_property.
+    description: "Whether the submitted address could be linked to a registered property."
   - name: is_deleted
     type: boolean
     required: false
-    description: Withdrawn by the resident.
+    description: "Whether the source marked the form submission as deleted."
 primary_key:
 - submission_id
 transformations:

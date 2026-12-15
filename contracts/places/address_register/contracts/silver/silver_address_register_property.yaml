@@ -14,51 +14,51 @@ model:
   - name: uprn
     type: string
     required: true
-    description: Unique property reference number.
+    description: "Unique Property Reference Number (UPRN) linking the property to the council address register."
   - name: address_line1
     type: string
     required: false
-    description: Number and street.
+    description: "First line of the registered property address, including the building name or number where supplied."
   - name: address_line2
     type: string
     required: false
-    description: Flat or building.
+    description: "Additional property address details, such as a flat or block designation."
   - name: town
     type: string
     required: false
-    description: Town.
+    description: "Postal town associated with the registered address or street."
   - name: postcode
     type: string
     required: false
-    description: Postcode (LC area, which does not exist).
+    description: "Postal code recorded for the property."
   - name: street_code
     type: string
     required: false
-    description: Street.
+    description: "Street register identifier linking the location to its named street."
   - name: ward_code
     type: string
     required: false
-    description: Ward.
+    description: "Code identifying the electoral ward in the council's geographic register."
   - name: property_type
     type: string
     required: false
-    description: house, flat, bungalow or commercial.
+    description: "Classification of the property in the address register."
   - name: is_residential
     type: boolean
     required: false
-    description: A home.
+    description: "Whether the address register classifies the property as residential."
   - name: council_owned
     type: boolean
     required: false
-    description: A council home.
+    description: "Whether the address register identifies the council as the property owner."
   - name: created_on
     type: date
     required: false
-    description: Added to the register.
+    description: "Date the council added the property to the address register."
   - name: retired_on
     type: date
     required: false
-    description: Demolished or merged; empty while live.
+    description: "Date the property ceased to be current in the register, blank for a current entry."
 primary_key:
 - uprn
 quality:

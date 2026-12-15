@@ -12,22 +12,22 @@ model:
   fields:
   - name: visit_id
     type: string
-    description: Visit.
+    description: "CareWell's identifier for an individual care visit."
   - name: package_ref
     type: string
-    description: Package.
+    description: "Care package reference linking authorised support to provider visits and charges."
   - name: visit_date
     type: date
-    description: Date.
+    description: "Date the provider delivered the care visit."
   - name: hours_delivered
     type: decimal
-    description: Hours delivered.
+    description: "Hours of care the provider recorded as delivered during the visit."
   - name: hours_invoiced
     type: decimal
-    description: Hours invoiced.
+    description: "Hours of care the provider billed for the visit."
   - name: invoice_ref
     type: string
-    description: Invoice.
+    description: "Provider invoice reference covering the visit."
 source:
   type: landing
   path: '{landing_root}/carewell_visit'

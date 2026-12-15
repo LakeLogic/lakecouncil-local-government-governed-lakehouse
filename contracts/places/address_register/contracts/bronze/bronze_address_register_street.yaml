@@ -12,16 +12,16 @@ model:
   fields:
   - name: street_code
     type: string
-    description: Street code.
+    description: "Street register identifier linking the location to its named street."
   - name: street_name
     type: string
-    description: Name.
+    description: "Registered name of the street."
   - name: town
     type: string
-    description: Town.
+    description: "Postal town associated with the registered address or street."
   - name: ward_code
     type: string
-    description: Ward.
+    description: "Code identifying the electoral ward in the council's geographic register."
 source:
   type: landing
   path: '{landing_root}/street'

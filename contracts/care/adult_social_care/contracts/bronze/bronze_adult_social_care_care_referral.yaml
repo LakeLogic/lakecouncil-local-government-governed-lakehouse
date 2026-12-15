@@ -12,33 +12,33 @@ model:
   fields:
   - name: referral_id
     type: string
-    description: Referral.
+    description: "Identifier linking the referral to the assessment or decision that followed."
   - name: person_id
     type: string
-    description: Person in care's own numbering.
+    description: "Adult social care identifier for the person receiving or requesting support."
     pii: true
     classification: care_person_identifier
   - name: resident_id
     type: string
-    description: Resident, when matched.
+    description: "Resident reference used to link the service record to the council's contact system."
     pii: true
     classification: resident_identifier
   - name: referred_on
     type: date
-    description: Referred.
+    description: "Date the council received the referral."
   - name: source
     type: string
-    description: gp, hospital, family or self.
+    description: "Person or organisation that initiated the referral."
   - name: reason
     type: string
-    description: Why referred.
+    description: "Reason the person was referred for social care."
     pii: true
     classification: health
     sensitive: true
     phi: true
   - name: outcome
     type: string
-    description: assessment, signposted or no_further_action.
+    description: "Next step after referral, such as assessment, signposting or no further action."
 source:
   type: landing
   path: '{landing_root}/care_referral'

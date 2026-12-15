@@ -13,23 +13,23 @@ model:
   - name: payment_id
     type: string
     required: true
-    description: Payment.
+    description: "Reference identifying an individual rent payment."
   - name: tenancy_ref
     type: string
     required: false
-    description: Tenancy.
+    description: "Housing reference linking the tenancy agreement to its rent transactions and repairs."
   - name: paid_on
     type: date
     required: false
-    description: Paid.
+    description: "Date the rent payment was received."
   - name: amount
     type: decimal
     required: false
-    description: Pounds.
+    description: "Amount received against the tenancy in pounds."
   - name: method
     type: string
     required: false
-    description: direct_debit, universal_credit, card or cash.
+    description: "Payment channel or source recorded for the rent receipt."
 primary_key:
 - payment_id
 quality:
@@ -61,5 +61,5 @@ compliance:
   sensitivity: Internal
   retention:
     period: P6Y
-    starts: record_closed
+    starts: relationship_ended
     basis: 'Demonstration policy: tenancy records 6 years after the tenancy ends.'

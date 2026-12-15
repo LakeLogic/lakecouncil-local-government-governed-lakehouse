@@ -12,37 +12,37 @@ model:
   fields:
   - name: plan_ref
     type: string
-    description: Plan (CPL-nnnn).
+    description: "Reference for the child's care plan."
   - name: child_id
     type: string
-    description: Child.
+    description: "Children's services identifier linking a child's referrals and care plans."
     pii: true
     classification: child_identifier
   - name: plan_type
     type: string
-    description: child_in_need, child_protection or child_in_care.
+    description: "Type of plan under which children's services provide support."
     pii: true
     classification: social_circumstances
     sensitive: true
   - name: started_on
     type: date
-    description: Started.
+    description: "Date the care plan came into effect."
   - name: review_due_on
     type: date
-    description: Review due.
+    description: "Deadline for the next review of the child's plan."
   - name: reviewed_on
     type: date
-    description: Review held.
+    description: "Date the plan review took place, blank if no review is recorded."
   - name: case_note
     type: string
-    description: Social worker's note.
+    description: "Social worker's notes on the child's current plan."
     pii: true
     classification: health
     sensitive: true
     phi: true
   - name: updated_at
     type: timestamp
-    description: When the row last changed.
+    description: "Date and time the source system last changed this record."
 source:
   type: landing
   path: '{landing_root}/child_plan'

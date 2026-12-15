@@ -1,0 +1,75 @@
+version: 1.0.0
+info:
+  title: Silver Service Standard
+  target_layer: silver
+  description: One synthetic service policy per priority and effective interval. End date is exclusive.
+  table_name: '{silver_layer}_repairs_service_standard'
+  system: repairs
+  domain: housing
+model:
+  fields:
+  - name: standard_id
+    type: string
+    description: "Identifier for the version of the repair service standard in force."
+    required: true
+  - name: priority
+    type: string
+    description: "Repair priority to which this version of the service standard applies."
+    required: true
+  - name: effective_from
+    type: date
+    description: "First date on which the service standard applies to newly reported repairs."
+    required: true
+  - name: effective_to
+    type: date
+    description: "First date the standard no longer applies, blank while the standard remains in force."
+    required: false
+  - name: milestone
+    type: string
+    description: "Event required by the policy deadline, either make_safe or complete."
+    required: true
+  - name: limit_hours
+    type: integer
+    description: "Maximum elapsed hours from reporting the repair to the required milestone."
+    required: true
+primary_key:
+- standard_id
+quality:
+  row_rules:
+  - name: standard_id_present
+    sql: standard_id IS NOT NULL AND TRIM(standard_id) <> ''
+    category: completeness
+    description: Standard id present.
+  - name: valid_interval
+    sql: effective_from IS NOT NULL AND (effective_to IS NULL OR effective_to > effective_from)
+    category: consistency
+    description: Valid interval.
+  - name: positive_limit
+    sql: limit_hours IS NOT NULL AND limit_hours > 0
+    category: validity
+    description: Positive limit.
+  - name: known_milestone
+    sql: milestone IN ('make_safe','complete')
+    category: validity
+    description: Known milestone.
+transformations:
+- deduplicate:
+    by:
+    - standard_id
+    sort_by:
+    - _lakelogic_processed_at
+    order: desc
+dataset: silver_repairs_service_standard
+source:
+  type: table
+  path: table:{bronze_root}.{bronze_layer}_repairs_service_standard
+  load_mode: incremental
+  watermark_field: _lakelogic_processed_at
+metadata:
+  run_log_table: '{domain_catalog}.lakelogic_run_log'
+compliance:
+  sensitivity: Internal
+  retention:
+    period: P6Y
+    starts: record_created
+    basis: 'Demonstration policy: 6 years.'

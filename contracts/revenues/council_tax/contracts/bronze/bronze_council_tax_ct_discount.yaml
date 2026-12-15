@@ -12,25 +12,25 @@ model:
   fields:
   - name: discount_id
     type: string
-    description: Discount.
+    description: "Reference for a discount applied to the council tax account."
   - name: account_ref
     type: string
-    description: Account.
+    description: "Council tax account reference linking the property to bills, payments and support."
     foreign_key:
       contract: bronze_council_tax_ct_account
       column: account_ref
   - name: discount_type
     type: string
-    description: single_person, disabled_band_reduction or empty_home.
+    description: "Category of council tax discount claimed on the account."
   - name: percent
     type: decimal
-    description: Percent off the band charge.
+    description: "Percentage reduction associated with the discount."
   - name: valid_from
     type: date
-    description: From.
+    description: "First day the council tax reduction or disregard applies."
   - name: valid_to
     type: date
-    description: To; empty while valid.
+    description: "Last day the council tax reduction or disregard applies, blank while ongoing."
 source:
   type: landing
   path: '{landing_root}/ct_discount'

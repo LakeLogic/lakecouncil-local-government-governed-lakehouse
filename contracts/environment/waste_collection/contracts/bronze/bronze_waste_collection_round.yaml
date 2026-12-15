@@ -12,22 +12,22 @@ model:
   fields:
   - name: round_code
     type: string
-    description: Round.
+    description: "Waste collection route shared by scheduled runs and missed-bin reports."
   - name: round_name
     type: string
-    description: Name.
+    description: "Name used by the waste service for the collection route."
   - name: ward_code
     type: string
-    description: Ward.
+    description: "Code identifying the electoral ward in the council's geographic register."
   - name: collection_day
     type: string
-    description: Weekday.
+    description: "Usual day of the week for the collection round."
   - name: vehicle_id
     type: string
-    description: Bin lorry.
+    description: "Fleet reference linking a vehicle to route assignments and tracking data."
   - name: waste_stream
     type: string
-    description: refuse, recycling or garden.
+    description: "Type of waste collected on the round."
 source:
   type: landing
   path: '{landing_root}/round'

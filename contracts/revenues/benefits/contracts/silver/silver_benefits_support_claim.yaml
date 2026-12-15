@@ -13,33 +13,33 @@ model:
   - name: claim_id
     type: string
     required: true
-    description: Claim (CTS-nnnnn).
+    description: "Reference for an application for council tax support."
   - name: account_ref
     type: string
     required: false
-    description: Account.
+    description: "Council tax account for which the resident requested support."
   - name: resident_id
     type: string
     required: false
-    description: Claimant.
+    description: "Resident reference used to link the service record to the council's contact system."
     pii: true
     classification: resident_identifier
   - name: received_on
     type: date
     required: false
-    description: Received.
+    description: "Date the council received the application for council tax support."
   - name: decided_on
     type: date
     required: false
-    description: Decided.
+    description: "Date the council reached a decision on the support claim, blank while pending."
   - name: decision
     type: string
     required: false
-    description: awarded, refused or pending.
+    description: "Outcome of the council tax support claim, either awarded, refused or pending."
   - name: weekly_award
     type: decimal
     required: false
-    description: Weekly award, pounds.
+    description: "Weekly council tax support awarded in pounds."
     pii: true
     classification: financial
 primary_key:
@@ -70,10 +70,10 @@ source:
 metadata:
   run_log_table: '{domain_catalog}.lakelogic_run_log'
 compliance:
+  erasure:
+    subject_id_column: resident_id
   sensitivity: Restricted
   retention:
     period: P6Y
     starts: record_created
     basis: 'Demonstration policy: council tax records 6 years.'
-retention:
-  subject_identifier: resident_id

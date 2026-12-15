@@ -14,31 +14,31 @@ model:
   - name: account_ref
     type: string
     required: true
-    description: Account (CT-nnnnnn).
+    description: "Council tax account reference linking the property to bills, payments and support."
   - name: uprn
     type: string
     required: true
-    description: Property billed.
+    description: "Unique Property Reference Number (UPRN) of the property linked to the council tax account."
   - name: opened_on
     type: date
     required: false
-    description: Liability start.
+    description: "Date council tax liability began on the account."
   - name: closed_on
     type: date
     required: false
-    description: Liability end; empty while open.
+    description: "Date the council tax account closed, blank for an open account."
   - name: status
     type: string
     required: true
-    description: open or closed.
+    description: "Whether the council tax account is open or closed."
   - name: payment_method
     type: string
     required: false
-    description: direct_debit or cash.
+    description: "Preferred payment method recorded on the council tax account."
   - name: updated_at
     type: timestamp
     required: false
-    description: When the row last changed.
+    description: "Date and time the source system last changed this record."
 primary_key:
 - account_ref
 quality:

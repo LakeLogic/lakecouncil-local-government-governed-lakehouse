@@ -11,23 +11,23 @@ model:
   - name: inspection_id
     type: string
     required: true
-    description: Inspection id.
+    description: "Identifier of the inspection visit recorded against the asset."
   - name: asset_id
     type: string
     required: false
-    description: Asset id.
+    description: "Identifier of the installed component in the asset register."
   - name: checked_on
     type: date
     required: false
-    description: Checked on.
+    description: "Date the component was inspected."
   - name: expires_on
     type: date
     required: false
-    description: Expires on.
+    description: "Last date the inspection certificate remains valid."
   - name: outcome
     type: string
     required: false
-    description: Outcome.
+    description: "Recorded result of the asset inspection."
 source:
   type: landing
   path: '{landing_root}/inspection'

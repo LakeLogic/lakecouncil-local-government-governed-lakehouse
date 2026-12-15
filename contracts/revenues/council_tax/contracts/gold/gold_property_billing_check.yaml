@@ -16,23 +16,23 @@ model:
   - name: uprn
     type: string
     required: true
-    description: Property.
+    description: "Unique Property Reference Number (UPRN) of the property linked to the council tax account."
   - name: occupied
     type: boolean
     required: false
-    description: Evidence from a tenancy or elector. False means unconfirmed.
+    description: "Whether an active tenancy or current electoral registration suggests the property is occupied."
   - name: open_accounts
     type: integer
     required: false
-    description: Accounts open on the check date.
+    description: "Number of distinct open council tax accounts for the property."
   - name: billing_status
     type: string
     required: false
-    description: Account, occupancy and monthly instalment review status.
+    description: "Review outcome comparing occupancy evidence with open accounts and bills for the sample month."
   - name: bill_count
     type: integer
     required: true
-    description: Distinct November instalments against open accounts.
+    description: "Number of distinct bills for November 2026 across the property's open council tax accounts."
 primary_key:
 - uprn
 transformations:

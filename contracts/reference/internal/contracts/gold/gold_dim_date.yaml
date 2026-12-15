@@ -32,7 +32,7 @@ model:
     type: integer
     required: false
   - name: day
-    description: 'Day of the month, 1 to 31.'
+    description: "Day of the month, from 1 to 31."
     type: integer
     required: false
   - name: day_of_week

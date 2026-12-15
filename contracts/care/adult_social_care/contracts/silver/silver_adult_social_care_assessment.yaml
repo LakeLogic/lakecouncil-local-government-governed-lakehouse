@@ -13,25 +13,25 @@ model:
   - name: assessment_id
     type: string
     required: true
-    description: Assessment.
+    description: "Reference for the adult social care needs assessment."
   - name: referral_id
     type: string
     required: false
-    description: Referral.
+    description: "Identifier linking the referral to the assessment or decision that followed."
   - name: person_id
     type: string
     required: false
-    description: Person.
+    description: "Adult social care identifier for the person receiving or requesting support."
     pii: true
     classification: care_person_identifier
   - name: assessed_on
     type: date
     required: false
-    description: Assessed.
+    description: "Date the social worker assessed the person's care needs."
   - name: needs_summary
     type: string
     required: false
-    description: Needs found.
+    description: "Summary of the support needs identified during assessment."
     pii: true
     classification: health
     sensitive: true
@@ -39,11 +39,11 @@ model:
   - name: eligible
     type: boolean
     required: false
-    description: Eligible for care.
+    description: "Whether the assessment recorded the person as eligible for care services."
   - name: social_worker
     type: string
     required: false
-    description: Social worker team code.
+    description: "Team code for the social workers responsible for the assessment."
 primary_key:
 - assessment_id
 quality:
@@ -68,10 +68,10 @@ source:
 metadata:
   run_log_table: '{domain_catalog}.lakelogic_run_log'
 compliance:
+  erasure:
+    subject_id_column: person_id
   sensitivity: Restricted
   retention:
     period: P8Y
-    starts: record_closed
+    starts: relationship_ended
     basis: 'Demonstration policy: care records 8 years after care ends.'
-retention:
-  subject_identifier: person_id

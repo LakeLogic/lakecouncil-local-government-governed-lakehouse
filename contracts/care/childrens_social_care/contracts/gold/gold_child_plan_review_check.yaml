@@ -16,26 +16,26 @@ model:
   - name: plan_ref
     type: string
     required: true
-    description: Plan.
+    description: "Reference for the child's care plan."
   - name: plan_type
     type: string
     required: false
-    description: Plan type.
+    description: "Type of plan under which children's services provide support."
     pii: true
     classification: social_circumstances
     sensitive: true
   - name: review_due_on
     type: date
     required: false
-    description: Review due.
+    description: "Deadline for the next review of the child's plan."
   - name: reviewed_on
     type: date
     required: false
-    description: Review held.
+    description: "Date the plan review took place, blank if no review is recorded."
   - name: review_status
     type: string
     required: false
-    description: on_time, held_late, overdue or not_yet_due.
+    description: "Whether the plan review took place on time or late, is overdue or is still within its deadline."
 primary_key:
 - plan_ref
 transformations:

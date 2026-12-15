@@ -12,22 +12,22 @@ model:
   fields:
   - name: position_id
     type: string
-    description: Position.
+    description: "Identifier for a single tracking observation from the vehicle."
   - name: vehicle_id
     type: string
-    description: Bin lorry.
+    description: "Fleet reference linking a vehicle to route assignments and tracking data."
   - name: recorded_at
     type: timestamp
-    description: When.
+    description: "Date and time the tracker recorded the vehicle's position and speed."
   - name: lat
     type: decimal
-    description: Latitude.
+    description: "Latitude of the recorded vehicle position in decimal degrees."
   - name: lon
     type: decimal
-    description: Longitude.
+    description: "Longitude of the recorded vehicle position in decimal degrees."
   - name: speed_kph
     type: decimal
-    description: Speed.
+    description: "Vehicle speed at the time of the observation in kilometres per hour."
 source:
   type: landing
   path: '{landing_root}/vehicle_position'

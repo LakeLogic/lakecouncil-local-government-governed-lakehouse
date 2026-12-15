@@ -15,23 +15,23 @@ model:
   - name: application_id
     type: string
     required: true
-    description: Application.
+    description: "Reference for the school place application."
   - name: school_code
     type: string
     required: false
-    description: First preference school.
+    description: "School the applicant listed as first preference."
   - name: entry_year
     type: integer
     required: false
-    description: Year of entry.
+    description: "Year for which the applicant requested a school place."
   - name: applied_on
     type: date
     required: false
-    description: Received.
+    description: "Date the school place application was submitted."
   - name: status
     type: string
     required: false
-    description: Outcome so far.
+    description: "Current application outcome, including submitted, offered, refused or withdrawn."
 primary_key:
 - application_id
 transformations:

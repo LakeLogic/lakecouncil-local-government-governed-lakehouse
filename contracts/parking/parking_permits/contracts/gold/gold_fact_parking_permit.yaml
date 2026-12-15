@@ -15,27 +15,27 @@ model:
   - name: permit_id
     type: string
     required: true
-    description: Permit.
+    description: "Identifier for the parking permit issued for a vehicle and zone."
   - name: permit_type
     type: string
     required: false
-    description: resident or business.
+    description: "Whether the parking permit is for a resident or a business."
   - name: zone_code
     type: string
     required: false
-    description: Parking zone.
+    description: "Parking zone in which the permit applies or the contravention occurred."
   - name: valid_from
     type: date
     required: false
-    description: Start.
+    description: "First day the parking permit covers the vehicle."
   - name: valid_to
     type: date
     required: false
-    description: End.
+    description: "Last day the parking permit covers the vehicle."
   - name: status
     type: string
     required: false
-    description: active, expired or cancelled.
+    description: "Whether the permit is active, expired or cancelled."
 primary_key:
 - permit_id
 transformations:

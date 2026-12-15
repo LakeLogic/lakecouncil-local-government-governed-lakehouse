@@ -13,23 +13,23 @@ model:
   - name: check_id
     type: string
     required: true
-    description: Check.
+    description: "Identifier for an attempt to check the welfare of people at an affected home."
   - name: incident_id
     type: string
     required: false
-    description: Incident.
+    description: "Incident reference shared by emergency declarations, affected homes and welfare checks."
   - name: uprn
     type: string
     required: false
-    description: Home.
+    description: "Unique Property Reference Number (UPRN) of the home affected by the incident."
   - name: checked_at
     type: timestamp
     required: false
-    description: When.
+    description: "Date and time of the welfare check."
   - name: outcome
     type: string
     required: false
-    description: safe, needs_help or no_answer.
+    description: "Result of the welfare check, indicating safe, needs help or no answer."
 primary_key:
 - check_id
 quality:

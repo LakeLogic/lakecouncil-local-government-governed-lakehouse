@@ -16,35 +16,35 @@ model:
   - name: incident_id
     type: string
     required: true
-    description: Incident.
+    description: "Incident reference shared by emergency declarations, affected homes and welfare checks."
   - name: uprn
     type: string
     required: true
-    description: Home.
+    description: "Unique Property Reference Number (UPRN) of the home affected by the incident."
   - name: residents_over_75
     type: integer
     required: false
-    description: Known residents aged 75 or over on the day.
+    description: "Number of distinct residents aged 75 or older at the address on the incident date."
   - name: receives_care
     type: boolean
     required: false
-    description: Someone there receives arranged care.
+    description: "Whether anyone linked to the address has a care package with no recorded end date."
   - name: council_home
     type: boolean
     required: false
-    description: The council is the landlord.
+    description: "Whether the property register identifies the home as council owned."
   - name: priority
     type: string
     required: false
-    description: check_first (a resident aged 75 or over, or arranged care) or standard.
+    description: "Whether to check this home first because a resident is aged 75 or older or receives care."
   - name: reached
     type: boolean
     required: false
-    description: A welfare check found someone.
+    description: "Whether a welfare check recorded contact with someone at the property."
   - name: follow_up
     type: string
     required: false
-    description: none, or visit_now for a check_first home nobody has reached.
+    description: "Prompts an immediate visit when a priority household has not been reached."
 primary_key:
 - incident_id
 - uprn

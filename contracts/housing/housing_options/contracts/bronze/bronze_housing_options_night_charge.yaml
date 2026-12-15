@@ -11,21 +11,21 @@ model:
   - name: charge_id
     type: string
     required: true
-    description: Charge id.
+    description: "Reference for a single nightly accommodation charge."
   - name: placement_id
     type: string
     required: false
-    description: Placement id.
+    description: "Temporary accommodation placement reference used to check nightly charges."
     pii: true
     classification: resident_identifier
   - name: night_date
     type: date
     required: false
-    description: Night date.
+    description: "Night of accommodation for which the provider submitted the charge."
   - name: charge_gbp
     type: decimal
     required: false
-    description: Charge gbp.
+    description: "Amount in pounds charged for the specified night."
 source:
   type: landing
   path: '{landing_root}/night_charge'

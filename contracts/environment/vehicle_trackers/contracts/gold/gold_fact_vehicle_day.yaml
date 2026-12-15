@@ -15,19 +15,19 @@ model:
   - name: vehicle_id
     type: string
     required: true
-    description: Bin lorry.
+    description: "Fleet reference linking a vehicle to route assignments and tracking data."
   - name: day
     type: date
     required: true
-    description: Day.
+    description: "Calendar date of the vehicle tracking observations."
   - name: positions
     type: integer
     required: false
-    description: Positions.
+    description: "Number of tracking observations received for the vehicle that day."
   - name: max_speed_kph
     type: decimal
     required: false
-    description: Top speed.
+    description: "Highest recorded vehicle speed that day in kilometres per hour."
 primary_key:
 - vehicle_id
 - day

@@ -12,48 +12,48 @@ model:
   fields:
   - name: resident_id
     type: string
-    description: Resident identifier (RES-nnnnnn).
+    description: "Resident reference used to link the service record to the council's contact system."
     pii: true
     classification: resident_identifier
   - name: first_name
     type: string
-    description: First name.
+    description: "Given name recorded for the resident."
     pii: true
     classification: person_name
   - name: last_name
     type: string
-    description: Last name.
+    description: "Family name recorded for the resident."
     pii: true
     classification: person_name
   - name: date_of_birth
     type: date
-    description: Date of birth.
+    description: "Date of birth recorded for the resident."
     pii: true
     classification: date_of_birth
   - name: uprn
     type: string
-    description: Property the resident gave as home, when matched.
+    description: "Unique Property Reference Number (UPRN) linking the property to the council address register."
   - name: address_text
     type: string
-    description: Address as the resident gave it.
+    description: "Free-text address supplied by the resident before matching to a registered property."
     pii: true
     classification: address
   - name: phone
     type: string
-    description: Phone (07700 900xxx drama range).
+    description: "Telephone number the resident supplied for contact."
     pii: true
     classification: phone
   - name: email
     type: string
-    description: Email (@example.test).
+    description: "Email address supplied by the resident for correspondence."
     pii: true
     classification: email
   - name: created_at
     type: timestamp
-    description: When the record was created.
+    description: "Date and time the contact centre created the resident record."
   - name: updated_at
     type: timestamp
-    description: When the row last changed.
+    description: "Date and time the source system last changed this record."
 source:
   type: landing
   path: '{landing_root}/resident'

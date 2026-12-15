@@ -12,36 +12,36 @@ model:
   fields:
   - name: elector_id
     type: string
-    description: Elector number.
+    description: "Electoral register reference identifying a registered person at an address."
     pii: true
     classification: elector_identifier
   - name: uprn
     type: string
-    description: Registered address.
+    description: "Unique Property Reference Number (UPRN) linking the property to the council address register."
   - name: first_name
     type: string
-    description: First name.
+    description: "Given name recorded for the elector."
     pii: true
     classification: person_name
   - name: last_name
     type: string
-    description: Last name.
+    description: "Family name recorded for the elector."
     pii: true
     classification: person_name
   - name: date_of_birth
     type: date
-    description: Date of birth.
+    description: "Date of birth recorded for the elector."
     pii: true
     classification: date_of_birth
   - name: registered_on
     type: date
-    description: Added to the register.
+    description: "Date the elector joined the register at the recorded property."
   - name: left_on
     type: date
-    description: Removed; empty while registered.
+    description: "Date the elector left the register at this address, blank while registered."
   - name: open_register
     type: boolean
-    description: On the open (public) version.
+    description: "Whether the elector appears on the open version of the electoral register."
 source:
   type: landing
   path: '{landing_root}/elector'

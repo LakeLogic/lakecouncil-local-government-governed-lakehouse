@@ -11,19 +11,19 @@ model:
   - name: asset_id
     type: string
     required: true
-    description: Asset id.
+    description: "Identifier of the installed component in the asset register."
   - name: building_id
     type: string
     required: false
-    description: Building id.
+    description: "Building reference linking housing units and installed components to their parent building."
   - name: asset_type
     type: string
     required: false
-    description: Asset type.
+    description: "Kind of equipment or building component covered by the asset record."
   - name: commissioned_on
     type: date
     required: false
-    description: Commissioned on.
+    description: "Date the component entered service."
 source:
   type: landing
   path: '{landing_root}/asset'

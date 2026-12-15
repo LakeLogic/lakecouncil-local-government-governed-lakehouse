@@ -12,30 +12,30 @@ model:
   fields:
   - name: complaint_id
     type: string
-    description: Complaint identifier.
+    description: "Case reference assigned to the resident's complaint."
   - name: resident_id
     type: string
-    description: The resident.
+    description: "Resident reference used to link the service record to the council's contact system."
     pii: true
     classification: resident_identifier
   - name: service
     type: string
-    description: Service complained about.
+    description: "Council service that is the subject of the complaint."
   - name: stage
     type: integer
-    description: 1 or 2.
+    description: "Step the complaint has reached in the council's complaints process."
   - name: received_on
     type: date
-    description: Received.
+    description: "Date the council received the complaint."
   - name: due_on
     type: date
-    description: 'Response due (stage 1: 10 working days).'
+    description: "Deadline for responding to the complaint at its recorded stage."
   - name: responded_on
     type: date
-    description: Responded; empty while open.
+    description: "Date the council responded, blank if no response is recorded."
   - name: upheld
     type: boolean
-    description: Upheld.
+    description: "Whether the council upheld the complaint."
 source:
   type: landing
   path: '{landing_root}/complaint'

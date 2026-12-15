@@ -103,13 +103,13 @@ def test_care_needs_are_special_category_and_stay_in_care():
 def test_care_retention_is_eight_years_after_care_ends():
     for p, doc in contracts("silver"):
         if doc["info"]["domain"] == "care" and doc["info"]["system"] == "adult_social_care":
-            assert doc["compliance"]["retention"]["period"] == "P8Y" and doc["compliance"]["retention"]["starts"] == "record_closed", p.name
+            assert doc["compliance"]["retention"]["period"] == "P8Y" and doc["compliance"]["retention"]["starts"] == "relationship_ended", p.name
 
 
 def test_childrens_social_care_is_kept_25_years_after_the_case_closes():
     for p, doc in contracts("silver"):
         if doc["info"]["system"] == "childrens_social_care":
-            assert doc["compliance"]["retention"]["period"] == "P25Y" and doc["compliance"]["retention"]["starts"] == "record_closed", p.name
+            assert doc["compliance"]["retention"]["period"] == "P25Y" and doc["compliance"]["retention"]["starts"] == "relationship_ended", p.name
 
 
 def test_gold_holds_no_names_or_contact_details():

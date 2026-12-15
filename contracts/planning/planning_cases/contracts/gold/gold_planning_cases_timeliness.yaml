@@ -13,19 +13,19 @@ model:
   - name: application_id
     type: string
     required: true
-    description: Application id.
+    description: "Planning application reference for the proposed work at the property."
   - name: uprn
     type: string
     required: false
-    description: Uprn.
+    description: "Unique Property Reference Number (UPRN) of the site named in the planning application."
   - name: target_on
     type: date
     required: false
-    description: Target on.
+    description: "Target date for completing the planning application."
   - name: review_status
     type: string
     required: false
-    description: Review status.
+    description: "Whether the application remains open, is overdue, finished on time or late, or has inconsistent dates."
 primary_key:
 - application_id
 transformations:

@@ -16,39 +16,39 @@ model:
   - name: pcn_ref
     type: string
     required: true
-    description: Notice.
+    description: "Penalty charge notice reference linking a parking contravention to payments."
   - name: contravention
     type: string
     required: false
-    description: Why it was issued.
+    description: "Parking restriction the vehicle was recorded as breaching."
   - name: zone_code
     type: string
     required: false
-    description: Parking zone.
+    description: "Parking zone in which the permit applies or the contravention occurred."
   - name: issued_date
     type: date
     required: false
-    description: Issued.
+    description: "Calendar date on which the penalty charge notice was issued."
   - name: status
     type: string
     required: false
-    description: Status.
+    description: "Current state of the penalty notice, including issued, challenged, cancelled or paid."
   - name: charge_amount
     type: decimal
     required: false
-    description: Full charge, pounds.
+    description: "Original parking penalty amount in pounds."
   - name: paid_amount
     type: decimal
     required: false
-    description: Paid so far, pounds.
+    description: "Total payments recorded against the penalty notice in pounds."
   - name: is_paid
     type: boolean
     required: false
-    description: A payment has been received.
+    description: "Whether any payment exists for the notice, including a partial payment."
   - name: issued_despite_permit
     type: boolean
     required: false
-    description: 'A no_permit notice for a vehicle that held a valid permit: for review.'
+    description: "Whether a no-permit notice overlaps a non-cancelled permit for the same vehicle and zone on the issue date."
 primary_key:
 - pcn_ref
 transformations:

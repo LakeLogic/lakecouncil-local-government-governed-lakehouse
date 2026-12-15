@@ -15,27 +15,27 @@ model:
   - name: account_ref
     type: string
     required: true
-    description: Account.
+    description: "Council tax account reference linking the property to bills, payments and support."
   - name: period_month
     type: date
     required: true
-    description: Month.
+    description: "First day of the month covered by the council tax bill."
   - name: band
     type: string
     required: false
-    description: Band.
+    description: "Council tax valuation band assigned to the property, from A to H."
   - name: net_charge
     type: decimal
     required: false
-    description: Billed, pounds.
+    description: "Council tax due in pounds after discounts and support."
   - name: paid_amount
     type: decimal
     required: false
-    description: Paid in the month, pounds.
+    description: "Total council tax payments received for the account in the billing month, in pounds."
   - name: arrears
     type: decimal
     required: false
-    description: Billed less paid, pounds.
+    description: "Monthly net charge less payments received that month in pounds. This excludes balances from earlier months."
 primary_key:
 - account_ref
 - period_month

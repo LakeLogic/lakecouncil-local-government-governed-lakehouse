@@ -142,7 +142,7 @@ def test_4_the_late_emergency_is_the_only_one_and_the_paused_one_passes(data):
 def test_5_complete_without_contractor_completion_is_the_only_one(data):
     out, m = data
     jobs, done = _jobs(out)
-    missing = {k for k, j in jobs.items() if j["status"] == "complete" and k not in done}
+    missing = {k for k, j in jobs.items() if j["status"] == "complete" and j["contractor_code"] != "INT" and k not in done}
     assert missing == {m["planted"]["5_complete_without_contractor_completion"]["keys"]["job_ref"]}
 
 

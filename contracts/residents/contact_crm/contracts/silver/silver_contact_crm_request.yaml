@@ -14,49 +14,49 @@ model:
   - name: request_id
     type: string
     required: true
-    description: Request identifier.
+    description: "Reference for the resident's service request."
   - name: resident_id
     type: string
     required: false
-    description: The resident.
+    description: "Resident reference used to link the service record to the council's contact system."
     pii: true
     classification: resident_identifier
   - name: uprn
     type: string
     required: false
-    description: Property the request is about.
+    description: "Unique Property Reference Number (UPRN) linking the property to the council address register."
   - name: service
     type: string
     required: false
-    description: council_tax, housing, care, waste or other.
+    description: "Council service responsible for handling the enquiry or complaint."
   - name: request_type
     type: string
     required: false
-    description: What was asked for.
+    description: "Type of assistance or service requested by the resident."
   - name: channel
     type: string
     required: false
-    description: phone, email, visit or web.
+    description: "How the resident contacted the council, such as by telephone or online."
   - name: opened_at
     type: timestamp
     required: false
-    description: Opened.
+    description: "Date and time the council opened the service request."
   - name: closed_at
     type: timestamp
     required: false
-    description: Closed; empty while open.
+    description: "Date and time the request was closed, blank while it remains open."
   - name: contacts_to_resolve
     type: integer
     required: false
-    description: Contacts it took to close.
+    description: "Number of contacts needed to resolve the service request."
   - name: resolved_first_contact
     type: boolean
     required: false
-    description: Closed on the first contact.
+    description: "Whether the service request was resolved during the first contact."
   - name: status
     type: string
     required: true
-    description: open or closed.
+    description: "Whether the resident's service request is open or closed."
 primary_key:
 - request_id
 quality:
@@ -90,10 +90,10 @@ source:
 metadata:
   run_log_table: '{domain_catalog}.lakelogic_run_log'
 compliance:
+  erasure:
+    subject_id_column: resident_id
   sensitivity: Confidential
   retention:
     period: P2Y
     starts: record_created
     basis: 'Demonstration policy: contact history erased 2 years after the contact.'
-retention:
-  subject_identifier: resident_id

@@ -12,37 +12,37 @@ model:
   fields:
   - name: referral_id
     type: string
-    description: Referral (CSR-nnnnn).
+    description: "Identifier linking the referral to the assessment or decision that followed."
   - name: child_id
     type: string
-    description: Child, in children's services' own numbering. No child's name is held.
+    description: "Children's services identifier linking a child's referrals and care plans."
     pii: true
     classification: child_identifier
   - name: uprn
     type: string
-    description: Home address.
+    description: "Unique Property Reference Number (UPRN) linking the property to the council address register."
   - name: referred_on
     type: date
-    description: Received.
+    description: "Date the council received the referral."
   - name: source
     type: string
-    description: school, police, health, family or other.
+    description: "Person or organisation that initiated the referral."
   - name: reason
     type: string
-    description: Why referred.
+    description: "Reason the person was referred for social care."
     pii: true
     classification: health
     sensitive: true
     phi: true
   - name: decided_on
     type: date
-    description: Decision made on what happens next.
+    description: "Date children's services recorded a decision on the referral."
   - name: outcome
     type: string
-    description: assessment, early_help, no_further_action or pending.
+    description: "Decision on the referral, including early help, assessment, no further action or a pending decision."
   - name: updated_at
     type: timestamp
-    description: When the row last changed.
+    description: "Date and time the source system last changed this record."
 source:
   type: landing
   path: '{landing_root}/child_referral'

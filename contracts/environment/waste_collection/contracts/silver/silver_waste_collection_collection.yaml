@@ -14,27 +14,27 @@ model:
   - name: collection_id
     type: string
     required: true
-    description: Round run.
+    description: "Identifier of a collection run on a particular round and date."
   - name: round_code
     type: string
     required: false
-    description: Round.
+    description: "Waste collection route shared by scheduled runs and missed-bin reports."
   - name: collection_date
     type: date
     required: false
-    description: Date.
+    description: "Date of the collection run to which the record relates."
   - name: households_scheduled
     type: integer
     required: false
-    description: Households due.
+    description: "Number of households the crew was due to serve on this run."
   - name: households_collected
     type: integer
     required: false
-    description: Households the crew marked collected.
+    description: "Number of households the crew recorded as served on this run."
   - name: completed_at
     type: timestamp
     required: false
-    description: Round finished.
+    description: "Date and time the crew finished the collection run."
 primary_key:
 - collection_id
 quality:

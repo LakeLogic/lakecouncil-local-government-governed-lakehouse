@@ -11,23 +11,23 @@ model:
   - name: request_id
     type: string
     required: true
-    description: Request id.
+    description: "Reference for the information request assigned to a council service."
   - name: service_code
     type: string
     required: false
-    description: Service code.
+    description: "Council service responsible for the record."
   - name: opened_on
     type: date
     required: false
-    description: Opened on.
+    description: "Date the council logged the information request."
   - name: target_on
     type: date
     required: false
-    description: Target on.
+    description: "Deadline assigned for responding to the information request."
   - name: completed_on
     type: date
     required: false
-    description: Completed on.
+    description: "Date the service completed the information request, blank while open."
 source:
   type: landing
   path: '{landing_root}/request'

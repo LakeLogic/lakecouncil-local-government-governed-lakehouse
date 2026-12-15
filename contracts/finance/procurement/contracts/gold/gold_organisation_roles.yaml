@@ -13,19 +13,19 @@ model:
   - name: organisation_id
     type: string
     required: true
-    description: Organisation id.
+    description: "Shared identifier linking the same organisation across council services."
   - name: supplier_records
     type: integer
     required: false
-    description: Supplier records.
+    description: "Number of supplier records linked to the organisation."
   - name: premises_operators
     type: integer
     required: false
-    description: Premises operators.
+    description: "Number of premises operator records linked to the organisation."
   - name: accommodation_providers
     type: integer
     required: false
-    description: Accommodation providers.
+    description: "Number of accommodation provider records linked to the organisation."
 primary_key:
 - organisation_id
 transformations:

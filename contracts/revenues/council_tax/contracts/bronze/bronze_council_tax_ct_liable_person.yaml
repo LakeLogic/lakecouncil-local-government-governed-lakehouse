@@ -12,34 +12,34 @@ model:
   fields:
   - name: account_ref
     type: string
-    description: Account.
+    description: "Council tax account reference linking the property to bills, payments and support."
     foreign_key:
       contract: bronze_council_tax_ct_account
       column: account_ref
   - name: person_seq
     type: integer
-    description: 1 for the first liable person.
+    description: "Sequence number distinguishing liable people on the same council tax account."
   - name: first_name
     type: string
-    description: First name.
+    description: "Given name recorded for the person liable for council tax."
     pii: true
     classification: person_name
   - name: last_name
     type: string
-    description: Last name.
+    description: "Family name recorded for the person liable for council tax."
     pii: true
     classification: person_name
   - name: date_of_birth
     type: date
-    description: Date of birth.
+    description: "Date of birth recorded for the person liable for council tax."
     pii: true
     classification: date_of_birth
   - name: liable_from
     type: date
-    description: From.
+    description: "First date of liability for the account."
   - name: liable_to
     type: date
-    description: To; empty while liable.
+    description: "Last date of liability, blank where no end date is recorded."
 source:
   type: landing
   path: '{landing_root}/ct_liable_person'

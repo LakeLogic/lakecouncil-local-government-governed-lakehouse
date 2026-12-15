@@ -13,19 +13,19 @@ model:
   - name: charge_id
     type: string
     required: true
-    description: Charge id.
+    description: "Reference for a single nightly accommodation charge."
   - name: night_date
     type: date
     required: false
-    description: Night date.
+    description: "Night of accommodation for which the provider submitted the charge."
   - name: charge_gbp
     type: decimal
     required: false
-    description: Charge gbp.
+    description: "Amount in pounds charged for the specified night."
   - name: review_status
     type: string
     required: false
-    description: Review status.
+    description: "Result of checking the placement reference, stay dates and billed amount against the agreed nightly rate."
 primary_key:
 - charge_id
 transformations:

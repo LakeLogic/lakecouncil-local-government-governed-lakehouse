@@ -12,34 +12,34 @@ model:
   fields:
   - name: file_path
     type: string
-    description: The landing path of the document.
+    description: "Source location of the inspection report used to extract the damp findings."
   - name: inspection_ref
     type: string
-    description: Inspection, as printed.
+    description: "Reference printed on the damp and mould inspection report."
     extraction_task: metadata
     extraction_examples:
     - Inspection:\s*(INS-\d{4})
   - name: uprn
     type: string
-    description: Property, as printed.
+    description: "Unique Property Reference Number (UPRN) printed on the inspection report."
     extraction_task: metadata
     extraction_examples:
     - Property:\s*(\d{12})
   - name: inspected_on
     type: string
-    description: Date, as printed.
+    description: "Inspection date as printed on the report, before conversion to a calendar date."
     extraction_task: metadata
     extraction_examples:
     - Inspected:\s*(\d{4}-\d{2}-\d{2})
   - name: severity
     type: string
-    description: Severity, as printed.
+    description: "Severity of the damp or mould findings as recorded on the inspection report."
     extraction_task: metadata
     extraction_examples:
     - Severity:\s*(\w+)
   - name: job_ref
     type: string
-    description: Repair raised, as printed.
+    description: "Work order reference printed on the inspection report, where a repair is linked."
     extraction_task: metadata
     extraction_examples:
     - Repair:\s*(RJ-\d{5})

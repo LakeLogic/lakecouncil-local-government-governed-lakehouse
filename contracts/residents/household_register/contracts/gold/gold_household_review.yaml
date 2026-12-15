@@ -13,31 +13,31 @@ model:
   - name: member_id
     type: string
     required: true
-    description: Member id.
+    description: "Reference for one person's period of membership in a household."
     pii: true
     classification: resident_identifier
   - name: household_id
     type: string
     required: false
-    description: Household id.
+    description: "Reference shared by members of the same household."
     pii: true
     classification: resident_identifier
   - name: uprn
     type: string
     required: false
-    description: Uprn.
+    description: "Unique Property Reference Number (UPRN) declared for the household during this membership period."
   - name: valid_from
     type: date
     required: false
-    description: Valid from.
+    description: "First date the person is recorded as belonging to this household."
   - name: valid_to
     type: date
     required: false
-    description: Valid to.
+    description: "Last date of household membership, blank if no end date is recorded."
   - name: review_status
     type: string
     required: false
-    description: Review status.
+    description: "Whether membership dates, resident identity and the declared address agree with the current resident profile."
 primary_key:
 - member_id
 transformations:

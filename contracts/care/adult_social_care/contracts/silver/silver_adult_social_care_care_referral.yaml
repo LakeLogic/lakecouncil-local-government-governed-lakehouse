@@ -13,31 +13,31 @@ model:
   - name: referral_id
     type: string
     required: true
-    description: Referral.
+    description: "Identifier linking the referral to the assessment or decision that followed."
   - name: person_id
     type: string
     required: false
-    description: Person in care's own numbering.
+    description: "Adult social care identifier for the person receiving or requesting support."
     pii: true
     classification: care_person_identifier
   - name: resident_id
     type: string
     required: false
-    description: Resident, when matched.
+    description: "Resident reference used to link the service record to the council's contact system."
     pii: true
     classification: resident_identifier
   - name: referred_on
     type: date
     required: false
-    description: Referred.
+    description: "Date the council received the referral."
   - name: source
     type: string
     required: false
-    description: gp, hospital, family or self.
+    description: "Person or organisation that initiated the referral."
   - name: reason
     type: string
     required: false
-    description: Why referred.
+    description: "Reason the person was referred for social care."
     pii: true
     classification: health
     sensitive: true
@@ -45,7 +45,7 @@ model:
   - name: outcome
     type: string
     required: false
-    description: assessment, signposted or no_further_action.
+    description: "Next step after referral, such as assessment, signposting or no further action."
 primary_key:
 - referral_id
 quality:
@@ -70,10 +70,10 @@ source:
 metadata:
   run_log_table: '{domain_catalog}.lakelogic_run_log'
 compliance:
+  erasure:
+    subject_id_column: person_id
   sensitivity: Restricted
   retention:
     period: P8Y
-    starts: record_closed
+    starts: relationship_ended
     basis: 'Demonstration policy: care records 8 years after care ends.'
-retention:
-  subject_identifier: person_id
