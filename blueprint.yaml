@@ -20,3 +20,7 @@ refresh:
     days: 45
     every: 3
     only: [housing]
+  # Loose exports nobody filed under a domain. The daily refresh copies them into storage, where the
+  # demo's discovery scan finds them with no contract and no owner.
+  discovery:
+    unassigned: [demo/unassigned/*.csv]

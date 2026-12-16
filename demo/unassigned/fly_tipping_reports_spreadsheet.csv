@@ -1,0 +1,151 @@
+report_no,reported_on,ward,waste_type,outcome,latitude
+1,2024-08-10,Northgate,Garden waste,Investigating,51.33754
+2,2025-03-08,Riverside,Tyres,Fixed penalty issued,51.44954
+3,2024-08-20,Kingsway,Garden waste,Cleared,51.30708
+4,2025-04-30,Hollins,White goods,Investigating,51.49286
+5,2024-09-30,Kingsway,Garden waste,Cleared,51.37231
+6,2025-01-07,Kingsway,Building rubble,Fixed penalty issued,51.56488
+7,2025-01-12,Riverside,Building rubble,Cleared,51.48783
+8,2025-12-08,Kingsway,Tyres,,51.65099
+9,2025-09-14,Ashfield,Building rubble,Fixed penalty issued,51.64756
+10,2024-04-24,Northgate,White goods,Cleared,51.36069
+11,2025-10-30,Riverside,Tyres,Fixed penalty issued,51.60155
+12,2025-03-17,Riverside,Household,Cleared,51.37266
+13,2024-02-19,Millbrook,Household,Cleared,51.57926
+14,2025-10-31,Millbrook,Household,Fixed penalty issued,51.34809
+15,2025-07-06,Hollins,Garden waste,,51.52228
+16,2024-04-28,Hollins,Building rubble,Investigating,51.47591
+17,2024-02-05,Riverside,White goods,Cleared,51.36247
+18,2025-08-08,Northgate,Building rubble,Cleared,
+19,2025-03-12,Northgate,Tyres,Cleared,51.38303
+20,2024-04-20,Riverside,Garden waste,Cleared,51.50542
+21,2024-01-31,Millbrook,Household,,51.37129
+22,2024-12-31,Millbrook,White goods,Cleared,51.36137
+23,2024-05-09,Kingsway,Tyres,Cleared,51.56049
+24,2024-06-01,Kingsway,Garden waste,Fixed penalty issued,51.62347
+25,2025-12-08,Hollins,Tyres,Cleared,51.50100
+26,2024-12-16,Northgate,Tyres,Cleared,51.60561
+27,2025-01-28,Kingsway,Garden waste,Cleared,51.39405
+28,2025-07-27,Riverside,White goods,Investigating,51.31041
+29,2025-04-04,Kingsway,White goods,Fixed penalty issued,51.68131
+30,2025-03-27,Hollins,Garden waste,Cleared,51.36657
+31,2025-12-24,Northgate,Tyres,,51.39414
+32,2025-09-28,Millbrook,Household,Fixed penalty issued,51.50896
+33,2025-06-03,Ashfield,Building rubble,Fixed penalty issued,51.59354
+34,2024-11-15,Northgate,Tyres,Investigating,51.38303
+35,2025-12-20,Northgate,Tyres,Fixed penalty issued,51.59652
+36,2025-12-23,Millbrook,Tyres,Fixed penalty issued,51.34523
+37,2025-06-10,Northgate,Garden waste,Fixed penalty issued,51.67572
+38,2025-09-20,Northgate,Tyres,Cleared,51.34163
+39,2025-05-09,Hollins,Garden waste,,51.66042
+40,2024-08-08,Kingsway,Garden waste,,51.64379
+41,2024-10-27,Ashfield,Household,Fixed penalty issued,51.47882
+42,2025-12-26,Millbrook,Tyres,Investigating,51.44668
+43,2024-10-03,Ashfield,Building rubble,Cleared,51.39881
+44,2024-10-18,Hollins,Garden waste,Cleared,51.56941
+45,2025-04-04,Ashfield,Tyres,Cleared,51.58352
+46,2025-06-07,Northgate,Building rubble,Investigating,51.42200
+47,2024-08-01,Ashfield,White goods,,51.58611
+48,2024-10-13,Riverside,Garden waste,Fixed penalty issued,
+49,2024-08-18,Ashfield,Building rubble,,51.47632
+50,2024-12-17,Riverside,White goods,Cleared,51.60947
+51,2025-12-26,Northgate,White goods,Investigating,51.39920
+52,2024-10-03,Northgate,Garden waste,Investigating,
+53,2024-03-22,Hollins,White goods,Fixed penalty issued,51.36780
+54,2024-12-27,Hollins,Building rubble,Fixed penalty issued,
+55,2024-05-01,Ashfield,Household,Cleared,51.59007
+56,2024-02-26,Northgate,Household,,51.41901
+57,2025-02-06,Kingsway,Tyres,Fixed penalty issued,
+58,2024-02-14,Hollins,White goods,Investigating,51.64682
+59,2024-02-21,Northgate,Household,Investigating,51.52865
+60,2025-07-20,Ashfield,Tyres,,51.39718
+61,2025-01-09,Riverside,White goods,Investigating,51.51725
+62,2025-07-04,Riverside,White goods,,51.35521
+63,2024-02-07,Kingsway,White goods,,51.57600
+64,2024-11-20,Northgate,White goods,Cleared,51.58588
+65,2025-02-21,Riverside,Garden waste,Fixed penalty issued,51.44020
+66,2024-01-11,Riverside,White goods,Fixed penalty issued,51.69521
+67,2024-12-02,Riverside,Building rubble,Investigating,51.35950
+68,2024-08-30,Millbrook,Garden waste,Fixed penalty issued,51.41455
+69,2025-05-31,Kingsway,Tyres,Investigating,51.35086
+70,2024-02-22,Hollins,Building rubble,Fixed penalty issued,51.38402
+71,2024-12-11,Hollins,White goods,Fixed penalty issued,51.61540
+72,2024-01-24,Riverside,Garden waste,Investigating,51.67105
+73,2024-10-22,Ashfield,Building rubble,,51.67996
+74,2024-10-31,Northgate,White goods,Fixed penalty issued,51.61493
+75,2024-01-22,Northgate,Garden waste,,51.36538
+76,2025-08-08,Northgate,White goods,Fixed penalty issued,51.53701
+77,2024-08-16,Kingsway,Building rubble,,51.46747
+78,2024-06-27,Millbrook,Building rubble,Fixed penalty issued,51.35057
+79,2025-01-07,Kingsway,Garden waste,,51.49626
+80,2024-05-06,Riverside,Tyres,Fixed penalty issued,51.64950
+81,2025-05-03,Hollins,Household,Fixed penalty issued,51.53011
+82,2025-08-17,Kingsway,Household,Investigating,51.51119
+83,2025-09-14,Millbrook,Tyres,,51.43241
+84,2025-05-28,Northgate,Tyres,Investigating,51.30047
+85,2024-10-05,Millbrook,White goods,Investigating,51.56206
+86,2025-04-18,Kingsway,White goods,,
+87,2024-10-14,Hollins,White goods,Investigating,51.34069
+88,2025-10-28,Kingsway,Building rubble,Fixed penalty issued,51.59588
+89,2024-10-26,Ashfield,White goods,,51.49219
+90,2024-06-18,Millbrook,Garden waste,Cleared,51.64185
+91,2025-06-01,Riverside,Household,Fixed penalty issued,
+92,2024-07-24,Millbrook,Building rubble,Investigating,51.35595
+93,2024-04-16,Hollins,Household,,
+94,2025-10-02,Northgate,Tyres,Cleared,51.43622
+95,2025-05-14,Ashfield,Building rubble,Fixed penalty issued,
+96,2024-06-16,Kingsway,Garden waste,Cleared,51.35646
+97,2024-03-07,Millbrook,Garden waste,Cleared,
+98,2025-04-15,Northgate,Household,Cleared,51.30081
+99,2024-09-25,Millbrook,Building rubble,Investigating,51.43173
+100,2024-01-02,Northgate,Tyres,,51.50853
+101,2024-01-20,Ashfield,Garden waste,Fixed penalty issued,51.63301
+102,2024-02-10,Northgate,Garden waste,Investigating,51.43120
+103,2024-10-03,Riverside,Garden waste,Investigating,51.30286
+104,2025-09-18,Millbrook,Household,Investigating,51.57800
+105,2024-08-09,Hollins,Household,Cleared,51.61790
+106,2024-02-29,Millbrook,Tyres,,51.52355
+107,2025-07-08,Riverside,Household,Cleared,51.55550
+108,2025-11-27,Ashfield,White goods,,51.62543
+109,2025-08-29,Hollins,Household,,51.65819
+110,2025-06-02,Northgate,White goods,,51.44067
+111,2024-05-23,Millbrook,Tyres,Investigating,51.53148
+112,2025-01-19,Northgate,Household,Investigating,51.31005
+113,2025-11-14,Riverside,Garden waste,Investigating,51.56193
+114,2024-01-01,Riverside,Household,,51.50758
+115,2024-09-18,Hollins,Building rubble,Fixed penalty issued,51.43191
+116,2024-07-05,Kingsway,Household,,51.69342
+117,2025-06-10,Riverside,White goods,Cleared,51.49545
+118,2024-01-14,Riverside,Garden waste,Fixed penalty issued,51.68375
+119,2025-08-13,Millbrook,Tyres,Investigating,51.59607
+120,2025-03-24,Northgate,Household,Fixed penalty issued,51.31189
+121,2025-10-19,Northgate,Garden waste,Fixed penalty issued,51.52839
+122,2025-04-29,Hollins,Household,Cleared,51.63059
+123,2024-10-15,Riverside,White goods,Investigating,51.32912
+124,2025-07-18,Kingsway,Tyres,,51.40742
+125,2024-04-08,Northgate,Garden waste,Fixed penalty issued,51.38474
+126,2025-02-02,Riverside,White goods,Cleared,51.31918
+127,2025-01-11,Kingsway,White goods,Fixed penalty issued,51.46303
+128,2024-08-17,Ashfield,White goods,Cleared,51.49821
+129,2025-12-07,Kingsway,Tyres,Cleared,51.34239
+130,2024-02-01,Kingsway,Garden waste,Fixed penalty issued,51.58346
+131,2025-09-18,Hollins,Household,,51.54862
+132,2025-05-07,Ashfield,Tyres,Investigating,51.36992
+133,2025-02-06,Ashfield,Building rubble,Investigating,51.66323
+134,2024-04-30,Ashfield,Garden waste,Fixed penalty issued,51.65854
+135,2025-05-27,Northgate,Building rubble,Investigating,51.42951
+136,2024-03-05,Millbrook,Household,Cleared,51.35981
+137,2025-06-13,Northgate,Household,Fixed penalty issued,51.59750
+138,2024-09-23,Riverside,Household,Cleared,
+139,2024-02-09,Millbrook,Household,Investigating,51.46661
+140,2024-03-18,Northgate,White goods,Cleared,51.49029
+141,2024-02-21,Millbrook,Building rubble,Fixed penalty issued,51.40713
+142,2025-11-11,Northgate,Garden waste,Investigating,51.34653
+143,2024-07-03,Riverside,Garden waste,Investigating,51.47546
+144,2025-06-13,Millbrook,Building rubble,Investigating,51.39684
+145,2025-10-10,Northgate,Garden waste,Cleared,
+146,2025-04-27,Ashfield,Tyres,Investigating,51.32255
+147,2024-10-13,Northgate,White goods,Investigating,51.44757
+148,2024-04-07,Riverside,Building rubble,Investigating,
+149,2024-07-24,Kingsway,Garden waste,Cleared,51.62963
+150,2025-03-24,Hollins,Building rubble,Investigating,51.54363
