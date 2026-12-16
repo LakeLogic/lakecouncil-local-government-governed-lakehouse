@@ -1,4 +1,4 @@
-# LakeCouncil: public sector blueprint
+# LakeCouncil: local government blueprint
 
 Status: built 2026-12-07 as this repository, extended 2026-12-12 with education, parking, children's social care, emergency response, the golden record, fraud prevention and statutory reporting (see the README for what is not covered). Part of the LakeLogic blueprint family.
 

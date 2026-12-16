@@ -1,4 +1,4 @@
-# LakeCouncil: A governed public sector lakehouse on Microsoft Fabric
+# LakeCouncil: a governed local government lakehouse
 
 **Can the council explain a resident's bill, a contractor's payment and the evidence behind each decision?**
 
