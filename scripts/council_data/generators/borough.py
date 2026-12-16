@@ -1,6 +1,8 @@
 """Additional borough exercises for the October–November 2026 council snapshot."""
 from decimal import Decimal
 
+from .window import S
+
 
 def add_borough(writer, landed, start, end, props, occupied, payments):
     def emit(dataset, columns, rows):
@@ -26,18 +28,18 @@ def add_borough(writer, landed, start, end, props, occupied, payments):
     # never infer membership from shared addresses in a production pipeline.
     members = [(f"M-{p['resident_id']}", f"HH-{i}", p["resident_id"], uprn, start, None)
                for i, (uprn, group) in enumerate(occupied.items()) for p in group]
-    members.append(("M-OLD", "HH-0", members[0][2], members[-1][3], "2026-08-01", "2026-09-30"))
+    members.append(("M-OLD", "HH-0", members[0][2], members[-1][3], f"{S('2026-08-01')}", f"{S('2026-09-30')}"))
     emit("residents/household_register/membership", "member_id household_id resident_id uprn valid_from valid_to", members)
     emit("housing/housing_options/placement", "placement_id household_id supplier_id start_date end_date nightly_gbp",
-         [("PL1", "HH-0", "HOME-1", "2026-09-28", "2026-10-01", 85)])
+         [("PL1", "HH-0", "HOME-1", f"{S('2026-09-28')}", f"{S('2026-10-01')}", 85)])
     emit("housing/housing_options/night_charge", "charge_id placement_id night_date charge_gbp",
-         [("N1", "PL1", "2026-09-30", 85), ("N2", "PL1", "2026-10-01", 85)])
+         [("N1", "PL1", f"{S('2026-09-30')}", 85), ("N2", "PL1", f"{S('2026-10-01')}", 85)])
     emit("asset_management/asset_track/asset", "asset_id building_id asset_type commissioned_on",
-         [("L1", "BLOCK1", "lift", "2020-01-01"), ("L2", "BLOCK1", "lift", "2021-01-01"),
-          ("H1", "BLOCK2", "heating", "2022-02-01")])
+         [("L1", "BLOCK1", "lift", f"{S('2020-01-01')}"), ("L2", "BLOCK1", "lift", f"{S('2021-01-01')}"),
+          ("H1", "BLOCK2", "heating", f"{S('2022-02-01')}")])
     emit("asset_management/asset_track/inspection", "inspection_id asset_id checked_on expires_on outcome",
-         [("I1", "L1", "2025-10-01", "2026-10-01", "pass"), ("I2", "L2", "2025-06-01", "2026-06-01", "pass"),
-          ("I3", "L2", "2026-05-31", "2027-05-31", "pass")])
+         [("I1", "L1", f"{S('2025-10-01')}", f"{S('2026-10-01')}", "pass"), ("I2", "L2", f"{S('2025-06-01')}", f"{S('2026-06-01')}", "pass"),
+          ("I3", "L2", f"{S('2026-05-31')}", f"{S('2027-05-31')}", "pass")])
     businesses = [(f"F{i}", p["uprn"], f"OP{i}", start)
                   for i, p in enumerate(p for p in props if not p["residential"])]
     # The catering supplier also runs the first food premises under a different ID.
@@ -52,7 +54,7 @@ def add_borough(writer, landed, start, end, props, occupied, payments):
          [(f"UNIT{i}", f"BLOCK{i % 2 + 1}", u) for i, u in enumerate(flats[:12])])
     emit("regulatory_services/civic_licence/premises", "premises_id uprn operator_id opened_on", businesses)
     emit("regulatory_services/civic_licence/inspection", "inspection_id premises_id inspected_on follow_up_due resolved_on",
-         [("FOOD1", "F0", start, "2026-10-20", None), ("FOOD2", "F1", start, "2026-10-20", "2026-10-18")])
+         [("FOOD1", "F0", start, f"{S('2026-10-20')}", None), ("FOOD2", "F1", start, f"{S('2026-10-20')}", f"{S('2026-10-18')}")])
     emit("revenues/business_rates/rate_account", "rate_account_id uprn operator_id liable_from liable_to",
          [(f"RA-{key}", uprn, op, start, None) for key, uprn, op, _ in businesses[1:]])
     for dataset, keys, location in [
@@ -61,13 +63,13 @@ def add_borough(writer, landed, start, end, props, occupied, payments):
         ("corporate_services/info_request/request", "request_id service_code", "HSG"),
     ]:
         emit(dataset, keys + " opened_on target_on completed_on",
-             [("C1", location, start, "2026-11-01", None), ("C2", location, start, end, end),
-              ("C3", location, start, "2026-10-31", end)])
+             [("C1", location, start, f"{S('2026-11-01')}", None), ("C2", location, start, end, end),
+              ("C3", location, start, f"{S('2026-10-31')}", end)])
     wards = sorted({p["ward"] for p in props})
     emit("public_health/health_insight/ward_indicator", "observation_id ward_code period_month participants eligible",
-         [(f"W{i}", w, "2026-11-01", 3 if i == 0 else 28, 100) for i, w in enumerate(wards)])
+         [(f"W{i}", w, S("2026-11-01"), 3 if i == 0 else 28, 100) for i, w in enumerate(wards)])
     emit("workforce/people_hub/employment", "employment_id employee_ref started_on ended_on",
-         [("E1", "EMP1", start, "2026-10-31"), ("E2", "EMP2", start, None)])
+         [("E1", "EMP1", start, f"{S('2026-10-31')}"), ("E2", "EMP2", start, None)])
     emit("workforce/people_hub/pay_line", "line_id employment_id earned_on amount_gbp",
          [("P1", "E1", end, 150), ("P2", "E2", end, 150)])
     return {"duplicate_reference": orders[0][0], "above_authority": orders[1][0],

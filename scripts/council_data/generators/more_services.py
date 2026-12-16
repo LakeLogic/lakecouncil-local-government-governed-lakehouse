@@ -10,6 +10,8 @@ from collections import defaultdict
 from datetime import date, datetime, timedelta
 from xml.sax.saxutils import escape
 
+from .window import D, S, monday_on_or_after
+
 SCHOOLS = [("SCH-01", "Kestrel Reach Primary", "primary"), ("SCH-02", "Merrow Fen Primary", "primary"), ("SCH-03", "Larkspur Hill Primary", "primary"),
            ("SCH-04", "Thornby Cross Primary", "primary"), ("SCH-05", "Stellan Park Secondary", "secondary"), ("SCH-06", "Oakhurst Vale Secondary", "secondary")]
 NEEDS = ["autism", "speech and language", "social, emotional and mental health", "physical disability"]
@@ -48,7 +50,7 @@ def add_services(W, landed, seed, start, end, days, mondays, pmap, people, occup
 
     # ------------------------------------------------------------ education: schools, pupils, admissions
     sites = [p["uprn"] for p in pmap.values() if not p["residential"]]
-    W.csv(landed("education", "school_admissions", "school", start, "school_2026-10-01.csv"),
+    W.csv(landed("education", "school_admissions", "school", start, f"school_{S('2026-10-01')}.csv"),
           ["school_code", "school_name", "phase", "uprn", "ward_code", "places_per_year"],
           [[c, n, ph, sites[i % len(sites)], pmap[sites[i % len(sites)]]["ward"], 60 if ph == "primary" else 180] for i, (c, n, ph) in enumerate(SCHOOLS)])
     families = [u for u in sorted(occupied) if len(occupied[u]) >= 2 and any(25 <= _age(p["dob"], start) <= 55 for p in occupied[u])]
@@ -64,16 +66,16 @@ def add_services(W, landed, seed, start, end, days, mondays, pmap, people, occup
                                    updated_at=snapshot.isoformat()))
     plans = []
     for p in rng.sample(pupils, max(12, len(pupils) // 4)):
-        requested = date(2026, rng.randint(4, 7), rng.randint(1, 28))
+        requested = D(2026, rng.randint(4, 7), rng.randint(1, 28))
         took = rng.randint(100, EHC_DAYS) if rng.random() < 0.6 else rng.randint(EHC_DAYS + 1, 190)
         issued = requested + timedelta(days=took)
         issued = issued if start <= issued <= end else None
         if issued:
             p["sen_support"] = "ehc_plan"
         plans.append([f"EHC-{len(plans) + 1:05d}", p["pupil_ref"], rng.choice(NEEDS), requested, issued])
-    W.text(landed("education", "pupil_records", "pupil", start, "school_census_2026-10.xml"), _xml("SchoolCensus", "Pupil", pupils))
+    W.text(landed("education", "pupil_records", "pupil", start, f"school_census_{S('2026-10')}.xml"), _xml("SchoolCensus", "Pupil", pupils))
     plan_header = ["plan_ref", "pupil_ref", "primary_need", "requested_on", "issued_on", "status", "updated_at"]
-    W.csv(landed("education", "pupil_records", "ehc_plan", start, "ehc_plan_2026-10-01.csv"), plan_header,
+    W.csv(landed("education", "pupil_records", "ehc_plan", start, f"ehc_plan_{S('2026-10-01')}.csv"), plan_header,
           [[r, pu, need, req.isoformat(), "", "in_assessment", snapshot.isoformat()] for r, pu, need, req, _ in plans])
     by = defaultdict(list)
     for r, pu, need, req, iss in plans:
@@ -81,7 +83,7 @@ def add_services(W, landed, seed, start, end, days, mondays, pmap, people, occup
             by[iss].append([r, pu, need, req.isoformat(), iss.isoformat(), "issued", f"{iss}T16:00:00"])
     for d, rows in sorted(by.items()):
         W.csv(landed("education", "pupil_records", "ehc_plan", d, f"ehc_plan_{d}.csv"), plan_header, rows)
-    half_term = date(2026, 10, 26)
+    half_term = monday_on_or_after(D(2026, 10, 26))
     attendance, wrong = [], None
     for wk in mondays:
         if wk == half_term:
@@ -91,7 +93,7 @@ def add_services(W, landed, seed, start, end, days, mondays, pmap, people, occup
             possible = 2 if wk == mondays[-1] else 10     # the last week ends with the data, on the Monday
             attended = possible if rng.random() < 0.7 else max(0, possible - rng.randint(1, min(4, possible)))
             rows.append([f"ATT-{p['pupil_ref'][3:]}-{wk:%Y%m%d}", p["pupil_ref"], p["school_code"], wk.isoformat(), possible, attended])
-        if wk == date(2026, 11, 9):
+        if wk == monday_on_or_after(D(2026, 11, 9)):
             wrong = rows[3]
             wrong[5] = 12                                 # planted 10: more sessions than the school was open
         attendance += rows
@@ -115,7 +117,7 @@ def add_services(W, landed, seed, start, end, days, mondays, pmap, people, occup
         parent = next(p for p in occupied[u] if 25 <= _age(p["dob"], start) <= 55)
         apps.append(dict(who=parent, uprn=u, school=rng.choice(SCHOOLS[:4])[0], on=rng.choice(days), status="submitted"))
     liar = occupied[far][0]                               # planted 11: lives at `far`, applies from `faker_home`, beside the school
-    apps.append(dict(who=liar, uprn=faker_home, school=SCHOOLS[0][0], on=date(2026, 10, 13), status="submitted"))
+    apps.append(dict(who=liar, uprn=faker_home, school=SCHOOLS[0][0], on=D(2026, 10, 13), status="submitted"))
     for i, a in enumerate(apps):
         a["id"] = f"ADM-{i + 1:06d}"
     by = defaultdict(list)
@@ -134,7 +136,7 @@ def add_services(W, landed, seed, start, end, days, mondays, pmap, people, occup
 
     def permit(who, uprn, kind="resident", status="active", since=None):
         n = len(permits) + 1
-        since = since or date(2026, rng.randint(1, 9), rng.randint(1, 28))
+        since = since or D(2026, rng.randint(1, 9), rng.randint(1, 28))
         permits.append(dict(id=f"PP-{n:06d}", kind=kind, who=who, uprn=uprn, reg=f"LC{n % 100:02d} Z{n:05d}", zone=pmap[uprn]["ward"], since=since,
                             to=since + timedelta(days=364), status=status))
         return permits[-1]
@@ -142,9 +144,9 @@ def add_services(W, landed, seed, start, end, days, mondays, pmap, people, occup
     for u in rng.sample([x for x in sorted(occupied) if x not in flagged], len(occupied) // 4):
         permit(occupied[u][0], u, kind="business" if rng.random() < 0.05 else "resident")
     gone = leavers[0]                                     # planted 12: left the address, permit still in force
-    stale = permit(dict(first=gone["first"], last=gone["last"], dob=gone["dob"]), gone["uprn"], since=date(2026, 2, 2))
+    stale = permit(dict(first=gone["first"], last=gone["last"], dob=gone["dob"]), gone["uprn"], since=D(2026, 2, 2))
     held = permits[0]                                     # planted 13: fined for having no permit, holds one
-    W.csv(landed("parking", "parking_permits", "permit", start, "permit_2026-10-01.csv"),
+    W.csv(landed("parking", "parking_permits", "permit", start, f"permit_{S('2026-10-01')}.csv"),
           ["permit_id", "permit_type", "first_name", "last_name", "date_of_birth", "uprn", "vehicle_reg", "zone_code", "valid_from", "valid_to", "status", "updated_at"],
           [[p["id"], p["kind"], p["who"]["first"], p["who"]["last"], p["who"]["dob"].isoformat(), p["uprn"], p["reg"], p["zone"], p["since"].isoformat(), p["to"].isoformat(),
             p["status"], snapshot.isoformat()] for p in permits])
@@ -224,8 +226,8 @@ def add_services(W, landed, seed, start, end, days, mondays, pmap, people, occup
         cplans.append([f"CPL-{i + 1:04d}", r[1], ["child_in_need", "child_protection", "child_in_care"][i % 3], due - timedelta(days=90),
                        due + timedelta(days=90) if ahead else due, None if ahead else max(start, due - timedelta(days=rng.randint(0, 6)))])
     late = next(p for p in cplans if p[2] == "child_protection" and p[5])
-    late[4], late[5] = date(2026, 11, 12), None           # planted 14: a child protection review nobody held
-    W.csv(landed("care", "childrens_social_care", "child_plan", end, "child_plan_2026-11-30.csv"),
+    late[4], late[5] = D(2026, 11, 12), None           # planted 14: a child protection review nobody held
+    W.csv(landed("care", "childrens_social_care", "child_plan", end, f"child_plan_{end}.csv"),
           ["plan_ref", "child_id", "plan_type", "started_on", "review_due_on", "reviewed_on", "case_note", "updated_at"],
           [[p[0], p[1], p[2], p[3].isoformat(), p[4].isoformat(), p[5].isoformat() if p[5] else "", "Visited; plan unchanged.", f"{end}T06:00:00"] for p in cplans])
     planted["14_child_protection_review_overdue"] = dict(
@@ -233,7 +235,7 @@ def add_services(W, landed, seed, start, end, days, mondays, pmap, people, occup
         rule="gold_child_plan_review_check: review_status = 'overdue'", action="flag", count=1)
 
     # ------------------------------------------------------------ residents: changes person matching has to handle
-    def crm(rid, p, uprn, last=None, first=None, when="2026-11-10T10:00:00", created="2026-11-10T10:00:00"):
+    def crm(rid, p, uprn, last=None, first=None, when=f"{S('2026-11-10T10:00:00')}", created=f"{S('2026-11-10T10:00:00')}"):
         n = int(rid[4:])
         return [rid, first or p["first"], last or p["last"], p["dob"].isoformat(), uprn, f"{pmap[uprn]['line1']}, {pmap[uprn]['postcode']}", f"07700 900{n % 1000:03d}",
                 f"resident{n}@example.test", created, when]
@@ -245,10 +247,10 @@ def add_services(W, landed, seed, start, end, days, mondays, pmap, people, occup
               and len(occupied[t["uprn"]]) == 1]
     mover = movers[0]                                     # planted 16: a council tenant who tells us they live somewhere else
     new_home = singles[4]
-    W.csv(landed("residents", "contact_crm", "resident", date(2026, 11, 10), "resident_2026-11-10.csv"),
+    W.csv(landed("residents", "contact_crm", "resident", D(2026, 11, 10), f"resident_{S('2026-11-10')}.csv"),
           ["resident_id", "first_name", "last_name", "date_of_birth", "uprn", "address_text", "phone", "email", "created_at", "updated_at"],
           [crm("RES-800001", twice, dup_home, last=typo), crm("RES-800002", twin_of, twin_home, first=other_first),
-           crm(mover["resident"], person[mover["resident"]], new_home, created="2024-01-01T09:00:00")])
+           crm(mover["resident"], person[mover["resident"]], new_home, created=f"{S('2024-01-01T09:00:00')}")])
     planted["15_same_person_twice_with_a_misspelt_name"] = dict(
         what="One person with two contact centre records, the second with a letter missing from the surname: merged into one golden record.",
         keys={"master_person_id": twice["resident_id"], "duplicate_resident_id": "RES-800001"}, rule="gold_golden_record: contact_records = 2", action="flag", count=1)
@@ -281,8 +283,8 @@ def add_services(W, landed, seed, start, end, days, mondays, pmap, people, occup
     flood_street = pmap[missed]["street"]
     others = rng.sample([s for s in sorted(on_street) if s != flood_street], 3)
     incidents, affected, checks = [], [], []
-    for i, (kind, st, day) in enumerate([("flood", flood_street, date(2026, 11, 17)), ("power_cut", others[0], date(2026, 10, 8)),
-                                         ("gas_leak", others[1], date(2026, 10, 29)), ("fire", others[2], date(2026, 11, 22))]):
+    for i, (kind, st, day) in enumerate([("flood", flood_street, D(2026, 11, 17)), ("power_cut", others[0], D(2026, 10, 8)),
+                                         ("gas_leak", others[1], D(2026, 10, 29)), ("fire", others[2], D(2026, 11, 22))]):
         iid, declared = f"INC-{i + 1:04d}", datetime(day.year, day.month, day.day, 5 + i, 30)
         down = declared + timedelta(hours=rng.randint(6, 40))
         incidents.append(dict(incident_id=iid, incident_type=kind, ward_code=pmap[on_street[st][0]]["ward"], declared_at=declared.isoformat(), stood_down_at=down.isoformat(),
@@ -295,9 +297,9 @@ def add_services(W, landed, seed, start, end, days, mondays, pmap, people, occup
                 checks.append([iid, u, declared + timedelta(hours=rng.randint(1, 5)), rng.choices(["safe", "needs_help"], [90, 10])[0]])
     for r in incidents:
         W.jsonl(landed("emergency", "emergency_response", "incident", date.fromisoformat(r["updated_at"][:10]), f"incident_{r['incident_id']}.jsonl", hour=23), [r])
-    W.csv(landed("emergency", "emergency_response", "affected_property", end, "affected_property_2026-11-30.csv"),
+    W.csv(landed("emergency", "emergency_response", "affected_property", end, f"affected_property_{end}.csv"),
           ["affected_id", "incident_id", "uprn", "evacuated", "recorded_at"], affected)
-    W.csv(landed("emergency", "emergency_response", "welfare_check", end, "welfare_check_2026-11-30.csv"),
+    W.csv(landed("emergency", "emergency_response", "welfare_check", end, f"welfare_check_{end}.csv"),
           ["check_id", "incident_id", "uprn", "checked_at", "outcome"],
           [[f"WCH-{i + 1:05d}", iid, u, ts.isoformat(), o] for i, (iid, u, ts, o) in enumerate(checks)])
     planted["17_priority_home_not_reached_in_flood"] = dict(

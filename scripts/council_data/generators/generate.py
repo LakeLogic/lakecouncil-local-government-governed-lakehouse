@@ -29,8 +29,9 @@ from xml.sax.saxutils import escape
 from .more_services import add_services
 from .borough import add_borough
 from .pdf import write_text_pdf
+from .window import D, S, set_end
 
-START, END = date(2026, 10, 1), date(2026, 11, 30)
+START, END = D(2026, 10, 1), D(2026, 11, 30)
 SCALES = {
     # about 1% of benchmark: every planted problem can be counted by hand
     "demo": dict(properties=1200, tenancies=150, repairs=600, packages=36, contacts=3000, requests=1500, complaints=60, forms=400,
@@ -134,7 +135,28 @@ def by_day(rows, day_of):
     return sorted(out.items())
 
 
-def generate(scale: str, out: str, seed: int) -> dict:
+#: The date dimension's columns, as gold_dim_date's model names them. Its rows come from Core's
+#: calendar generator (the contract's external_logic); the seed only gives the load a header.
+DIM_DATE_COLUMNS = ("date_key full_date year month day day_of_week day_of_year day_name day_abbrev month_name "
+                    "month_abbrev quarter year_quarter year_month iso_year iso_week iso_weekday is_weekend "
+                    "is_business_day is_holiday holiday_name is_month_start is_month_end is_quarter_start "
+                    "is_quarter_end is_year_start is_year_end fiscal_year fiscal_quarter fiscal_month "
+                    "fiscal_year_quarter").split()
+
+
+def _write_dim_date_seed(out: str) -> None:
+    """The header-only file gold_dim_date loads before its generator fills it. On Databricks the
+    orchestrator's seed step writes it; a local run (the demo refresh) needs it landed here."""
+    folder = os.path.join(out, "landing", "reference", "internal", "dim_date_seed")
+    os.makedirs(folder, exist_ok=True)
+    with open(os.path.join(folder, "dim_date_seed.csv"), "w", encoding="utf-8", newline="") as fh:
+        csv.writer(fh).writerow(DIM_DATE_COLUMNS)
+
+
+def generate(scale: str, out: str, seed: int, end: date | None = None) -> dict:
+    """``end``: the last day of data (the demo refresh passes today); None keeps 1 Oct to 30 Nov 2026."""
+    global START, END
+    START, END = set_end(end)
     cfg = SCALES[scale]
     rng = random.Random(seed)
     W = Writer(out)
@@ -185,8 +207,8 @@ def generate(scale: str, out: str, seed: int) -> dict:
     relet = []
     for t in tenancies[: max(4, cfg["tenancies"] // 30)]:
         tn += 1
-        old = dict(t, ref=f"TEN-{tn:05d}", end=date(2026, 10, 14), resident=f"RES-9{tn:05d}", pay="full")
-        t["start"] = date(2026, 10, 19)
+        old = dict(t, ref=f"TEN-{tn:05d}", end=D(2026, 10, 14), resident=f"RES-9{tn:05d}", pay="full")
+        t["start"] = D(2026, 10, 19)
         relet.append(old)
     all_tenancies = tenancies + relet
     # rewrite property files now council homes are known
@@ -220,16 +242,16 @@ def generate(scale: str, out: str, seed: int) -> dict:
         pid += 1
         leavers.append(dict(resident_id=f"RES-{pid:06d}", elector_id=f"EL-{pid:06d}", first=rng.choice(FIRST), last=rng.choice(LAST),
                             dob=date(rng.randint(1950, 2004), 5, 5), uprn=u, left=START + timedelta(days=rng.randint(0, 30))))
-    W.csv(landed("residents", "electoral_register", "elector", START, "register_2026-10.csv"),
+    W.csv(landed("residents", "electoral_register", "elector", START, f"register_{S('2026-10')}.csv"),
           ["elector_id", "uprn", "first_name", "last_name", "date_of_birth", "registered_on", "left_on", "open_register"],
-          [[e["elector_id"], e["uprn"], e["first"], e["last"], e["dob"].isoformat(), "2019-04-01", "", str(rng.random() < 0.4).lower()]
+          [[e["elector_id"], e["uprn"], e["first"], e["last"], e["dob"].isoformat(), f"{S('2019-04-01')}", "", str(rng.random() < 0.4).lower()]
            for e in electors])
-    W.csv(landed("residents", "electoral_register", "elector", date(2026, 11, 1), "register_2026-11.csv"),
+    W.csv(landed("residents", "electoral_register", "elector", D(2026, 11, 1), f"register_{S('2026-11')}.csv"),
           ["elector_id", "uprn", "first_name", "last_name", "date_of_birth", "registered_on", "left_on", "open_register"],
-          [[e["elector_id"], e["uprn"], e["first"], e["last"], e["dob"].isoformat(), "2019-04-01", e["left"].isoformat(), "false"] for e in leavers])
+          [[e["elector_id"], e["uprn"], e["first"], e["last"], e["dob"].isoformat(), f"{S('2019-04-01')}", e["left"].isoformat(), "false"] for e in leavers])
     res_rows = [[p["resident_id"], p["first"], p["last"], p["dob"].isoformat(), p["uprn"], f"{pmap[p['uprn']]['line1']}, {pmap[p['uprn']]['postcode']}",
-                 p["phone"], p["email"], "2024-01-01T09:00:00", "2026-10-01T06:00:00"] for p in people]
-    W.csv(landed("residents", "contact_crm", "resident", START, "resident_2026-10-01.csv"),
+                 p["phone"], p["email"], f"{S('2024-01-01T09:00:00')}", f"{S('2026-10-01T06:00:00')}"] for p in people]
+    W.csv(landed("residents", "contact_crm", "resident", START, f"resident_{S('2026-10-01')}.csv"),
           ["resident_id", "first_name", "last_name", "date_of_birth", "uprn", "address_text", "phone", "email", "created_at", "updated_at"], res_rows)
 
     # ------------------------------------------------------------ revenues: accounts, liable people, discounts, disregards
@@ -247,24 +269,24 @@ def generate(scale: str, out: str, seed: int) -> dict:
                              method=rng.choice(["direct_debit", "direct_debit", "cash"]), liable=occupied[u][:2],
                              pay=rng.choices(["full", "part", "none"], [88, 6, 6])[0]))
     an += 1
-    dup = dict(ref=f"CT-{an:06d}", uprn=p2_twice, opened=date(2026, 10, 12), closed=None, method="cash", liable=occupied[p2_twice][1:2], pay="full")
+    dup = dict(ref=f"CT-{an:06d}", uprn=p2_twice, opened=D(2026, 10, 12), closed=None, method="cash", liable=occupied[p2_twice][1:2], pay="full")
     accounts.append(dup)
     closed_accounts = []
     for u in rng.sample(occ_uprns, 15):
         an += 1
-        closed_accounts.append(dict(ref=f"CT-{an:06d}", uprn=u, opened=date(2015, 4, 1), closed=START + timedelta(days=rng.randint(0, 20)),
+        closed_accounts.append(dict(ref=f"CT-{an:06d}", uprn=u, opened=D(2015, 4, 1), closed=START + timedelta(days=rng.randint(0, 20)),
                                     method="direct_debit", liable=[], pay="none"))
     acct_header = ["account_ref", "uprn", "opened_on", "closed_on", "status", "payment_method", "updated_at"]
-    W.csv(landed("revenues", "council_tax", "ct_account", START, "ct_account_2026-10-01.csv"), acct_header,
-          [[a["ref"], a["uprn"], a["opened"].isoformat(), "", "open", a["method"], "2026-10-01T06:00:00"]
-           for a in accounts if a is not dup] + [[a["ref"], a["uprn"], a["opened"].isoformat(), "", "open", a["method"], "2026-10-01T06:00:00"]
+    W.csv(landed("revenues", "council_tax", "ct_account", START, f"ct_account_{S('2026-10-01')}.csv"), acct_header,
+          [[a["ref"], a["uprn"], a["opened"].isoformat(), "", "open", a["method"], f"{S('2026-10-01T06:00:00')}"]
+           for a in accounts if a is not dup] + [[a["ref"], a["uprn"], a["opened"].isoformat(), "", "open", a["method"], f"{S('2026-10-01T06:00:00')}"]
                                                  for a in closed_accounts])
     W.csv(landed("revenues", "council_tax", "ct_account", dup["opened"], f"ct_account_{dup['opened']}.csv"), acct_header,
           [[dup["ref"], dup["uprn"], dup["opened"].isoformat(), "", "open", dup["method"], at(dup["opened"], 11).isoformat()]])
     for d, grp in by_day(closed_accounts, lambda a: a["closed"]):
         W.csv(landed("revenues", "council_tax", "ct_account", d, f"ct_account_{d}_closed.csv"), acct_header,
               [[a["ref"], a["uprn"], a["opened"].isoformat(), a["closed"].isoformat(), "closed", a["method"], at(d, 17).isoformat()] for a in grp])
-    W.csv(landed("revenues", "council_tax", "ct_liable_person", START, "ct_liable_person_2026-10-01.csv"),
+    W.csv(landed("revenues", "council_tax", "ct_liable_person", START, f"ct_liable_person_{S('2026-10-01')}.csv"),
           ["account_ref", "person_seq", "first_name", "last_name", "date_of_birth", "liable_from", "liable_to"],
           [[a["ref"], k + 1, p["first"], p["last"], p["dob"].isoformat(), a["opened"].isoformat(), ""] for a in accounts for k, p in enumerate(a["liable"])])
     discounts, dn = {}, 0
@@ -282,14 +304,14 @@ def generate(scale: str, out: str, seed: int) -> dict:
             dn += 1
             discounts[a["ref"]] = [("disabled_band_reduction", 11.11)]
             disc_rows.append([f"DSC-{dn:06d}", a["ref"], "disabled_band_reduction", "11.11", "2023-04-01", ""])
-    W.csv(landed("revenues", "council_tax", "ct_discount", START, "ct_discount_2026-10-01.csv"),
+    W.csv(landed("revenues", "council_tax", "ct_discount", START, f"ct_discount_{S('2026-10-01')}.csv"),
           ["discount_id", "account_ref", "discount_type", "percent", "valid_from", "valid_to"], disc_rows)
     student = occupied[mp_student][1]
     acc_by_uprn = {a["uprn"]: a for a in accounts if a is not dup}
-    dis_rows = [["DIS-000001", acc_by_uprn[mp_student]["ref"], student["elector_id"], "full_time_student", "STU-CERT-4471", "2026-09-20", "2027-06-30"]]
+    dis_rows = [["DIS-000001", acc_by_uprn[mp_student]["ref"], student["elector_id"], "full_time_student", "STU-CERT-4471", f"{S('2026-09-20')}", f"{S('2027-06-30')}"]]
     for i, u in enumerate([u for u in occ_uprns if len(occupied[u]) >= 3][:5]):
         dis_rows.append([f"DIS-{i + 2:06d}", acc_by_uprn[u]["ref"], occupied[u][2]["elector_id"], "carer", f"CARER-{i + 1:04d}", "2025-01-01", ""])
-    W.csv(landed("revenues", "council_tax", "ct_disregard", START, "ct_disregard_2026-10-01.csv"),
+    W.csv(landed("revenues", "council_tax", "ct_disregard", START, f"ct_disregard_{S('2026-10-01')}.csv"),
           ["disregard_id", "account_ref", "elector_id", "reason", "evidence_ref", "valid_from", "valid_to"], dis_rows)
 
     # valuation list: full list, then band changes effective 1 November
@@ -303,26 +325,26 @@ def generate(scale: str, out: str, seed: int) -> dict:
     def fw_file(rel, lines):
         W.text(rel, "\n".join([f"{'HD' + 'LAKECOUNCIL VALUATION LIST':<60}"] + lines + [f"{'TR' + str(len(lines)).zfill(8):<60}"]) + "\n")
 
-    fw_file(landed("revenues", "valuation_list", "valuation_band", START, "valuation_2026-10.txt"),
-            [fw(p["uprn"], p["band"], date(1993, 4, 1), "compiled_list", f"VL-{i + 1:07d}") for i, p in enumerate(props)])
-    fw_file(landed("revenues", "valuation_list", "valuation_band", date(2026, 11, 1), "valuation_2026-11.txt"),
-            [fw(u, b, date(2026, 11, 1), "band_review", f"VC-{i + 1:07d}") for i, (u, b) in enumerate(sorted(changes.items()))])
+    fw_file(landed("revenues", "valuation_list", "valuation_band", START, f"valuation_{S('2026-10')}.txt"),
+            [fw(p["uprn"], p["band"], D(1993, 4, 1), "compiled_list", f"VL-{i + 1:07d}") for i, p in enumerate(props)])
+    fw_file(landed("revenues", "valuation_list", "valuation_band", D(2026, 11, 1), f"valuation_{S('2026-11')}.txt"),
+            [fw(u, b, D(2026, 11, 1), "band_review", f"VC-{i + 1:07d}") for i, (u, b) in enumerate(sorted(changes.items()))])
 
     def band_at(u, m):
-        return changes[u] if (u in changes and m >= date(2026, 11, 1)) else pmap[u]["band"]
+        return changes[u] if (u in changes and m >= D(2026, 11, 1)) else pmap[u]["band"]
 
     # benefits: council tax support
     claims, cn = [], 0
     for a in accounts:
         if rng.random() < 0.08:
             cn += 1
-            recv = date(2026, 8, rng.randint(1, 28)) if rng.random() < 0.7 else rng.choice(days)
-            decided = recv + timedelta(days=rng.randint(5, 25)) if recv < date(2026, 9, 1) else None
+            recv = D(2026, 8, rng.randint(1, 28)) if rng.random() < 0.7 else rng.choice(days)
+            decided = recv + timedelta(days=rng.randint(5, 25)) if recv < D(2026, 9, 1) else None
             decision = (rng.choice(["awarded", "awarded", "awarded", "refused"]) if decided else "pending")
             claims.append(dict(id=f"CTS-{cn:05d}", acct=a["ref"], res=a["liable"][0]["resident_id"] if a["liable"] else "", recv=recv,
                                decided=decided, decision=decision, award=round(rng.uniform(4, 25), 2) if decision == "awarded" else 0.0))
     support = {c["acct"]: c["award"] for c in claims if c["decision"] == "awarded"}
-    W.csv(landed("revenues", "benefits", "support_claim", START, "support_claim_2026-10-01.csv"),
+    W.csv(landed("revenues", "benefits", "support_claim", START, f"support_claim_{S('2026-10-01')}.csv"),
           ["claim_id", "account_ref", "resident_id", "received_on", "decided_on", "decision", "weekly_award"],
           [[c["id"], c["acct"], c["res"], c["recv"].isoformat(), c["decided"].isoformat() if c["decided"] else "", c["decision"],
             money(c["award"]) if c["award"] else ""] for c in claims])
@@ -336,7 +358,7 @@ def generate(scale: str, out: str, seed: int) -> dict:
     # bills and payments
     bills, payments, bn, payn = [], [], 0, 0
     for a in accounts:
-        for m in (date(2026, 10, 1), date(2026, 11, 1)):
+        for m in (D(2026, 10, 1), D(2026, 11, 1)):
             if a["opened"] > m:   # the duplicate account opened mid-October: billed from November
                 continue
             band = band_at(a["uprn"], m)
@@ -364,14 +386,14 @@ def generate(scale: str, out: str, seed: int) -> dict:
 
     # ------------------------------------------------------------ housing: tenancies, rent
     ten_header = ["tenancy_ref", "uprn", "resident_id", "start_date", "end_date", "status", "weekly_rent", "updated_at"]
-    W.csv(landed("housing", "housing_management", "tenancy", START, "tenancy_2026-10-01.csv"), ten_header,
-          [[t["ref"], t["uprn"], t["resident"], (t["start"] if t["start"] < START else date(2019, 6, 1)).isoformat(), "", "active", money(t["rent"]),
-            "2026-10-01T06:00:00"] for t in tenancies if t["start"] < START] +
-          [[t["ref"], t["uprn"], t["resident"], "2016-03-01", "", "active", money(t["rent"]), "2026-10-01T06:00:00"] for t in relet])
-    W.csv(landed("housing", "housing_management", "tenancy", date(2026, 10, 14), "tenancy_2026-10-14.csv"), ten_header,
-          [[t["ref"], t["uprn"], t["resident"], "2016-03-01", t["end"].isoformat(), "ended", money(t["rent"]), "2026-10-14T16:00:00"] for t in relet])
-    W.csv(landed("housing", "housing_management", "tenancy", date(2026, 10, 19), "tenancy_2026-10-19.csv"), ten_header,
-          [[t["ref"], t["uprn"], t["resident"], t["start"].isoformat(), "", "active", money(t["rent"]), "2026-10-19T09:00:00"]
+    W.csv(landed("housing", "housing_management", "tenancy", START, f"tenancy_{S('2026-10-01')}.csv"), ten_header,
+          [[t["ref"], t["uprn"], t["resident"], (t["start"] if t["start"] < START else D(2019, 6, 1)).isoformat(), "", "active", money(t["rent"]),
+            f"{S('2026-10-01T06:00:00')}"] for t in tenancies if t["start"] < START] +
+          [[t["ref"], t["uprn"], t["resident"], f"{S('2016-03-01')}", "", "active", money(t["rent"]), f"{S('2026-10-01T06:00:00')}"] for t in relet])
+    W.csv(landed("housing", "housing_management", "tenancy", D(2026, 10, 14), f"tenancy_{S('2026-10-14')}.csv"), ten_header,
+          [[t["ref"], t["uprn"], t["resident"], f"{S('2016-03-01')}", t["end"].isoformat(), "ended", money(t["rent"]), f"{S('2026-10-14T16:00:00')}"] for t in relet])
+    W.csv(landed("housing", "housing_management", "tenancy", D(2026, 10, 19), f"tenancy_{S('2026-10-19')}.csv"), ten_header,
+          [[t["ref"], t["uprn"], t["resident"], t["start"].isoformat(), "", "active", money(t["rent"]), f"{S('2026-10-19T09:00:00')}"]
            for t in tenancies if t["start"] >= START])
     charges, rpays, chn, rpn = [], [], 0, 0
     for t in all_tenancies:
@@ -441,9 +463,9 @@ def generate(scale: str, out: str, seed: int) -> dict:
             j["status"] = "cancelled"
     for u in damp_homes:                                     # open damp and mould cases
         job(u, "damp_mould", "urgent", at(rng.choice(days[:40]), 10), None, status="open")
-    p4 = job(normal_homes[0], "plumbing", "emergency", at(date(2026, 11, 3), 9), 30.0)   # planted 4: emergency done in 30 h
-    p5 = job(normal_homes[1], "electrical", "routine", at(date(2026, 10, 6), 11), 200.0)  # planted 5: complete, no contractor completion
-    mp_pause = job(normal_homes[2], "heating", "emergency", at(date(2026, 10, 20), 8), 18.0, pause=20.0, reason="tenant_appointment")
+    p4 = job(normal_homes[0], "plumbing", "emergency", at(D(2026, 11, 3), 9), 30.0)   # planted 4: emergency done in 30 h
+    p5 = job(normal_homes[1], "electrical", "routine", at(D(2026, 10, 6), 11), 200.0)  # planted 5: complete, no contractor completion
+    mp_pause = job(normal_homes[2], "heating", "emergency", at(D(2026, 10, 20), 8), 18.0, pause=20.0, reason="tenant_appointment")
     next(j for j in jobs if j["status"] == "complete" and j["cat"] == "heating")["contractor"] = "INT"
     job_header = ["job_ref", "uprn", "tenancy_ref", "category", "priority", "target_hours", "reported_at", "contractor_code", "status", "paused_hours",
                   "pause_reason", "completed_at", "updated_at"]
@@ -507,7 +529,7 @@ def generate(scale: str, out: str, seed: int) -> dict:
     for d in days:
         recs = []
         for u in active_homes:
-            humid = u in damp_homes or (u == planted_humid and d >= date(2026, 11, 1))
+            humid = u in damp_homes or (u == planted_humid and d >= D(2026, 11, 1))
             for h in range(0, 24, 4):
                 recs.append({"reading_id": f"SR-{u[-6:]}-{d:%Y%m%d}{h:02d}", "sensor_id": f"SEN-{u[-6:]}", "uprn": u, "read_at": iso(at(d, h)),
                              "humidity_pct": round(rng.uniform(72, 82) if humid else rng.uniform(45, 65), 1),
@@ -520,7 +542,7 @@ def generate(scale: str, out: str, seed: int) -> dict:
         person = rng.choice(people)
         rid = f"REF-{i + 1:05d}"
         outcome = "assessment" if i < cfg["packages"] + cfg["packages"] // 4 else rng.choice(["signposted", "no_further_action"])
-        referred = date(2026, rng.randint(4, 9), rng.randint(1, 28)) if i < cfg["packages"] else rng.choice(days)
+        referred = D(2026, rng.randint(4, 9), rng.randint(1, 28)) if i < cfg["packages"] else rng.choice(days)
         referrals.append([rid, f"CP-{i + 1:05d}", person["resident_id"] if rng.random() < 0.7 else "", referred.isoformat(),
                           rng.choice(["gp", "hospital", "family", "self"]), rng.choice(["fall at home", "memory loss", "discharge from hospital",
                                                                                           "carer breakdown"]), outcome])
@@ -536,17 +558,17 @@ def generate(scale: str, out: str, seed: int) -> dict:
                     packages.append(dict(ref=f"PKG-{len(packages) + 1:04d}", person=f"CP-{i + 1:05d}", prov=prov, start=assessed + timedelta(days=7),
                                          end=None, hours=float(rng.choice([5, 7.5, 10, 12.5, 15])), rate=PROVIDERS[prov][1]))
     ended_hl = next(p for p in packages if p["prov"] == "HL" and p["start"] < START)
-    ended_hl["end"] = date(2026, 10, 31)                     # planted 6: Homeline invoices after this
+    ended_hl["end"] = D(2026, 10, 31)                     # planted 6: Homeline invoices after this
     for p in [p for p in packages if p["prov"] == "CW" and p["start"] < START][:2]:
-        p["end"] = date(2026, 10, 16)
-    W.csv(landed("care", "adult_social_care", "care_referral", START, "care_referral_2026-10-01.csv"),
+        p["end"] = D(2026, 10, 16)
+    W.csv(landed("care", "adult_social_care", "care_referral", START, f"care_referral_{S('2026-10-01')}.csv"),
           ["referral_id", "person_id", "resident_id", "referred_on", "source", "reason", "outcome"], referrals)
-    W.csv(landed("care", "adult_social_care", "assessment", START, "assessment_2026-10-01.csv"),
+    W.csv(landed("care", "adult_social_care", "assessment", START, f"assessment_{S('2026-10-01')}.csv"),
           ["assessment_id", "referral_id", "person_id", "assessed_on", "needs_summary", "eligible", "social_worker"], assessments)
     pk_header = ["package_ref", "person_id", "provider_code", "start_date", "end_date", "weekly_hours", "hourly_rate", "status", "case_note", "updated_at"]
-    W.csv(landed("care", "adult_social_care", "care_package", START, "care_package_2026-10-01.csv"), pk_header,
+    W.csv(landed("care", "adult_social_care", "care_package", START, f"care_package_{S('2026-10-01')}.csv"), pk_header,
           [[p["ref"], p["person"], p["prov"], p["start"].isoformat(), "", money(p["hours"]), money(p["rate"]), "active",
-            "Package reviewed; no change.", "2026-10-01T06:00:00"] for p in packages])
+            "Package reviewed; no change.", f"{S('2026-10-01T06:00:00')}"] for p in packages])
     for d, grp in by_day([p for p in packages if p["end"]], lambda p: p["end"]):
         W.csv(landed("care", "adult_social_care", "care_package", d, f"care_package_{d}.csv"), pk_header,
               [[p["ref"], p["person"], p["prov"], p["start"].isoformat(), p["end"].isoformat(), money(p["hours"]), money(p["rate"]), "ended",
@@ -559,23 +581,24 @@ def generate(scale: str, out: str, seed: int) -> dict:
                 continue
             inv = per + (0.5 if rng.random() < 0.03 else 0)
             visits.append(dict(pkg=p, day=d, deliv=per, inv=inv))
-    visits.append(dict(pkg=ended_hl, day=date(2026, 11, 9), deliv=2.0, inv=2.0, planted=True))
+    visits.append(dict(pkg=ended_hl, day=D(2026, 11, 9), deliv=2.0, inv=2.0, planted=True))
     vn = 0
-    for m, land in ((10, date(2026, 11, 5)), (11, END)):
-        cw = [v for v in visits if v["day"].month == m and v["pkg"]["prov"] == "CW"]
-        hl = [v for v in visits if v["day"].month == m and v["pkg"]["prov"] == "HL"]
+    for ms, land in ((D(2026, 10, 1), D(2026, 11, 5)), (D(2026, 11, 1), END)):
+        m = ms.month
+        cw = [v for v in visits if (v["day"].year, v["day"].month) == (ms.year, m) and v["pkg"]["prov"] == "CW"]
+        hl = [v for v in visits if (v["day"].year, v["day"].month) == (ms.year, m) and v["pkg"]["prov"] == "HL"]
         rows_cw, rows_hl = [], []
         for v in cw:
             vn += 1
             v["line"] = f"CWV-{vn:06d}"
-            rows_cw.append([v["line"], v["pkg"]["ref"], v["day"].isoformat(), money(v["deliv"]), money(v["inv"]), f"CW-INV-2026{m:02d}"])
+            rows_cw.append([v["line"], v["pkg"]["ref"], v["day"].isoformat(), money(v["deliv"]), money(v["inv"]), f"CW-INV-{ms:%Y%m}"])
         for v in hl:
             vn += 1
             v["line"] = f"HLS-{vn:06d}"
-            rows_hl.append([v["line"], v["pkg"]["ref"], v["day"].isoformat(), int(round(v["deliv"] * 60)), int(round(v["inv"] * 60)), f"HL{m:02d}26"])
-        W.csv(landed("care", "care_providers", "carewell_visit", land, f"carewell_2026-{m:02d}.csv"),
+            rows_hl.append([v["line"], v["pkg"]["ref"], v["day"].isoformat(), int(round(v["deliv"] * 60)), int(round(v["inv"] * 60)), f"HL{m:02d}{ms:%y}"])
+        W.csv(landed("care", "care_providers", "carewell_visit", land, f"carewell_{ms:%Y-%m}.csv"),
               ["visit_id", "package_ref", "visit_date", "hours_delivered", "hours_invoiced", "invoice_ref"], rows_cw)
-        W.csv(landed("care", "care_providers", "homeline_shift", land, f"homeline_2026-{m:02d}.csv"),
+        W.csv(landed("care", "care_providers", "homeline_shift", land, f"homeline_{ms:%Y-%m}.csv"),
               ["ShiftRef", "PackageID", "ShiftDate", "MinutesWorked", "MinutesBilled", "InvoiceNo"], rows_hl)
 
     # ------------------------------------------------------------ residents: contacts, requests, complaints, web forms
@@ -622,7 +645,7 @@ def generate(scale: str, out: str, seed: int) -> dict:
                 resp = None
         complaints.append([f"CMP-{i + 1:05d}", rng.choice(people)["resident_id"], rng.choice(services), 1, recv.isoformat(), due.isoformat(),
                            resp.isoformat() if resp else "", str(rng.random() < 0.4).lower()])
-    W.csv(landed("residents", "contact_crm", "complaint", END, "complaint_2026-11-30.csv"),
+    W.csv(landed("residents", "contact_crm", "complaint", END, f"complaint_{END}.csv"),
           ["complaint_id", "resident_id", "service", "stage", "received_on", "due_on", "responded_on", "upheld"], complaints)
     forms = []
     for i in range(cfg["forms"]):
@@ -730,7 +753,7 @@ def generate(scale: str, out: str, seed: int) -> dict:
                                                          keys={"job_ref": p5["ref"]}, rule="gold_fact_repair_job: has_contractor_completion = false",
                                                          action="flag", count=1),
         "6_care_invoiced_after_package_ended": dict(what="Homeline invoices a shift for a package that ended on 31 October.",
-                                                    keys={"package_ref": ended_hl["ref"], "visit_date": "2026-11-09"},
+                                                    keys={"package_ref": ended_hl["ref"], "visit_date": f"{S('2026-11-09')}"},
                                                     rule="gold_care_invoice_check: reason = 'package_ended'", action="flag", count=1),
         "7_address_matches_no_property": dict(what="A free-text address on a web form that matches no property.", keys={"submission_id": p7["submission_id"]},
                                               rule="gold_address_match: reason = 'no_matching_property'", action="flag", count=1),
@@ -749,7 +772,7 @@ def generate(scale: str, out: str, seed: int) -> dict:
     patterns = {
         "full_reload": "address_register property, street and ward: a full copy every Monday",
         "incremental": "ct_bill, ct_payment, repair_job: new and changed rows by date",
-        "change_history": f"valuation band changes effective 2026-11-01 ({len(changes)} properties); {len(leavers)} electors removed from the register",
+        "change_history": f"valuation band changes effective {S('2026-11-01')} ({len(changes)} properties); {len(leavers)} electors removed from the register",
         "matching_without_a_shared_key": "gold_resident_match: residents to electors and council tax liable people by name and date of birth",
         "matching_on_reference_data": "gold_address_match: free-text addresses tied to a property reference",
         "many_layouts_one_meaning": "Ashby (CSV) and BrightFix (JSON) repair updates; CareWell (hours) and Homeline (minutes) care returns",
@@ -811,6 +834,7 @@ def generate(scale: str, out: str, seed: int) -> dict:
     expected["metrics"].update(more[3])
     expected["metrics"]["_supporting"].update(more[4])
     expected["borough"] = add_borough(W, landed, START, END, props, occupied, sp)
+    _write_dim_date_seed(out)
     manifest = {"blueprint": "LakeCouncil", "scale": scale, "seed": seed, "window": [START.isoformat(), END.isoformat()], "days": len(days),
                 "planted": planted, "must_pass": must_pass, "patterns": patterns, "expected": expected, "files": len(W.files)}
     with open(os.path.join(out, "manifest.json"), "w", encoding="utf-8", newline="\n") as fh:
@@ -836,9 +860,11 @@ def main() -> None:
     ap.add_argument("--scale", choices=list(SCALES), default="demo")
     ap.add_argument("--out", default="data")
     ap.add_argument("--seed", type=int, default=20261207)
+    ap.add_argument("--end", default=None, help="last day of data: YYYY-MM-DD or today; default 2026-11-30")
     a = ap.parse_args()
+    end = None if not a.end else (date.today() if a.end == "today" else date.fromisoformat(a.end))
     os.makedirs(a.out, exist_ok=True)
-    m = generate(a.scale, a.out, a.seed)
+    m = generate(a.scale, a.out, a.seed, end)
     print(f"wrote {m['files']} files to {a.out} ({a.scale}, {m['days']} days); planted problems: {len(m['planted'])}")
 
 

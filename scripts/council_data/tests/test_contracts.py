@@ -165,8 +165,11 @@ def test_landed_columns_are_the_contract_fields(landing):
 def test_every_system_with_sources_lands_data(landing):
     for p in CONTRACTS.rglob("_system.yaml"):
         reg = yaml.safe_load(p.read_text(encoding="utf-8"))
-        has_bronze = any(e["layer"] == "bronze" for e in reg["contracts"])
-        assert has_bronze == os.path.isdir(os.path.join(landing, "landing", reg["domain"], reg["system"])), p
+        # A system lands files when one of its contracts reads them: every bronze, plus the date
+        # dimension's header-only seed (Gold, filled by Core's calendar generator).
+        reads_landing = any(e["layer"] == "bronze" for e in reg["contracts"]) or any(
+            "type: landing" in c.read_text(encoding="utf-8") for c in p.parent.rglob("contracts/*/*.yaml"))
+        assert reads_landing == os.path.isdir(os.path.join(landing, "landing", reg["domain"], reg["system"])), p
 
 
 def test_the_manifest_gives_a_figure_for_every_agreed_metric(landing):
