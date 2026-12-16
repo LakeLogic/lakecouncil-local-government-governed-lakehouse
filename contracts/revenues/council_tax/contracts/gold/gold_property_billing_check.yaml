@@ -74,3 +74,11 @@ downstream:
   name: sm_lakecouncil_services
   platform: powerbi
   description: Council services model, DirectQuery on the Fabric Lakehouse SQL endpoint.
+  managed: true
+  columns_used: [uprn, occupied, open_accounts, billing_status]
+  consumers:
+    - type: report
+      name: rpt_lakecouncil_services
+      platform: powerbi
+      description: Council services report, with pages for services, homes and wards, exceptions and the council tax reconciliation.
+      managed: true
