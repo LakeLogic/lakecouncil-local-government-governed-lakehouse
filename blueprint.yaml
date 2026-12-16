@@ -14,3 +14,9 @@ refresh:
   landing: landing                         # under {out}: <domain>/<system>/ for each system
   contracts: contracts                     # <domain>/<system>/_system.yaml
   environment: dev
+  # The first refresh of a demo with no history fills this in once, oldest day first, so trends have a past:
+  # the housing domain every third day for the last 45 days (the housing assurance backlog improves over time).
+  history:
+    days: 45
+    every: 3
+    only: [housing]

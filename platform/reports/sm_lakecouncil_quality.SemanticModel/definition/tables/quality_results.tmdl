@@ -1,0 +1,244 @@
+/// One row per rule per check, from LakeLogic's quality results API. Names, counts and times only.
+table quality_results
+	lineageTag: c081412a-3e26-53a3-9989-2b3288db110c
+
+	/// Rule checks run.
+	measure 'Checks Run' = COUNTROWS(quality_results)
+		formatString: #,0
+		lineageTag: e2902a40-3103-5e4e-83a8-1e0eefe37b79
+
+	/// Rule checks that passed.
+	measure 'Checks Passed' = CALCULATE(COUNTROWS(quality_results), quality_results[result] = "passed")
+		formatString: #,0
+		lineageTag: 417ae5ad-0441-5647-9939-468eaea28c54
+
+	/// Rule checks that failed.
+	measure 'Checks Failed' = CALCULATE(COUNTROWS(quality_results), quality_results[result] = "failed")
+		formatString: #,0
+		lineageTag: 64ac5392-38ed-5fc7-9fb6-3e22bf163544
+
+	/// Passed out of passed and failed. A check that was not evaluated counts as neither: unmeasured is not a pass.
+	measure 'Pass Rate' = DIVIDE([Checks Passed], [Checks Passed] + [Checks Failed])
+		formatString: 0.0%
+		lineageTag: 7105a43a-d01a-5672-90a5-c90e5879924e
+
+	/// The latest day with a check.
+	measure 'Latest Check Date' = MAX(quality_results[check_date])
+		formatString: d mmm yyyy
+		lineageTag: 5e1e5ca5-d1c2-5c3a-a9fb-5c120b4fbf96
+
+	/// Rows or records the failing checks counted.
+	measure 'Issues Found' = CALCULATE(SUM(quality_results[measured]), quality_results[result] = "failed")
+		formatString: #,0
+		lineageTag: 25351057-d45d-5f92-9ba3-3962ba7ca258
+
+	/// Rows or records the failing checks counted on the latest day.
+	measure 'Issues On Latest Day' = VAR d = CALCULATE(MAX(quality_results[check_date]), ALL(quality_results)) RETURN CALCULATE(SUM(quality_results[measured]), quality_results[result] = "failed", quality_results[check_date] = d)
+		formatString: #,0
+		lineageTag: d1d68c43-0a84-57de-a7f6-255568db2074
+
+	/// Rule checks that failed on the latest day.
+	measure 'Checks Failing On Latest Day' = VAR d = CALCULATE(MAX(quality_results[check_date]), ALL(quality_results)) RETURN CALCULATE(COUNTROWS(quality_results), quality_results[result] = "failed", quality_results[check_date] = d)
+		formatString: #,0
+		lineageTag: 451f1b80-4352-5f3f-9dd7-cf5d6d141469
+
+	/// Council homes with no stock condition survey in the last five years.
+	measure 'Homes Without Current Survey' = CALCULATE(SUM(quality_results[measured]), quality_results[rule] = "no_current_survey")
+		formatString: #,0
+		lineageTag: ae15c915-ebf9-56ac-a809-4f02e87e295b
+
+	/// Fire safety remedial actions still open after their due date.
+	measure 'Overdue Fire Actions' = CALCULATE(SUM(quality_results[measured]), quality_results[rule] = "overdue_actions")
+		formatString: #,0
+		lineageTag: daa609cd-55db-5f0d-ab31-fa7f27d369b4
+
+	/// Fire safety actions closed with no completion evidence.
+	measure 'Actions Closed Without Evidence' = CALCULATE(SUM(quality_results[measured]), quality_results[rule] = "closed_without_evidence")
+		formatString: #,0
+		lineageTag: 803377e9-cc44-50c8-aeab-02b472892461
+
+	/// Open high risk fire safety actions with no one responsible.
+	measure 'High Risk Actions Without Owner' = CALCULATE(SUM(quality_results[measured]), quality_results[rule] = "high_risk_without_owner")
+		formatString: #,0
+		lineageTag: e05fd09c-1f80-5080-9a7c-5efec4311600
+
+	/// On the latest day.
+	measure 'Homes Without Current Survey Today' = VAR d = CALCULATE(MAX(quality_results[check_date]), ALL(quality_results)) RETURN CALCULATE(SUM(quality_results[measured]), quality_results[rule] = "no_current_survey", quality_results[check_date] = d)
+		formatString: #,0
+		lineageTag: d84de479-81bf-59b2-b4c6-b8bd569f4594
+
+	/// On the latest day.
+	measure 'Overdue Fire Actions Today' = VAR d = CALCULATE(MAX(quality_results[check_date]), ALL(quality_results)) RETURN CALCULATE(SUM(quality_results[measured]), quality_results[rule] = "overdue_actions", quality_results[check_date] = d)
+		formatString: #,0
+		lineageTag: fe7f2168-db3d-5fd2-8009-3774a48fc441
+
+	/// On the latest day.
+	measure 'Actions Closed Without Evidence Today' = VAR d = CALCULATE(MAX(quality_results[check_date]), ALL(quality_results)) RETURN CALCULATE(SUM(quality_results[measured]), quality_results[rule] = "closed_without_evidence", quality_results[check_date] = d)
+		formatString: #,0
+		lineageTag: 4b76d9b9-7cb7-5e5b-b325-dcc7cabcd731
+
+	/// On the latest day.
+	measure 'High Risk Actions Without Owner Today' = VAR d = CALCULATE(MAX(quality_results[check_date]), ALL(quality_results)) RETURN CALCULATE(SUM(quality_results[measured]), quality_results[rule] = "high_risk_without_owner", quality_results[check_date] = d)
+		formatString: #,0
+		lineageTag: bf34fe70-bc56-5061-90e7-f314b7f42a8b
+
+	/// One check: a pipeline run or a scheduled rule check.
+	column check_id
+		dataType: string
+		sourceColumn: check_id
+		summarizeBy: none
+		lineageTag: 4d805550-8f57-5a77-ab30-cbfd6aec2dec
+		isHidden
+
+	/// When the check ran (UTC).
+	column checked_at
+		dataType: dateTime
+		sourceColumn: checked_at
+		summarizeBy: none
+		lineageTag: 4e08d68b-be89-54ee-878a-170d9fe79377
+		formatString: General Date
+		isHidden
+
+	/// The day the check ran.
+	column check_date
+		dataType: dateTime
+		sourceColumn: check_date
+		summarizeBy: none
+		lineageTag: 8e2970ad-82b3-5861-a860-1a923fe05b02
+		formatString: d mmm yyyy
+
+	/// pipeline (a run) or check (a scheduled rule check).
+	column origin
+		dataType: string
+		sourceColumn: origin
+		summarizeBy: none
+		lineageTag: 847c09b1-5a27-5a68-88e3-4d2798ca3288
+
+	/// Environment the check ran in.
+	column environment
+		dataType: string
+		sourceColumn: environment
+		summarizeBy: none
+		lineageTag: 6d8d394f-c157-5ac2-9f02-79d996b2a798
+
+	/// Business domain of the dataset.
+	column domain
+		dataType: string
+		sourceColumn: domain
+		summarizeBy: none
+		lineageTag: 451481f4-5934-5304-a9a2-25f42f88a99a
+
+	/// Source system of the dataset.
+	column system
+		dataType: string
+		sourceColumn: system
+		summarizeBy: none
+		lineageTag: ca057273-10ed-5bdf-b93d-adabf6ce2f32
+
+	/// bronze, silver or gold.
+	column layer
+		dataType: string
+		sourceColumn: layer
+		summarizeBy: none
+		lineageTag: 065ef14d-e843-5e7a-a9e2-f3fa52729dc5
+
+	/// The table checked.
+	column dataset
+		dataType: string
+		sourceColumn: dataset
+		summarizeBy: none
+		lineageTag: 98166667-5413-56ea-8ca3-d6f33eacac46
+
+	/// The dataset's title.
+	column title
+		dataType: string
+		sourceColumn: title
+		summarizeBy: none
+		lineageTag: 24c136a7-0f7c-52bb-a958-a7f6190ec5ef
+
+	/// Who answers for the dataset.
+	column owner
+		dataType: string
+		sourceColumn: owner
+		summarizeBy: none
+		lineageTag: 6356e045-da83-5d53-b7bd-3b4e202376dd
+
+	/// The rule checked.
+	column rule
+		dataType: string
+		sourceColumn: rule
+		summarizeBy: none
+		lineageTag: edf3fbfa-97d5-5264-ad6a-85d975de7912
+
+	/// row (each row checked) or dataset (the table as a whole).
+	column rule_type
+		dataType: string
+		sourceColumn: rule_type
+		summarizeBy: none
+		lineageTag: f4146ea4-d7e1-5a7b-8f29-73c7e0be8bf8
+
+	/// Quality dimension: completeness, validity, consistency, accuracy, uniqueness.
+	column dimension
+		dataType: string
+		sourceColumn: dimension
+		summarizeBy: none
+		lineageTag: 172d14c0-2214-5ff7-acf7-451ec1815d26
+
+	/// The rule's severity today.
+	column severity
+		dataType: string
+		sourceColumn: severity
+		summarizeBy: none
+		lineageTag: d79de628-ea9a-58de-8c73-ede0b0346a99
+
+	/// passed, failed or not_evaluated.
+	column result
+		dataType: string
+		sourceColumn: result
+		summarizeBy: none
+		lineageTag: b470ff00-fc06-5f34-812f-d845ce9edc8a
+
+	/// Rows that failed a row rule.
+	column failed_rows
+		dataType: int64
+		sourceColumn: failed_rows
+		summarizeBy: none
+		lineageTag: 939fa09c-7032-51f6-bbb7-85dbb0f091ce
+
+	/// Rows a row rule checked.
+	column rows_evaluated
+		dataType: int64
+		sourceColumn: rows_evaluated
+		summarizeBy: none
+		lineageTag: b7507622-b426-505e-8314-8edb649d295a
+
+	/// The number the check counted: failing rows, or a dataset rule's figure (for example overdue actions).
+	column measured
+		dataType: double
+		sourceColumn: measured
+		summarizeBy: none
+		lineageTag: aced523b-077f-5f1f-bda5-5901569a558c
+
+	partition quality_results = m
+		mode: import
+		source =
+			let
+				Today = Date.From(DateTime.LocalNow()),
+				Days = List.Dates(Date.AddDays(Today, -(DaysBack - 1)), DaysBack, #duration(1, 0, 0, 0)),
+				ReadDay = (d as date) as table =>
+					let
+						Day = Date.ToText(d, "yyyy-MM-dd"),
+						Csv = Web.Contents(LakeLogicUrl, [
+							RelativePath = "api/v1/operations/quality-results",
+							Query = [since = Day, until = Day, format = "csv"],
+							Headers = [#"X-API-Key" = LakeLogicApiKey]]),
+						Rows = Table.PromoteHeaders(Csv.Document(Csv, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true])
+					in
+						Rows,
+				Combined = Table.Combine(List.Transform(Days, ReadDay)),
+				Typed = Table.TransformColumnTypes(Combined, {
+					{"checked_at", type datetimezone}, {"failed_rows", Int64.Type}, {"rows_evaluated", Int64.Type}, {"measured", type number}}, "en-GB"),
+				Utc = Table.TransformColumns(Typed, {{"checked_at", each DateTimeZone.RemoveZone(DateTimeZone.ToUtc(_)), type datetime}}),
+				WithDay = Table.AddColumn(Utc, "check_date", each DateTime.From(DateTime.Date([checked_at])), type datetime)
+			in
+				WithDay

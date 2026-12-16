@@ -1,0 +1,11 @@
+expression LakeLogicUrl = "https://app.lakelogic.io" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 0b9b71ff-3459-5610-9a38-23dd713c7634
+	annotation PBI_ResultType = Text
+
+expression LakeLogicApiKey = "PASTE_A_QUALITY_RESULTS_READ_KEY" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 3f9a605a-7c98-50b1-915d-4a30bf87e417
+	annotation PBI_ResultType = Text
+
+expression DaysBack = 60 meta [IsParameterQuery=true, Type="Number", IsParameterQueryRequired=true]
+	lineageTag: e4fcc0ac-8a31-5f9c-ad89-42562b5abf4f
+	annotation PBI_ResultType = Number

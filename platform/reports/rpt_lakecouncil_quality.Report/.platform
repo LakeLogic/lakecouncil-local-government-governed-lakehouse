@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "rpt_lakecouncil_quality"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d76d37ca-20c5-5c24-881d-a211e8af9159"
+  }
+}
