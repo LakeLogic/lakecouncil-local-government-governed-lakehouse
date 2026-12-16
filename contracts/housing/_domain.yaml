@@ -151,20 +151,6 @@ products:
     kind: table
 
 relationships:
-- from: Repair job
-  verb: has current details in
-  to: Work order detail
-  cardinality: one_to_one
-  x-columns:
-    Repair job: job_ref
-    Work order detail: job_ref
-- from: Tenancy
-  verb: has adjustments in
-  to: Rent adjustment
-  cardinality: one_to_many
-  x-columns:
-    Tenancy: tenancy_ref
-    Rent adjustment: tenancy_ref
 - from: Tenancy
   verb: is charged by
   to: Rent charge
@@ -186,6 +172,27 @@ relationships:
   x-columns:
     Repair contractor: contractor_code
     Repair job: contractor_code
+- from: Repair job
+  verb: has current details in
+  to: Work order detail
+  cardinality: one_to_one
+  x-columns:
+    Repair job: job_ref
+    Work order detail: job_ref
+- from: Tenancy
+  verb: has adjustments in
+  to: Rent adjustment
+  cardinality: one_to_many
+  x-columns:
+    Tenancy: tenancy_ref
+    Rent adjustment: tenancy_ref
+- from: Service standard
+  verb: sets the deadline for
+  to: Repair job
+  cardinality: one_to_many
+  x-columns:
+    Service standard: priority
+    Repair job: priority
 - from: Temporary accommodation placement
   verb: is invoiced by
   to: Nightly accommodation charge
