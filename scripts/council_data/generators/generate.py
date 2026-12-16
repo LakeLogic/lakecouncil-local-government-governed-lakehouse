@@ -27,6 +27,7 @@ from datetime import date, datetime, timedelta
 from xml.sax.saxutils import escape
 
 from .more_services import add_services
+from .housing_assurance import add_housing_assurance
 from .borough import add_borough
 from .pdf import write_text_pdf
 from .window import D, S, set_end
@@ -737,6 +738,7 @@ def generate(scale: str, out: str, seed: int, end: date | None = None) -> dict:
     # ------------------------------------------------------------ education, parking, children's social care, emergency response, person matching
     more = add_services(W, landed, seed, START, END, days, mondays, pmap, people, occupied, streets, leavers, accounts, tenancies, claims, referrals, packages,
                         avoid=[p1_unbilled, p2_twice, p3_spd_two_adults, mp_student, planted_humid])
+    assurance = add_housing_assurance(W, landed, seed, END, sorted({t["uprn"] for t in all_tenancies}), pmap)
 
     # ------------------------------------------------------------ manifest
     planted = {
@@ -786,6 +788,7 @@ def generate(scale: str, out: str, seed: int, end: date | None = None) -> dict:
 
     for into, extra in zip((planted, must_pass, patterns), more[:3]):
         into.update(extra)
+    planted.update(assurance[0])
 
     # expected figures, computed the way the Gold SQL computes them
     paid_by = defaultdict(float)
@@ -833,6 +836,7 @@ def generate(scale: str, out: str, seed: int, end: date | None = None) -> dict:
     }}
     expected["metrics"].update(more[3])
     expected["metrics"]["_supporting"].update(more[4])
+    expected["metrics"]["_supporting"].update(assurance[1])
     expected["borough"] = add_borough(W, landed, START, END, props, occupied, sp)
     _write_dim_date_seed(out)
     manifest = {"blueprint": "LakeCouncil", "scale": scale, "seed": seed, "window": [START.isoformat(), END.isoformat()], "days": len(days),

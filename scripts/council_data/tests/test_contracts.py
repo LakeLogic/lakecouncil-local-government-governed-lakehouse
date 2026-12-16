@@ -183,5 +183,6 @@ def test_every_planted_rule_names_a_rule_or_field_in_its_contract(landing):
     for key, p in planted.items():
         dataset, rule = p["rule"].split(": ", 1)
         doc = by_name[dataset]
-        names = [r["name"] for r in (doc.get("quality") or {}).get("row_rules") or []] + [f["name"] for f in doc["model"]["fields"]]
+        quality = doc.get("quality") or {}
+        names = [r.get("name") for r in (quality.get("row_rules") or []) + (quality.get("dataset_rules") or [])] + [f["name"] for f in doc["model"]["fields"]]
         assert rule.split(" ")[0] in names, (key, rule)
