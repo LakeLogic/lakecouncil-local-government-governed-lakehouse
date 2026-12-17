@@ -1,6 +1,6 @@
 # LakeCouncil: a governed local government lakehouse
 
-**Can the council explain a resident's bill, a contractor's payment and the evidence behind each decision?**
+**Can the council show that every home has current inspection evidence, and who answers for the gaps?**
 
 LakeCouncil is a fictional English council. It shows how services that share no common system can still describe, check and join their data.
 
@@ -11,8 +11,8 @@ LakeCouncil is fictional and all data is synthetic. Nothing here is any real cou
 |  |  |
 | --- | --- |
 | Domains | 18: Residents, Places, Revenues, Housing, Care, Education, Parking, Emergency, Environment, Finance, Asset Management, Corporate Services, Infrastructure, Planning, Public Health, Regulatory Services, Workforce, Reference |
-| Systems | 41, each with a `_system.yaml` registry |
-| Contracts | 205: 76 Bronze, 76 Silver, 53 Gold |
+| Systems | 43, each with a `_system.yaml` registry |
+| Contracts | 213: 79 Bronze, 79 Silver, 55 Gold |
 | Data products | 30, each owned by one domain |
 | Sources | CSV, JSON, XML, a fixed-width valuation list, and PDF documents |
 | Storage | One lakehouse per domain, with quarantine and run log tables |
