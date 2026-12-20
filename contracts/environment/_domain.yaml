@@ -5,6 +5,7 @@ bronze_layer: bronze
 silver_layer: silver
 gold_layer: gold
 retention:
+  source: P6Y
   gold: P6Y
   bronze: P7D
   silver: P90D
