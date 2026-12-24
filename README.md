@@ -23,10 +23,10 @@ LakeCouncil is fictional and all data is synthetic. Nothing here is any real cou
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/lakecouncil_ontology_dark.svg">
-  <img alt="LakeCouncil business ontology: 29 concepts; Property, Ward, Resident, Street and Council tax account have the most links" src="docs/images/lakecouncil_ontology_light.svg" width="760">
+  <img alt="LakeCouncil business ontology: 12 concepts; Tenancy, Property, Resident, Council tax account and Repair job have the most links" src="docs/images/lakecouncil_ontology_light.svg" width="760">
 </picture>
 
-*The main business concepts, the key that joins them and the domain that owns each one. Circle size is how many Silver contracts carry the key. The [business case](docs/business-case.md) defines each one.*
+*The core business concepts, how they relate and the domain that owns each one. Circle size shows how many Silver contracts hold each one. The [business case](docs/business-case.md) defines each one.*
 
 See [Housing controls and test cases](docs/housing-controls.md) before running the extended example.
 

@@ -194,6 +194,21 @@ relationships:
   x-columns:
     Service standard: priority
     Repair job: priority
+- from: Tenancy
+  verb: is inspected in
+  to: Stock condition survey
+  cardinality: many_to_many
+  x-columns:
+    Tenancy: uprn
+    Stock condition survey: uprn
+- from: Tenancy
+  verb: is counted in
+  to: Proven decent homes
+  cardinality: many_to_one
+- from: Stock condition survey
+  verb: gives the evidence for
+  to: Proven decent homes
+  cardinality: many_to_one
 - from: Temporary accommodation placement
   verb: is invoiced by
   to: Nightly accommodation charge
@@ -201,17 +216,29 @@ relationships:
   x-columns:
     Temporary accommodation placement: placement_id
     Nightly accommodation charge: placement_id
+- from: Household
+  verb: is made up of
+  to: Household member
+  cardinality: one_to_many
+  x-columns:
+    Household: household_id
+    Household member: household_id
+- from: Household
+  verb: stays in
+  to: Temporary accommodation placement
+  cardinality: one_to_many
+  x-columns:
+    Household: household_id
+    Temporary accommodation placement: household_id
+- from: Repair job
+  verb: is updated by
+  to: Contractor update
+  cardinality: one_to_many
+  x-columns:
+    Repair job: job_ref
+    Contractor update: job_ref
 
 concepts:
-  Work order detail:
-    definition: The delivery route and latest known visit and safety milestones for a repair.
-    identifier: job_ref
-  Rent adjustment:
-    definition: A signed ledger entry for a tenancy including opening balances.
-    identifier: entry_id
-  Service standard:
-    definition: A versioned target and deadline milestone for a repair priority.
-    identifier: standard_id
   Tenancy:
     definition: An agreement to rent a council home.
     identifier: tenancy_ref
@@ -229,6 +256,15 @@ concepts:
     identifier: contractor_code
     also_called:
     - Contractor
+  Work order detail:
+    definition: The delivery route and latest known visit and safety milestones for a repair.
+    identifier: job_ref
+  Rent adjustment:
+    definition: A signed ledger entry for a tenancy including opening balances.
+    identifier: entry_id
+  Service standard:
+    definition: A versioned target and deadline milestone for a repair priority.
+    identifier: standard_id
   Damp inspection:
     definition: A visit to check a home for damp, with how bad it was.
     identifier: inspection_ref
@@ -237,6 +273,14 @@ concepts:
     identifier: reading_id
     also_called:
     - Sensor reading
+  Stock condition survey:
+    definition: A surveyor's visit to a council home, with its Decent Homes result.
+    identifier: survey_ref
+  Proven decent homes:
+    definition: Council homes whose latest accepted survey passed the Decent Homes Standard. A home with no result
+      is not proven.
+    identifier: decent_homes
+    not_to_be_confused_with: The share of surveyed homes that passed, which leaves out homes with no result.
   Temporary accommodation placement:
     definition: A household's stay in temporary accommodation.
     identifier: placement_id
@@ -248,3 +292,12 @@ concepts:
     identifier: charge_id
     also_called:
     - Night charge
+  Household:
+    definition: A group of people who live together, or who are placed in temporary accommodation together.
+    identifier: household_id
+  Contractor update:
+    definition: A message from a repair contractor about what happened on a repair job, often sent days late.
+    identifier: update_id
+    also_called:
+    - Ashby update
+    - Brightfix update

@@ -183,6 +183,20 @@ relationships:
   x-columns:
     Child referral: child_id
     Child plan: child_id
+- from: Child
+  verb: is raised in
+  to: Child referral
+  cardinality: one_to_many
+  x-columns:
+    Child: child_id
+    Child referral: child_id
+- from: Child
+  verb: is supported by
+  to: Child plan
+  cardinality: one_to_many
+  x-columns:
+    Child: child_id
+    Child plan: child_id
 
 concepts:
   Care referral:
@@ -213,3 +227,6 @@ concepts:
     identifier: provider_code
     also_called:
     - Provider
+  Child:
+    definition: A child known to the council's children's social care service.
+    identifier: child_id

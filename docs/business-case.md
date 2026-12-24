@@ -43,7 +43,7 @@ Ownership is declared in each domain's `_domain.yaml`.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/lakecouncil_ontology_dark.svg">
-  <img alt="LakeCouncil business ontology: 29 concepts; Property, Ward, Resident, Street and Council tax account have the most links" src="images/lakecouncil_ontology_light.svg" width="760">
+  <img alt="LakeCouncil business ontology: 12 concepts; Tenancy, Property, Resident, Council tax account and Repair job have the most links" src="images/lakecouncil_ontology_light.svg" width="760">
 </picture>
 
 *Circle size is how many Silver contracts carry the concept's identifier. A shared column name is a hint, not proof of a valid join; the relationships below say how each one joins.*
@@ -57,6 +57,8 @@ Ownership is declared in each domain's `_domain.yaml`.
 | Service request | Something a resident asked the council to do. | `request_id` | Residents | [`silver_contact_crm_request`](../contracts/residents/contact_crm/contracts/silver/silver_contact_crm_request.yaml) |
 | Complaint | A formal complaint, with the date a reply is due. | `complaint_id` | Residents | [`silver_contact_crm_complaint`](../contracts/residents/contact_crm/contracts/silver/silver_contact_crm_complaint.yaml) |
 | Household member | A person declared as part of a household at a property for a period. | `member_id` | Residents | [`silver_household_register_membership`](../contracts/residents/household_register/contracts/silver/silver_household_register_membership.yaml) |
+| Resident contact | One call, email or visit a resident makes to the contact centre, with the agent's note. | `contact_id` | Residents | [`silver_contact_crm_contact`](../contracts/residents/contact_crm/contracts/silver/silver_contact_crm_contact.yaml) |
+| Online form | A report or application sent through the council website. A withdrawn one is marked. | `submission_id` | Residents | [`silver_online_forms_form_submission`](../contracts/residents/online_forms/contracts/silver/silver_online_forms_form_submission.yaml) |
 | Property | A building or home on the national address list. | `uprn` | Places | [`silver_address_register_property`](../contracts/places/address_register/contracts/silver/silver_address_register_property.yaml) |
 | Ward | An area of the borough that elects councillors. | `ward_code` | Places | [`silver_address_register_ward`](../contracts/places/address_register/contracts/silver/silver_address_register_ward.yaml) |
 | Street | A named street in the borough. | `street_code` | Places | [`silver_address_register_street`](../contracts/places/address_register/contracts/silver/silver_address_register_street.yaml) |
@@ -68,15 +70,24 @@ Ownership is declared in each domain's `_domain.yaml`.
 | Council tax band | The valuation band of a home from a given date. | `band` | Revenues | [`silver_valuation_list_valuation_band`](../contracts/revenues/valuation_list/contracts/silver/silver_valuation_list_valuation_band.yaml) |
 | Support claim | A request for help with council tax, and the decision. | `claim_id` | Revenues | [`silver_benefits_support_claim`](../contracts/revenues/benefits/contracts/silver/silver_benefits_support_claim.yaml) |
 | Business rates account | A period when an operator owes rates for a property. | `rate_account_id` | Revenues | [`silver_business_rates_rate_account`](../contracts/revenues/business_rates/contracts/silver/silver_business_rates_rate_account.yaml) |
+| Council tax disregard | An adult not counted for council tax, such as a full-time student or carer, with the evidence seen. | `disregard_id` | Revenues | [`silver_council_tax_ct_disregard`](../contracts/revenues/council_tax/contracts/silver/silver_council_tax_ct_disregard.yaml) |
+| Liable person | A named person who must pay the council tax on an account, with the dates it applies. | No single column | Revenues | [`silver_council_tax_ct_liable_person`](../contracts/revenues/council_tax/contracts/silver/silver_council_tax_ct_liable_person.yaml) |
 | Tenancy | An agreement to rent a council home. | `tenancy_ref` | Housing | [`silver_housing_management_tenancy`](../contracts/housing/housing_management/contracts/silver/silver_housing_management_tenancy.yaml) |
 | Rent charge | One week's rent due on a tenancy. | `charge_id` | Housing | [`silver_housing_management_rent_charge`](../contracts/housing/housing_management/contracts/silver/silver_housing_management_rent_charge.yaml) |
 | Rent payment | Money received against a tenancy. | `payment_id` | Housing | [`silver_housing_management_rent_payment`](../contracts/housing/housing_management/contracts/silver/silver_housing_management_rent_payment.yaml) |
 | Repair job | A repair to a council home, with its priority and target. | `job_ref` | Housing | [`silver_repairs_repair_job`](../contracts/housing/repairs/contracts/silver/silver_repairs_repair_job.yaml) |
 | Repair contractor | A company that carries out repairs for the council. | `contractor_code` | Housing | [`silver_repairs_contractor`](../contracts/housing/repairs/contracts/silver/silver_repairs_contractor.yaml) |
+| Work order detail | The delivery route and latest known visit and safety milestones for a repair. | `job_ref` | Housing | [`silver_repairs_work_order_detail`](../contracts/housing/repairs/contracts/silver/silver_repairs_work_order_detail.yaml) |
+| Rent adjustment | A signed ledger entry for a tenancy including opening balances. | `entry_id` | Housing | [`silver_housing_management_rent_adjustment`](../contracts/housing/housing_management/contracts/silver/silver_housing_management_rent_adjustment.yaml) |
+| Service standard | A versioned target and deadline milestone for a repair priority. | `standard_id` | Housing | [`silver_repairs_service_standard`](../contracts/housing/repairs/contracts/silver/silver_repairs_service_standard.yaml) |
 | Damp inspection | A visit to check a home for damp, with how bad it was. | `inspection_ref` | Housing | [`silver_damp_reports_inspection`](../contracts/housing/damp_reports/contracts/silver/silver_damp_reports_inspection.yaml) |
 | Home sensor reading | A reading of humidity and temperature in a council home. | `reading_id` | Housing | [`silver_building_sensors_sensor_reading`](../contracts/housing/building_sensors/contracts/silver/silver_building_sensors_sensor_reading.yaml) |
+| Stock condition survey | A surveyor's visit to a council home, with its Decent Homes result. | `survey_ref` | Housing | [`silver_stock_condition_condition_survey`](../contracts/housing/stock_condition/contracts/silver/silver_stock_condition_condition_survey.yaml) |
+| Proven decent homes | Council homes whose latest accepted survey passed the Decent Homes Standard. A home with no result is not proven. | `decent_homes` | Housing | [`gold_fact_home_condition`](../contracts/housing/stock_condition/contracts/gold/gold_fact_home_condition.yaml) |
 | Temporary accommodation placement | A household's stay in temporary accommodation. | `placement_id` | Housing | [`silver_housing_options_placement`](../contracts/housing/housing_options/contracts/silver/silver_housing_options_placement.yaml) |
 | Nightly accommodation charge | One invoiced night of a placement. | `charge_id` | Housing | [`silver_housing_options_night_charge`](../contracts/housing/housing_options/contracts/silver/silver_housing_options_night_charge.yaml) |
+| Household | A group of people who live together, or who are placed in temporary accommodation together. | `household_id` | Housing | [`silver_household_register_membership`](../contracts/residents/household_register/contracts/silver/silver_household_register_membership.yaml) |
+| Contractor update | A message from a repair contractor about what happened on a repair job, often sent days late. | `update_id` | Housing | [`silver_contractor_updates_ashby_update`](../contracts/housing/contractor_updates/contracts/silver/silver_contractor_updates_ashby_update.yaml) |
 | Care referral | A request for the council to look at an adult's care needs. | `referral_id` | Care | [`silver_adult_social_care_care_referral`](../contracts/care/adult_social_care/contracts/silver/silver_adult_social_care_care_referral.yaml) |
 | Care assessment | A decision on whether a person is eligible for care. | `assessment_id` | Care | [`silver_adult_social_care_assessment`](../contracts/care/adult_social_care/contracts/silver/silver_adult_social_care_assessment.yaml) |
 | Care package | Weekly care hours agreed for one person with one provider. | `package_ref` | Care | [`silver_adult_social_care_care_package`](../contracts/care/adult_social_care/contracts/silver/silver_adult_social_care_care_package.yaml) |
@@ -84,6 +95,7 @@ Ownership is declared in each domain's `_domain.yaml`.
 | Child referral | A concern about a child, and whether it was decided in time. | `referral_id` | Care | [`silver_childrens_social_care_child_referral`](../contracts/care/childrens_social_care/contracts/silver/silver_childrens_social_care_child_referral.yaml) |
 | Child plan | A plan to support or protect a child, with its review date. | `plan_ref` | Care | [`silver_childrens_social_care_child_plan`](../contracts/care/childrens_social_care/contracts/silver/silver_childrens_social_care_child_plan.yaml) |
 | Care provider | A company that delivers care at home. | `provider_code` | Care | [`gold_dim_provider`](../contracts/care/adult_social_care/contracts/gold/gold_dim_provider.yaml) |
+| Child | A child known to the council's children's social care service. | `child_id` | Care | [`silver_childrens_social_care_child_referral`](../contracts/care/childrens_social_care/contracts/silver/silver_childrens_social_care_child_referral.yaml) |
 | School | A school in the borough. | `school_code` | Education | [`silver_school_admissions_school`](../contracts/education/school_admissions/contracts/silver/silver_school_admissions_school.yaml) |
 | Pupil | A child on the school census. | `pupil_ref` | Education | [`silver_pupil_records_pupil`](../contracts/education/pupil_records/contracts/silver/silver_pupil_records_pupil.yaml) |
 | School application | A request for a school place. | `application_id` | Education | [`silver_school_admissions_application`](../contracts/education/school_admissions/contracts/silver/silver_school_admissions_application.yaml) |
@@ -98,6 +110,8 @@ Ownership is declared in each domain's `_domain.yaml`.
 | Bin round | A route a lorry collects on one day of the week. | `round_code` | Environment | [`silver_waste_collection_round`](../contracts/environment/waste_collection/contracts/silver/silver_waste_collection_round.yaml) |
 | Bin collection | One round on one day. | `collection_id` | Environment | [`silver_waste_collection_collection`](../contracts/environment/waste_collection/contracts/silver/silver_waste_collection_collection.yaml) |
 | Missed bin | A bin reported as not collected. | `missed_id` | Environment | [`silver_waste_collection_missed_bin`](../contracts/environment/waste_collection/contracts/silver/silver_waste_collection_missed_bin.yaml) |
+| Bin lorry | A lorry the council uses to collect bins. | `vehicle_id` | Environment | [`silver_waste_collection_round`](../contracts/environment/waste_collection/contracts/silver/silver_waste_collection_round.yaml) |
+| Lorry position | Where a bin lorry was at one moment, and how fast it was going. | `position_id` | Environment | [`silver_vehicle_trackers_vehicle_position`](../contracts/environment/vehicle_trackers/contracts/silver/silver_vehicle_trackers_vehicle_position.yaml) |
 | Supplier | An organisation that supplies the council. | `supplier_id` | Finance | [`silver_procurement_supplier`](../contracts/finance/procurement/contracts/silver/silver_procurement_supplier.yaml) |
 | Purchase order | Spending approved before it is made. | `order_id` | Finance | [`silver_procurement_purchase_order`](../contracts/finance/procurement/contracts/silver/silver_procurement_purchase_order.yaml) |
 | Invoice | A supplier's bill. The same one may be sent twice. | `invoice_id` | Finance | [`silver_procurement_invoice`](../contracts/finance/procurement/contracts/silver/silver_procurement_invoice.yaml) |
@@ -111,6 +125,7 @@ Ownership is declared in each domain's `_domain.yaml`.
 | Ward participation | How many people in a ward joined a health programme, with no names. | `observation_id` | Public Health | [`silver_health_insight_ward_indicator`](../contracts/public_health/health_insight/contracts/silver/silver_health_insight_ward_indicator.yaml) |
 | Food premises | A registered food business at a property. | `premises_id` | Regulatory Services | [`silver_civic_licence_premises`](../contracts/regulatory_services/civic_licence/contracts/silver/silver_civic_licence_premises.yaml) |
 | Food inspection | A hygiene visit to a food business. | `inspection_id` | Regulatory Services | [`silver_civic_licence_inspection`](../contracts/regulatory_services/civic_licence/contracts/silver/silver_civic_licence_inspection.yaml) |
+| Business operator | The person or company that runs a food business or occupies a property for business. | `operator_id` | Regulatory Services | [`silver_civic_licence_premises`](../contracts/regulatory_services/civic_licence/contracts/silver/silver_civic_licence_premises.yaml) |
 | Employment | One period a person worked for the council. | `employment_id` | Workforce | [`silver_people_hub_employment`](../contracts/workforce/people_hub/contracts/silver/silver_people_hub_employment.yaml) |
 | Pay line | One line of regular pay and the date it was earned. | `line_id` | Workforce | [`silver_people_hub_pay_line`](../contracts/workforce/people_hub/contracts/silver/silver_people_hub_pay_line.yaml) |
 
@@ -140,8 +155,14 @@ Ownership is declared in each domain's `_domain.yaml`.
 | Tenancy is paid by Rent payment | `tenancy_ref` | one to many |
 | Property needs Repair job | `uprn` | one to many |
 | Repair contractor carries out Repair job | `contractor_code` | one to many |
+| Repair job has current details in Work order detail | `job_ref` | one to one |
+| Tenancy has adjustments in Rent adjustment | `tenancy_ref` | one to many |
+| Service standard sets the deadline for Repair job | `priority` | one to many |
 | Property is checked by Damp inspection | `uprn` | one to many |
 | Property sends Home sensor reading | `uprn` | one to many |
+| Tenancy is inspected in Stock condition survey | `uprn` | many to many |
+| Tenancy is counted in Proven decent homes | not recorded | many to one |
+| Stock condition survey gives the evidence for Proven decent homes | not recorded | many to one |
 | Temporary accommodation placement is invoiced by Nightly accommodation charge | `placement_id` | one to many |
 | Supplier provides Temporary accommodation placement | `supplier_id` | one to many |
 | Resident is the subject of Care referral | `resident_id` | one to many |
@@ -180,6 +201,21 @@ Ownership is declared in each domain's `_domain.yaml`.
 | Food premises is checked by Food inspection | `premises_id` | one to many |
 | Ward is measured by Ward participation | `ward_code` | one to many |
 | Employment is paid by Pay line | `employment_id` | one to many |
+| Child is raised in Child referral | `child_id` | one to many |
+| Child is supported by Child plan | `child_id` | one to many |
+| Bin lorry drives Bin round | `vehicle_id` | one to many |
+| Bin lorry reports Lorry position | `vehicle_id` | one to many |
+| Household is made up of Household member | `household_id` | one to many |
+| Household stays in Temporary accommodation placement | `household_id` | one to many |
+| Repair job is updated by Contractor update | `job_ref` | one to many |
+| Business operator runs Food premises | `operator_id` | one to many |
+| Business operator owes rates on Business rates account | `operator_id` | one to many |
+| Resident gets in touch through Resident contact | `resident_id` | one to many |
+| Property is named in Online form | `uprn` | one to many |
+| Council tax account is adjusted for Council tax disregard | `account_ref` | one to many |
+| Elector is granted Council tax disregard | `elector_id` | one to many |
+| Liable person must pay Council tax account | `account_ref` | many to one |
+| Resident makes Support claim | `resident_id` | one to many |
 
 ### Agreed metrics
 

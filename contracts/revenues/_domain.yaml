@@ -173,6 +173,20 @@ relationships:
   x-columns:
     Council tax account: account_ref
     Support claim: account_ref
+- from: Council tax account
+  verb: is adjusted for
+  to: Council tax disregard
+  cardinality: one_to_many
+  x-columns:
+    Council tax account: account_ref
+    Council tax disregard: account_ref
+- from: Liable person
+  verb: must pay
+  to: Council tax account
+  cardinality: many_to_one
+  x-columns:
+    Liable person: account_ref
+    Council tax account: account_ref
 
 concepts:
   Council tax account:
@@ -208,3 +222,12 @@ concepts:
     identifier: rate_account_id
     also_called:
     - Rate account
+  Council tax disregard:
+    definition: An adult not counted for council tax, such as a full-time student or carer, with the evidence seen.
+    identifier: disregard_id
+    also_called:
+    - Ct disregard
+  Liable person:
+    definition: A named person who must pay the council tax on an account, with the dates it applies.
+    also_called:
+    - Ct liable person

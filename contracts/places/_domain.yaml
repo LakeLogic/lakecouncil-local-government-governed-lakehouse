@@ -320,6 +320,13 @@ relationships:
   x-columns:
     Ward: ward_code
     Ward participation: ward_code
+- from: Property
+  verb: is named in
+  to: Online form
+  cardinality: one_to_many
+  x-columns:
+    Property: uprn
+    Online form: uprn
 
 concepts:
   Property:

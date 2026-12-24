@@ -191,6 +191,27 @@ relationships:
   x-columns:
     Resident: resident_id
     Care referral: resident_id
+- from: Resident
+  verb: gets in touch through
+  to: Resident contact
+  cardinality: one_to_many
+  x-columns:
+    Resident: resident_id
+    Resident contact: resident_id
+- from: Elector
+  verb: is granted
+  to: Council tax disregard
+  cardinality: one_to_many
+  x-columns:
+    Elector: elector_id
+    Council tax disregard: elector_id
+- from: Resident
+  verb: makes
+  to: Support claim
+  cardinality: one_to_many
+  x-columns:
+    Resident: resident_id
+    Support claim: resident_id
 
 concepts:
   Resident:
@@ -215,3 +236,13 @@ concepts:
     identifier: member_id
     also_called:
     - Membership
+  Resident contact:
+    definition: One call, email or visit a resident makes to the contact centre, with the agent's note.
+    identifier: contact_id
+    also_called:
+    - Contact
+  Online form:
+    definition: A report or application sent through the council website. A withdrawn one is marked.
+    identifier: submission_id
+    also_called:
+    - Form submission

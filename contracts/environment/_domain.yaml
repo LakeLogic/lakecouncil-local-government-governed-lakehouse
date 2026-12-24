@@ -144,6 +144,20 @@ relationships:
   x-columns:
     Bin round: round_code
     Missed bin: round_code
+- from: Bin lorry
+  verb: drives
+  to: Bin round
+  cardinality: one_to_many
+  x-columns:
+    Bin lorry: vehicle_id
+    Bin round: vehicle_id
+- from: Bin lorry
+  verb: reports
+  to: Lorry position
+  cardinality: one_to_many
+  x-columns:
+    Bin lorry: vehicle_id
+    Lorry position: vehicle_id
 
 concepts:
   Bin round:
@@ -159,3 +173,13 @@ concepts:
   Missed bin:
     definition: A bin reported as not collected.
     identifier: missed_id
+  Bin lorry:
+    definition: A lorry the council uses to collect bins.
+    identifier: vehicle_id
+    also_called:
+    - Vehicle
+  Lorry position:
+    definition: Where a bin lorry was at one moment, and how fast it was going.
+    identifier: position_id
+    also_called:
+    - Vehicle position

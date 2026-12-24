@@ -127,6 +127,20 @@ relationships:
   x-columns:
     Food premises: premises_id
     Food inspection: premises_id
+- from: Business operator
+  verb: runs
+  to: Food premises
+  cardinality: one_to_many
+  x-columns:
+    Business operator: operator_id
+    Food premises: operator_id
+- from: Business operator
+  verb: owes rates on
+  to: Business rates account
+  cardinality: one_to_many
+  x-columns:
+    Business operator: operator_id
+    Business rates account: operator_id
 
 concepts:
   Food premises:
@@ -137,3 +151,8 @@ concepts:
   Food inspection:
     definition: A hygiene visit to a food business.
     identifier: inspection_id
+  Business operator:
+    definition: The person or company that runs a food business or occupies a property for business.
+    identifier: operator_id
+    also_called:
+    - Operator
