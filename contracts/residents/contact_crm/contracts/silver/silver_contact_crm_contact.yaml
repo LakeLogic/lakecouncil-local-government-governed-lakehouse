@@ -58,7 +58,7 @@ quality:
     sql: service = 'care' OR NOT (LOWER(COALESCE(notes, '')) RLIKE 'care package|care assessment|carer visits|personal care|social
       worker')
     category: consistency
-    description: 'Care details are recorded only on care contacts (planted: care notes in a housing contact record).'
+    description: 'Care details are recorded only on care contacts.'
 transformations:
 - deduplicate:
     by:
