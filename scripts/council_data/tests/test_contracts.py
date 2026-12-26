@@ -22,7 +22,7 @@ AGREED_METRICS = ["Council tax collection rate", "Rent collection rate", "Repair
                   "Missed bins per 100,000 collections", "First-contact resolution", "Complaints answered on time rate",
                   "Care hours invoiced but not delivered", "School attendance rate", "EHC plans issued within 20 weeks rate",
                   "Children's referrals decided within one working day rate", "Penalty charge payment rate",
-                  "Duplicate resident records merged", "Claims for fraud review", "Priority homes not reached in an emergency"]
+                  "Duplicate resident records merged", "Claims for fraud review", "Priority homes not reached in an emergency", "Proven decent homes rate"]
 DOMAINS = {"residents", "places", "revenues", "housing", "care", "education", "parking", "emergency", "environment", "finance", "reference", 'asset_management', 'regulatory_services', 'infrastructure', 'public_health', 'planning', 'workforce', 'corporate_services'}
 DIRECT_IDENTIFIERS = {"first_name", "last_name", "email", "phone", "date_of_birth", "address_text"}
 PERSON_KEYS = {"resident_id", "elector_id", "person_id", "master_person_id", "child_id", "child_ref", "pupil_ref", "vehicle_reg"}

@@ -67,7 +67,9 @@ def add_housing_assurance(W, landed, seed: int, end: date, homes: list[str], pma
     W.csv(landed("housing", "stock_condition", "condition_survey", end, f"condition_survey_{end:%Y%m%d}.csv"),
           ["survey_ref", "uprn", "surveyed_on", "surveyor", "decent_homes", "worst_element", "snapshot_date"],
           [[s["survey_ref"], s["uprn"], s["surveyed_on"].isoformat(), s["surveyor"], s["decent_homes"], s["worst_element"],
-            s["snapshot_date"].isoformat()] for s in surveys])
+            s["snapshot_date"].isoformat()] for s in surveys]
+          # one visit typed up before its date was agreed: Bronze lands it as sent, Silver holds it
+          + [["SCS-900001", homes[0], "TBC", SURVEYORS[0], "pass", "", end.isoformat()]])
 
     latest = {}
     for s in sorted(surveys, key=lambda s: s["surveyed_on"]):
@@ -133,6 +135,10 @@ def add_housing_assurance(W, landed, seed: int, end: date, homes: list[str], pma
         "h2_decent_homes_not_recorded": dict(
             what="Stock condition surveys with no Decent Homes result.",
             rule="silver_stock_condition_condition_survey: decent_homes_recorded", action="quarantine", count=not_recorded),
+        "h6_survey_date_sent_as_text": dict(
+            what="One survey date sent as text (TBC), not a date. Bronze lands it as text; Silver holds it.",
+            rule="silver_stock_condition_condition_survey: surveyed_on cannot be cast to date", action="quarantine", count=1,
+            keys={"survey_ref": "SCS-900001"}),
         "h3_overdue_fire_actions": dict(
             what="Fire safety remedial actions still open after their due date.",
             rule="gold_fact_fire_action: overdue_actions", action="flag", count=len(overdue)),
@@ -145,6 +151,7 @@ def add_housing_assurance(W, landed, seed: int, end: date, homes: list[str], pma
             rule="gold_fact_fire_action: closed_without_evidence", action="flag",
             count=sum(1 for a in actions if a["status"] == "closed" and not a["evidence_ref"])),
     }
-    supporting = {"council_homes": len(homes), "condition_surveys": len(surveys), "fire_risk_assessments": len(fras),
+    supporting = {"council_homes": len(homes), "homes_proven_decent": sum(1 for u in homes if latest.get(u, {}).get("decent_homes") == "pass"),
+                  "homes_with_a_result": len([u for u in homes if u in latest]), "condition_surveys": len(surveys), "fire_risk_assessments": len(fras),
                   "fire_actions": len(actions), "fire_actions_overdue_high_risk": sum(1 for a in overdue if a["risk"] == "high")}
     return planted, supporting

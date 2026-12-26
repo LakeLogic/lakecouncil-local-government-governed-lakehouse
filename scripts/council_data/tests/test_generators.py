@@ -58,7 +58,7 @@ def test_same_seed_same_bytes(tmp_path):
 
 def test_every_planted_problem_listed_with_rule_action_and_count(data):
     _, m = data
-    assert len(m["planted"]) == 22
+    assert len(m["planted"]) == 23
     for k, p in m["planted"].items():
         # housing assurance problems are backlogs (many records, shrinking over time); every other one is a single record
         assert p["rule"] and p["action"] in ("flag", "quarantine") and (p["count"] >= 1 if k.startswith("h") else p["count"] == 1), k

@@ -837,6 +837,7 @@ def generate(scale: str, out: str, seed: int, end: date | None = None) -> dict:
     expected["metrics"].update(more[3])
     expected["metrics"]["_supporting"].update(more[4])
     expected["metrics"]["_supporting"].update(assurance[1])
+    expected["metrics"]["Proven decent homes rate"] = round(assurance[1]["homes_proven_decent"] / assurance[1]["council_homes"], 6)
     expected["borough"] = add_borough(W, landed, START, END, props, occupied, sp)
     _write_dim_date_seed(out)
     manifest = {"blueprint": "LakeCouncil", "scale": scale, "seed": seed, "window": [START.isoformat(), END.isoformat()], "days": len(days),
