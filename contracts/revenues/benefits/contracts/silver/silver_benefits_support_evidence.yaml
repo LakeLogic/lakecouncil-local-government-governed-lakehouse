@@ -49,7 +49,8 @@ transformations:
 - deduplicate:
     by: *id001
     sort_by:
-    - claim_ref
+    - _lakelogic_processed_at
+    - _lakelogic_source
     order: desc
 dataset: silver_benefits_support_evidence
 source:

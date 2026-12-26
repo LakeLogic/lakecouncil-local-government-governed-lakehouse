@@ -50,7 +50,8 @@ transformations:
 - deduplicate:
     by: *id001
     sort_by:
-    - inspection_ref
+    - _lakelogic_processed_at
+    - _lakelogic_source
     order: desc
 dataset: silver_damp_reports_inspection
 source:

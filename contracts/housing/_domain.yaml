@@ -1,4 +1,5 @@
 domain: housing
+description: "Looks after council homes and tenants, including rent, repairs, safety and temporary accommodation."
 bronze_layer: bronze
 silver_layer: silver
 gold_layer: gold
@@ -60,6 +61,7 @@ slo:
 ownership:
   business_owner:
     name: Director of Housing
+    email: director-of-housing@lakecouncil.example
     accountable_for:
     - business_semantics
     - blocking_questions
@@ -141,6 +143,22 @@ products:
     kind: table
   - id: gold_fact_home_conditions_daily
     name: Gold — Fact Home Conditions Daily
+    kind: table
+- id: home_condition
+  name: Home Condition
+  description: Whether each council home is proven to meet the Decent Homes Standard.
+  lifecycle: active
+  expected_outputs:
+  - id: gold_fact_home_condition
+    name: Gold — Home Condition
+    kind: table
+- id: fire_safety_actions
+  name: Fire Safety Actions
+  description: Actions raised by fire risk assessments, and whether each was closed in time.
+  lifecycle: active
+  expected_outputs:
+  - id: gold_fact_fire_action
+    name: Gold — Fire Safety Actions
     kind: table
 - id: temporary_accommodation
   name: Temporary Accommodation

@@ -1,4 +1,5 @@
 domain: public_health
+description: "Shows how many people take part in health activities in each ward, without naming anyone."
 bronze_layer: bronze
 silver_layer: silver
 gold_layer: gold
@@ -60,6 +61,7 @@ slo:
 ownership:
   business_owner:
     name: Director of Public Health
+    email: director-of-public-health@lakecouncil.example
     accountable_for:
     - business_semantics
     - blocking_questions

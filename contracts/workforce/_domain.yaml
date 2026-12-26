@@ -1,4 +1,5 @@
 domain: workforce
+description: "Covers council staff, when they were employed and what they were paid for."
 bronze_layer: bronze
 silver_layer: silver
 gold_layer: gold
@@ -60,6 +61,7 @@ slo:
 ownership:
   business_owner:
     name: Director of Workforce
+    email: director-of-workforce@lakecouncil.example
     accountable_for:
     - business_semantics
     - blocking_questions

@@ -42,6 +42,7 @@ transformations:
     - employment_id
     sort_by:
     - _lakelogic_processed_at
+    - _lakelogic_source
     order: desc
 dataset: silver_people_hub_employment
 source:

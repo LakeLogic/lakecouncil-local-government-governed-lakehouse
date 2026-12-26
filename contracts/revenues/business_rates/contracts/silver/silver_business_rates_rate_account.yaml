@@ -42,6 +42,7 @@ transformations:
     - rate_account_id
     sort_by:
     - _lakelogic_processed_at
+    - _lakelogic_source
     order: desc
 dataset: silver_business_rates_rate_account
 source:

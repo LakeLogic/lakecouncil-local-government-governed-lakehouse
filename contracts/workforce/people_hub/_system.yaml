@@ -41,6 +41,9 @@ materialization:
     strategy: merge
     format: delta
 server:
+  # Bronze lands every column as text, as sent. Types and checks start at Silver.
+  bronze:
+    cast_to_string: true
   silver:
     schema_policy:
       unknown_fields: drop

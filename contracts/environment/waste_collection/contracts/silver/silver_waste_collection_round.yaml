@@ -48,6 +48,7 @@ transformations:
     - round_code
     sort_by:
     - _lakelogic_processed_at
+    - _lakelogic_source
     order: desc
 dataset: silver_waste_collection_round
 source:

@@ -1,4 +1,5 @@
 domain: infrastructure
+description: "Keeps roads in good repair, and tracks repairs against their target dates."
 bronze_layer: bronze
 silver_layer: silver
 gold_layer: gold

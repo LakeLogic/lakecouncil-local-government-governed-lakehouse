@@ -84,6 +84,7 @@ transformations:
     - action_ref
     sort_by:
     - _lakelogic_processed_at
+    - _lakelogic_source
     order: desc
 dataset: silver_fire_safety_fire_action
 source:

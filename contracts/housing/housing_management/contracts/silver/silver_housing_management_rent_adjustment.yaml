@@ -47,6 +47,7 @@ transformations:
     - entry_id
     sort_by:
     - _lakelogic_processed_at
+    - _lakelogic_source
     order: desc
 dataset: silver_housing_management_rent_adjustment
 source:

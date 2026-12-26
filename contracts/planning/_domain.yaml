@@ -1,4 +1,5 @@
 domain: planning
+description: "Handles planning applications and decisions."
 bronze_layer: bronze
 silver_layer: silver
 gold_layer: gold
@@ -60,6 +61,7 @@ slo:
 ownership:
   business_owner:
     name: Director of Planning
+    email: director-of-planning@lakecouncil.example
     accountable_for:
     - business_semantics
     - blocking_questions

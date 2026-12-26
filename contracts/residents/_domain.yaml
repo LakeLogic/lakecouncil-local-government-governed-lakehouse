@@ -1,4 +1,5 @@
 domain: residents
+description: "Knows who residents are, how they contact the council and what they complain about."
 bronze_layer: bronze
 silver_layer: silver
 gold_layer: gold
@@ -60,6 +61,7 @@ slo:
 ownership:
   business_owner:
     name: Director of Customer Services
+    email: director-of-customer-services@lakecouncil.example
     accountable_for:
     - business_semantics
     - blocking_questions

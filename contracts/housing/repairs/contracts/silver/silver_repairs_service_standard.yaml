@@ -58,6 +58,7 @@ transformations:
     - standard_id
     sort_by:
     - _lakelogic_processed_at
+    - _lakelogic_source
     order: desc
 dataset: silver_repairs_service_standard
 source:

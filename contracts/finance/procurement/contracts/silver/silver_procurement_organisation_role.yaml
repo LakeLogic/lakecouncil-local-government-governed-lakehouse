@@ -39,6 +39,7 @@ transformations:
     - role_id
     sort_by:
     - _lakelogic_processed_at
+    - _lakelogic_source
     order: desc
 dataset: silver_procurement_organisation_role
 source:

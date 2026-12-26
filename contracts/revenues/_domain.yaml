@@ -1,4 +1,5 @@
 domain: revenues
+description: "Bills and collects council tax and business rates, and pays benefits."
 bronze_layer: bronze
 silver_layer: silver
 gold_layer: gold
@@ -60,6 +61,7 @@ slo:
 ownership:
   business_owner:
     name: Head of Revenues and Benefits
+    email: head-of-revenues-and-benefits@lakecouncil.example
     accountable_for:
     - business_semantics
     - blocking_questions
