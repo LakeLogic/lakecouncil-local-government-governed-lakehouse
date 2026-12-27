@@ -22,5 +22,5 @@ The Housing registries now include three additional Bronze and Silver pairs. A s
 
 Install pytest, PyYAML, DuckDB, LakeLogic Core and its OLC dependency. Run python -m pytest scripts/council_data/tests platform/fabric/tests and python platform/fabric/olc/validate_contracts.py. The Housing tests run the Gold queries locally with date adapters. They do not exercise Spark or DAX.
 
-Before a pilot, verify tenant-specific Denodo 9 views and permissions, historical rule results, restricted drill-through, Power BI totals, quarantine evidence, and replay an unchanged repair after inserting a contractor event. Validate service definitions with the council against the council website and the council website
+Before a pilot, verify tenant-specific Denodo 9 views and permissions, historical rule results, restricted drill-through, Power BI totals, quarantine evidence, and replay an unchanged repair after inserting a contractor event. Validate service definitions with the council's housing team against its published service standards and repairs contractors.
 
