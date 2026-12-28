@@ -21,7 +21,7 @@ A council runs dozens of services, each with its own system and its own name for
 | Residents | Director of Customer Services | contact crm, electoral register, golden record, household register, online forms |
 | Places | Head of Property Information | address register, street works |
 | Revenues | Head of Revenues and Benefits | benefits, business rates, council tax, fraud prevention, payments, valuation list |
-| Housing | Director of Housing | building sensors, contractor updates, damp reports, housing management, housing options, repairs |
+| Housing | Director of Housing | building sensors, contractor updates, damp reports, fire safety, housing management, housing options, repairs, stock condition |
 | Care | Director of Adult Social Care | adult social care, care providers, childrens social care |
 | Education | Director of Children and Education | pupil records, school admissions |
 | Parking | Head of Parking Services | parking permits, penalty charges |
@@ -241,12 +241,19 @@ Ownership is declared in each domain's `_domain.yaml`.
 | Missed bins per 100,000 collections | Missed bins for every 100,000 household collections due. | [`gold_fact_collection`](../contracts/environment/waste_collection/contracts/gold/gold_fact_collection.yaml) |
 | Service spending | Money spent by services, pounds (a positive figure). | [`gold_fact_spend`](../contracts/finance/general_ledger/contracts/gold/gold_fact_spend.yaml) |
 | Homes with open damp cases | Council homes with a damp and mould repair open. | [`gold_damp_risk`](../contracts/housing/damp_reports/contracts/gold/gold_damp_risk.yaml) |
+| Overdue fire safety actions | Fire safety actions still open after their due date. | [`gold_fact_fire_action`](../contracts/housing/fire_safety/contracts/gold/gold_fact_fire_action.yaml) |
 | Rent collected | Rent paid, pounds. | [`gold_fact_rent_monthly`](../contracts/housing/housing_management/contracts/gold/gold_fact_rent_monthly.yaml) |
 | Rent charged | Rent charged, pounds. | [`gold_fact_rent_monthly`](../contracts/housing/housing_management/contracts/gold/gold_fact_rent_monthly.yaml) |
 | Rent collection rate | Rent paid divided by rent charged. | [`gold_fact_rent_monthly`](../contracts/housing/housing_management/contracts/gold/gold_fact_rent_monthly.yaml) |
 | Repairs completed on time | Completed repairs within target. | [`gold_fact_repair_job`](../contracts/housing/repairs/contracts/gold/gold_fact_repair_job.yaml) |
 | Repairs completed | Completed repairs. | [`gold_fact_repair_job`](../contracts/housing/repairs/contracts/gold/gold_fact_repair_job.yaml) |
 | Repairs completed on time rate | Repairs completed within target, divided by repairs completed. | [`gold_fact_repair_job`](../contracts/housing/repairs/contracts/gold/gold_fact_repair_job.yaml) |
+| Homes without a current survey | Council homes not surveyed in the last five years. | [`gold_fact_home_condition`](../contracts/housing/stock_condition/contracts/gold/gold_fact_home_condition.yaml) |
+| Homes proven decent | Council homes whose latest accepted survey passed the Decent Homes Standard. | [`gold_fact_home_condition`](../contracts/housing/stock_condition/contracts/gold/gold_fact_home_condition.yaml) |
+| Council homes | Every council home, surveyed or not. | [`gold_fact_home_condition`](../contracts/housing/stock_condition/contracts/gold/gold_fact_home_condition.yaml) |
+| Homes with a recorded result | Council homes whose latest accepted survey recorded pass or fail. | [`gold_fact_home_condition`](../contracts/housing/stock_condition/contracts/gold/gold_fact_home_condition.yaml) |
+| Proven decent homes rate | Homes proven decent divided by every council home. A home with no result counts as not proven. | [`gold_fact_home_condition`](../contracts/housing/stock_condition/contracts/gold/gold_fact_home_condition.yaml) |
+| Decent rate of surveyed homes | An alternative, not the agreed rate: it leaves out homes with no result, so it reads higher while results are missing. | [`gold_fact_home_condition`](../contracts/housing/stock_condition/contracts/gold/gold_fact_home_condition.yaml) |
 | Active parking permits | Permits in force. | [`gold_fact_parking_permit`](../contracts/parking/parking_permits/contracts/gold/gold_fact_parking_permit.yaml) |
 | Penalty charges issued | Notices issued, less those cancelled. | [`gold_fact_penalty_charge`](../contracts/parking/penalty_charges/contracts/gold/gold_fact_penalty_charge.yaml) |
 | Penalty charges paid | Notices with a payment. | [`gold_fact_penalty_charge`](../contracts/parking/penalty_charges/contracts/gold/gold_fact_penalty_charge.yaml) |

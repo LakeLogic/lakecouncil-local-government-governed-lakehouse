@@ -16,6 +16,10 @@
     "name": {
       "parameterName": "default_lakehouse",
       "defaultValue": "lakecouncil_revenues"
+    },
+    "workspaceId": {
+      "parameterName": "default_lakehouse_workspace",
+      "defaultValue": ""
     }
   }
 }

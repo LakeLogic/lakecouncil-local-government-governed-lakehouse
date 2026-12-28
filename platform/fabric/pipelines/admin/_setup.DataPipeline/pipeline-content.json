@@ -62,6 +62,13 @@
             "default_lakehouse": {
               "value": "lakecouncil_reference",
               "type": "string"
+            },
+            "default_lakehouse_workspace": {
+              "value": {
+                "value": "@pipeline().DataFactory",
+                "type": "Expression"
+              },
+              "type": "string"
             }
           }
         },
@@ -127,6 +134,13 @@
             },
             "default_lakehouse": {
               "value": "lakecouncil_places",
+              "type": "string"
+            },
+            "default_lakehouse_workspace": {
+              "value": {
+                "value": "@pipeline().DataFactory",
+                "type": "Expression"
+              },
               "type": "string"
             }
           }
@@ -201,6 +215,13 @@
             "default_lakehouse": {
               "value": "lakecouncil_residents",
               "type": "string"
+            },
+            "default_lakehouse_workspace": {
+              "value": {
+                "value": "@pipeline().DataFactory",
+                "type": "Expression"
+              },
+              "type": "string"
             }
           }
         },
@@ -273,6 +294,13 @@
             },
             "default_lakehouse": {
               "value": "lakecouncil_housing",
+              "type": "string"
+            },
+            "default_lakehouse_workspace": {
+              "value": {
+                "value": "@pipeline().DataFactory",
+                "type": "Expression"
+              },
               "type": "string"
             }
           }
@@ -347,6 +375,13 @@
             "default_lakehouse": {
               "value": "lakecouncil_revenues",
               "type": "string"
+            },
+            "default_lakehouse_workspace": {
+              "value": {
+                "value": "@pipeline().DataFactory",
+                "type": "Expression"
+              },
+              "type": "string"
             }
           }
         },
@@ -419,6 +454,13 @@
             },
             "default_lakehouse": {
               "value": "lakecouncil_care",
+              "type": "string"
+            },
+            "default_lakehouse_workspace": {
+              "value": {
+                "value": "@pipeline().DataFactory",
+                "type": "Expression"
+              },
               "type": "string"
             }
           }
@@ -493,6 +535,13 @@
             "default_lakehouse": {
               "value": "lakecouncil_environment",
               "type": "string"
+            },
+            "default_lakehouse_workspace": {
+              "value": {
+                "value": "@pipeline().DataFactory",
+                "type": "Expression"
+              },
+              "type": "string"
             }
           }
         },
@@ -565,6 +614,13 @@
             },
             "default_lakehouse": {
               "value": "lakecouncil_education",
+              "type": "string"
+            },
+            "default_lakehouse_workspace": {
+              "value": {
+                "value": "@pipeline().DataFactory",
+                "type": "Expression"
+              },
               "type": "string"
             }
           }
@@ -639,6 +695,13 @@
             "default_lakehouse": {
               "value": "lakecouncil_parking",
               "type": "string"
+            },
+            "default_lakehouse_workspace": {
+              "value": {
+                "value": "@pipeline().DataFactory",
+                "type": "Expression"
+              },
+              "type": "string"
             }
           }
         },
@@ -711,6 +774,13 @@
             },
             "default_lakehouse": {
               "value": "lakecouncil_emergency",
+              "type": "string"
+            },
+            "default_lakehouse_workspace": {
+              "value": {
+                "value": "@pipeline().DataFactory",
+                "type": "Expression"
+              },
               "type": "string"
             }
           }
@@ -785,6 +855,13 @@
             "default_lakehouse": {
               "value": "lakecouncil_finance",
               "type": "string"
+            },
+            "default_lakehouse_workspace": {
+              "value": {
+                "value": "@pipeline().DataFactory",
+                "type": "Expression"
+              },
+              "type": "string"
             }
           }
         },
@@ -857,6 +934,13 @@
             },
             "default_lakehouse": {
               "value": "lakecouncil_asset_management",
+              "type": "string"
+            },
+            "default_lakehouse_workspace": {
+              "value": {
+                "value": "@pipeline().DataFactory",
+                "type": "Expression"
+              },
               "type": "string"
             }
           }
@@ -931,6 +1015,13 @@
             "default_lakehouse": {
               "value": "lakecouncil_corporate_services",
               "type": "string"
+            },
+            "default_lakehouse_workspace": {
+              "value": {
+                "value": "@pipeline().DataFactory",
+                "type": "Expression"
+              },
+              "type": "string"
             }
           }
         },
@@ -1003,6 +1094,13 @@
             },
             "default_lakehouse": {
               "value": "lakecouncil_infrastructure",
+              "type": "string"
+            },
+            "default_lakehouse_workspace": {
+              "value": {
+                "value": "@pipeline().DataFactory",
+                "type": "Expression"
+              },
               "type": "string"
             }
           }
@@ -1077,6 +1175,13 @@
             "default_lakehouse": {
               "value": "lakecouncil_planning",
               "type": "string"
+            },
+            "default_lakehouse_workspace": {
+              "value": {
+                "value": "@pipeline().DataFactory",
+                "type": "Expression"
+              },
+              "type": "string"
             }
           }
         },
@@ -1149,6 +1254,13 @@
             },
             "default_lakehouse": {
               "value": "lakecouncil_public_health",
+              "type": "string"
+            },
+            "default_lakehouse_workspace": {
+              "value": {
+                "value": "@pipeline().DataFactory",
+                "type": "Expression"
+              },
               "type": "string"
             }
           }
@@ -1223,6 +1335,13 @@
             "default_lakehouse": {
               "value": "lakecouncil_regulatory_services",
               "type": "string"
+            },
+            "default_lakehouse_workspace": {
+              "value": {
+                "value": "@pipeline().DataFactory",
+                "type": "Expression"
+              },
+              "type": "string"
             }
           }
         },
@@ -1295,6 +1414,13 @@
             },
             "default_lakehouse": {
               "value": "lakecouncil_workforce",
+              "type": "string"
+            },
+            "default_lakehouse_workspace": {
+              "value": {
+                "value": "@pipeline().DataFactory",
+                "type": "Expression"
+              },
               "type": "string"
             }
           }
@@ -1381,6 +1507,13 @@
             "default_lakehouse": {
               "value": "lakecouncil_reference",
               "type": "string"
+            },
+            "default_lakehouse_workspace": {
+              "value": {
+                "value": "@pipeline().DataFactory",
+                "type": "Expression"
+              },
+              "type": "string"
             }
           }
         },
@@ -1465,6 +1598,13 @@
             },
             "default_lakehouse": {
               "value": "lakecouncil_places",
+              "type": "string"
+            },
+            "default_lakehouse_workspace": {
+              "value": {
+                "value": "@pipeline().DataFactory",
+                "type": "Expression"
+              },
               "type": "string"
             }
           }
@@ -1551,6 +1691,13 @@
             "default_lakehouse": {
               "value": "lakecouncil_places",
               "type": "string"
+            },
+            "default_lakehouse_workspace": {
+              "value": {
+                "value": "@pipeline().DataFactory",
+                "type": "Expression"
+              },
+              "type": "string"
             }
           }
         },
@@ -1635,6 +1782,13 @@
             },
             "default_lakehouse": {
               "value": "lakecouncil_residents",
+              "type": "string"
+            },
+            "default_lakehouse_workspace": {
+              "value": {
+                "value": "@pipeline().DataFactory",
+                "type": "Expression"
+              },
               "type": "string"
             }
           }
@@ -1721,6 +1875,13 @@
             "default_lakehouse": {
               "value": "lakecouncil_residents",
               "type": "string"
+            },
+            "default_lakehouse_workspace": {
+              "value": {
+                "value": "@pipeline().DataFactory",
+                "type": "Expression"
+              },
+              "type": "string"
             }
           }
         },
@@ -1805,6 +1966,13 @@
             },
             "default_lakehouse": {
               "value": "lakecouncil_residents",
+              "type": "string"
+            },
+            "default_lakehouse_workspace": {
+              "value": {
+                "value": "@pipeline().DataFactory",
+                "type": "Expression"
+              },
               "type": "string"
             }
           }
@@ -1891,6 +2059,13 @@
             "default_lakehouse": {
               "value": "lakecouncil_housing",
               "type": "string"
+            },
+            "default_lakehouse_workspace": {
+              "value": {
+                "value": "@pipeline().DataFactory",
+                "type": "Expression"
+              },
+              "type": "string"
             }
           }
         },
@@ -1975,6 +2150,13 @@
             },
             "default_lakehouse": {
               "value": "lakecouncil_housing",
+              "type": "string"
+            },
+            "default_lakehouse_workspace": {
+              "value": {
+                "value": "@pipeline().DataFactory",
+                "type": "Expression"
+              },
               "type": "string"
             }
           }
@@ -2061,6 +2243,13 @@
             "default_lakehouse": {
               "value": "lakecouncil_housing",
               "type": "string"
+            },
+            "default_lakehouse_workspace": {
+              "value": {
+                "value": "@pipeline().DataFactory",
+                "type": "Expression"
+              },
+              "type": "string"
             }
           }
         },
@@ -2145,6 +2334,13 @@
             },
             "default_lakehouse": {
               "value": "lakecouncil_housing",
+              "type": "string"
+            },
+            "default_lakehouse_workspace": {
+              "value": {
+                "value": "@pipeline().DataFactory",
+                "type": "Expression"
+              },
               "type": "string"
             }
           }
@@ -2231,6 +2427,13 @@
             "default_lakehouse": {
               "value": "lakecouncil_housing",
               "type": "string"
+            },
+            "default_lakehouse_workspace": {
+              "value": {
+                "value": "@pipeline().DataFactory",
+                "type": "Expression"
+              },
+              "type": "string"
             }
           }
         },
@@ -2315,6 +2518,13 @@
             },
             "default_lakehouse": {
               "value": "lakecouncil_revenues",
+              "type": "string"
+            },
+            "default_lakehouse_workspace": {
+              "value": {
+                "value": "@pipeline().DataFactory",
+                "type": "Expression"
+              },
               "type": "string"
             }
           }
@@ -2401,6 +2611,13 @@
             "default_lakehouse": {
               "value": "lakecouncil_revenues",
               "type": "string"
+            },
+            "default_lakehouse_workspace": {
+              "value": {
+                "value": "@pipeline().DataFactory",
+                "type": "Expression"
+              },
+              "type": "string"
             }
           }
         },
@@ -2485,6 +2702,13 @@
             },
             "default_lakehouse": {
               "value": "lakecouncil_revenues",
+              "type": "string"
+            },
+            "default_lakehouse_workspace": {
+              "value": {
+                "value": "@pipeline().DataFactory",
+                "type": "Expression"
+              },
               "type": "string"
             }
           }
@@ -2571,6 +2795,13 @@
             "default_lakehouse": {
               "value": "lakecouncil_revenues",
               "type": "string"
+            },
+            "default_lakehouse_workspace": {
+              "value": {
+                "value": "@pipeline().DataFactory",
+                "type": "Expression"
+              },
+              "type": "string"
             }
           }
         },
@@ -2655,6 +2886,13 @@
             },
             "default_lakehouse": {
               "value": "lakecouncil_care",
+              "type": "string"
+            },
+            "default_lakehouse_workspace": {
+              "value": {
+                "value": "@pipeline().DataFactory",
+                "type": "Expression"
+              },
               "type": "string"
             }
           }
@@ -2741,6 +2979,13 @@
             "default_lakehouse": {
               "value": "lakecouncil_care",
               "type": "string"
+            },
+            "default_lakehouse_workspace": {
+              "value": {
+                "value": "@pipeline().DataFactory",
+                "type": "Expression"
+              },
+              "type": "string"
             }
           }
         },
@@ -2825,6 +3070,13 @@
             },
             "default_lakehouse": {
               "value": "lakecouncil_care",
+              "type": "string"
+            },
+            "default_lakehouse_workspace": {
+              "value": {
+                "value": "@pipeline().DataFactory",
+                "type": "Expression"
+              },
               "type": "string"
             }
           }
@@ -2911,6 +3163,13 @@
             "default_lakehouse": {
               "value": "lakecouncil_environment",
               "type": "string"
+            },
+            "default_lakehouse_workspace": {
+              "value": {
+                "value": "@pipeline().DataFactory",
+                "type": "Expression"
+              },
+              "type": "string"
             }
           }
         },
@@ -2995,6 +3254,13 @@
             },
             "default_lakehouse": {
               "value": "lakecouncil_environment",
+              "type": "string"
+            },
+            "default_lakehouse_workspace": {
+              "value": {
+                "value": "@pipeline().DataFactory",
+                "type": "Expression"
+              },
               "type": "string"
             }
           }
@@ -3081,6 +3347,13 @@
             "default_lakehouse": {
               "value": "lakecouncil_education",
               "type": "string"
+            },
+            "default_lakehouse_workspace": {
+              "value": {
+                "value": "@pipeline().DataFactory",
+                "type": "Expression"
+              },
+              "type": "string"
             }
           }
         },
@@ -3165,6 +3438,13 @@
             },
             "default_lakehouse": {
               "value": "lakecouncil_education",
+              "type": "string"
+            },
+            "default_lakehouse_workspace": {
+              "value": {
+                "value": "@pipeline().DataFactory",
+                "type": "Expression"
+              },
               "type": "string"
             }
           }
@@ -3251,6 +3531,13 @@
             "default_lakehouse": {
               "value": "lakecouncil_parking",
               "type": "string"
+            },
+            "default_lakehouse_workspace": {
+              "value": {
+                "value": "@pipeline().DataFactory",
+                "type": "Expression"
+              },
+              "type": "string"
             }
           }
         },
@@ -3335,6 +3622,13 @@
             },
             "default_lakehouse": {
               "value": "lakecouncil_parking",
+              "type": "string"
+            },
+            "default_lakehouse_workspace": {
+              "value": {
+                "value": "@pipeline().DataFactory",
+                "type": "Expression"
+              },
               "type": "string"
             }
           }
@@ -3421,6 +3715,13 @@
             "default_lakehouse": {
               "value": "lakecouncil_emergency",
               "type": "string"
+            },
+            "default_lakehouse_workspace": {
+              "value": {
+                "value": "@pipeline().DataFactory",
+                "type": "Expression"
+              },
+              "type": "string"
             }
           }
         },
@@ -3505,6 +3806,13 @@
             },
             "default_lakehouse": {
               "value": "lakecouncil_residents",
+              "type": "string"
+            },
+            "default_lakehouse_workspace": {
+              "value": {
+                "value": "@pipeline().DataFactory",
+                "type": "Expression"
+              },
               "type": "string"
             }
           }
@@ -3591,6 +3899,13 @@
             "default_lakehouse": {
               "value": "lakecouncil_revenues",
               "type": "string"
+            },
+            "default_lakehouse_workspace": {
+              "value": {
+                "value": "@pipeline().DataFactory",
+                "type": "Expression"
+              },
+              "type": "string"
             }
           }
         },
@@ -3675,6 +3990,13 @@
             },
             "default_lakehouse": {
               "value": "lakecouncil_finance",
+              "type": "string"
+            },
+            "default_lakehouse_workspace": {
+              "value": {
+                "value": "@pipeline().DataFactory",
+                "type": "Expression"
+              },
               "type": "string"
             }
           }
@@ -3761,6 +4083,13 @@
             "default_lakehouse": {
               "value": "lakecouncil_finance",
               "type": "string"
+            },
+            "default_lakehouse_workspace": {
+              "value": {
+                "value": "@pipeline().DataFactory",
+                "type": "Expression"
+              },
+              "type": "string"
             }
           }
         },
@@ -3845,6 +4174,13 @@
             },
             "default_lakehouse": {
               "value": "lakecouncil_finance",
+              "type": "string"
+            },
+            "default_lakehouse_workspace": {
+              "value": {
+                "value": "@pipeline().DataFactory",
+                "type": "Expression"
+              },
               "type": "string"
             }
           }
@@ -3931,6 +4267,13 @@
             "default_lakehouse": {
               "value": "lakecouncil_asset_management",
               "type": "string"
+            },
+            "default_lakehouse_workspace": {
+              "value": {
+                "value": "@pipeline().DataFactory",
+                "type": "Expression"
+              },
+              "type": "string"
             }
           }
         },
@@ -4015,6 +4358,13 @@
             },
             "default_lakehouse": {
               "value": "lakecouncil_corporate_services",
+              "type": "string"
+            },
+            "default_lakehouse_workspace": {
+              "value": {
+                "value": "@pipeline().DataFactory",
+                "type": "Expression"
+              },
               "type": "string"
             }
           }
@@ -4101,6 +4451,13 @@
             "default_lakehouse": {
               "value": "lakecouncil_finance",
               "type": "string"
+            },
+            "default_lakehouse_workspace": {
+              "value": {
+                "value": "@pipeline().DataFactory",
+                "type": "Expression"
+              },
+              "type": "string"
             }
           }
         },
@@ -4185,6 +4542,13 @@
             },
             "default_lakehouse": {
               "value": "lakecouncil_housing",
+              "type": "string"
+            },
+            "default_lakehouse_workspace": {
+              "value": {
+                "value": "@pipeline().DataFactory",
+                "type": "Expression"
+              },
               "type": "string"
             }
           }
@@ -4271,6 +4635,13 @@
             "default_lakehouse": {
               "value": "lakecouncil_infrastructure",
               "type": "string"
+            },
+            "default_lakehouse_workspace": {
+              "value": {
+                "value": "@pipeline().DataFactory",
+                "type": "Expression"
+              },
+              "type": "string"
             }
           }
         },
@@ -4355,6 +4726,13 @@
             },
             "default_lakehouse": {
               "value": "lakecouncil_planning",
+              "type": "string"
+            },
+            "default_lakehouse_workspace": {
+              "value": {
+                "value": "@pipeline().DataFactory",
+                "type": "Expression"
+              },
               "type": "string"
             }
           }
@@ -4441,6 +4819,13 @@
             "default_lakehouse": {
               "value": "lakecouncil_public_health",
               "type": "string"
+            },
+            "default_lakehouse_workspace": {
+              "value": {
+                "value": "@pipeline().DataFactory",
+                "type": "Expression"
+              },
+              "type": "string"
             }
           }
         },
@@ -4525,6 +4910,13 @@
             },
             "default_lakehouse": {
               "value": "lakecouncil_regulatory_services",
+              "type": "string"
+            },
+            "default_lakehouse_workspace": {
+              "value": {
+                "value": "@pipeline().DataFactory",
+                "type": "Expression"
+              },
               "type": "string"
             }
           }
@@ -4611,6 +5003,13 @@
             "default_lakehouse": {
               "value": "lakecouncil_residents",
               "type": "string"
+            },
+            "default_lakehouse_workspace": {
+              "value": {
+                "value": "@pipeline().DataFactory",
+                "type": "Expression"
+              },
+              "type": "string"
             }
           }
         },
@@ -4696,6 +5095,13 @@
             "default_lakehouse": {
               "value": "lakecouncil_revenues",
               "type": "string"
+            },
+            "default_lakehouse_workspace": {
+              "value": {
+                "value": "@pipeline().DataFactory",
+                "type": "Expression"
+              },
+              "type": "string"
             }
           }
         },
@@ -4780,6 +5186,13 @@
             },
             "default_lakehouse": {
               "value": "lakecouncil_workforce",
+              "type": "string"
+            },
+            "default_lakehouse_workspace": {
+              "value": {
+                "value": "@pipeline().DataFactory",
+                "type": "Expression"
+              },
               "type": "string"
             }
           }

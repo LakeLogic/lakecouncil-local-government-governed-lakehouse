@@ -1,4 +1,4 @@
-# LakeCouncil: a governed local government lakehouse
+# LakeCouncil: a governed local government lakehouse on Microsoft Fabric
 
 **Can the council show that every home has current inspection evidence, and who answers for the gaps?**
 
@@ -13,7 +13,7 @@ LakeCouncil is fictional and all data is synthetic. Nothing here is any real cou
 | Domains | 18: Residents, Places, Revenues, Housing, Care, Education, Parking, Emergency, Environment, Finance, Asset Management, Corporate Services, Infrastructure, Planning, Public Health, Regulatory Services, Workforce, Reference |
 | Systems | 43, each with a `_system.yaml` registry |
 | Contracts | 213: 79 Bronze, 79 Silver, 55 Gold |
-| Data products | 30, each owned by one domain |
+| Data products | 32, each owned by one domain |
 | Sources | CSV, JSON, XML, a fixed-width valuation list, and PDF documents |
 | Storage | One lakehouse per domain, with quarantine and run log tables |
 | Delivery | Fabric data pipelines, one per system, and shared notebooks |
@@ -30,6 +30,54 @@ LakeCouncil is fictional and all data is synthetic. Nothing here is any real cou
 
 See [Housing controls and test cases](docs/housing-controls.md) before running the extended example.
 
+## Source systems
+
+| Domain | System | What it sends |
+| --- | --- | --- |
+| Residents | Contact crm | complaint, contact, request, resident |
+| Residents | Electoral register | elector |
+| Residents | Golden record | Nothing: it is built from the other systems |
+| Residents | Household register | membership |
+| Residents | Online forms | form submission |
+| Places | Address register | property, street, ward |
+| Places | Street works | street work |
+| Revenues | Benefits | support claim, support evidence |
+| Revenues | Business rates | rate account |
+| Revenues | Council tax | ct account, ct bill, ct discount, ct disregard, ct liable person |
+| Revenues | Fraud prevention | Nothing: it is built from the other systems |
+| Revenues | Payments | ct payment |
+| Revenues | Valuation list | valuation band |
+| Housing | Building sensors | sensor reading |
+| Housing | Contractor updates | ashby update, brightfix update |
+| Housing | Damp reports | inspection |
+| Housing | Fire safety | fire action, fire risk assessment |
+| Housing | Housing management | rent adjustment, rent charge, rent payment, tenancy |
+| Housing | Housing options | night charge, placement |
+| Housing | Repairs | contractor, repair job, service standard, work order detail |
+| Housing | Stock condition | condition survey |
+| Care | Adult social care | assessment, care package, care referral |
+| Care | Care providers | carewell visit, homeline shift |
+| Care | Childrens social care | child plan, child referral |
+| Education | Pupil records | attendance, ehc plan, pupil |
+| Education | School admissions | application, school |
+| Parking | Parking permits | permit |
+| Parking | Penalty charges | pcn payment, penalty charge |
+| Emergency | Emergency response | affected property, incident, welfare check |
+| Environment | Vehicle trackers | vehicle position |
+| Environment | Waste collection | collection, missed bin, round |
+| Finance | General ledger | journal entry, supplier payment |
+| Finance | Open data | Nothing: it is built from the other systems |
+| Finance | Procurement | budget, invoice, organisation role, purchase order, supplier |
+| Finance | Statutory reporting | Nothing: it is built from the other systems |
+| Asset Management | Asset track | asset, building, building unit, inspection |
+| Corporate Services | Info request | request |
+| Infrastructure | Road watch | defect |
+| Planning | Planning cases | application |
+| Public Health | Health insight | ward indicator |
+| Regulatory Services | Civic licence | inspection, premises |
+| Workforce | People hub | employment, pay line |
+| Reference | Internal | Nothing: it is built from the other systems |
+
 ## Data products
 
 | Product | Domain | What it answers | Tables |
@@ -44,6 +92,8 @@ See [Housing controls and test cases](docs/housing-controls.md) before running t
 | Rent Accounts | Housing | Rent charged, paid and owed on each tenancy each month. | `gold_fact_rent_monthly` |
 | Housing Repairs | Housing | Whether each repair met its target, and whether the contractor reported it. | `gold_fact_repair_job`, `gold_dim_contractor` |
 | Home Damp Risk | Housing | Homes humid for weeks, and whether anyone has looked. | `gold_damp_risk`, `gold_fact_home_conditions_daily` |
+| Home Condition | Housing | Whether each council home is proven to meet the Decent Homes Standard. | `gold_fact_home_condition` |
+| Fire Safety Actions | Housing | Actions raised by fire risk assessments, and whether each was closed in time. | `gold_fact_fire_action` |
 | Temporary Accommodation | Housing | Nightly charges against the dates and rate agreed. | `gold_placement_charge_check` |
 | Care Provider Delivery | Care | Care hours delivered against hours invoiced. | `gold_care_invoice_check`, `gold_fact_care_package_monthly`, `gold_dim_provider` |
 | Care at a Property | Care | One fact other services may use: someone at this property receives care. | `gold_care_flag` |

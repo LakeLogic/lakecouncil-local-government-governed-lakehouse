@@ -25,9 +25,11 @@ Every table is defined once, in a contract. People, AI agents and the pipeline a
 | Housing | building sensors | 1 | 1 | 1 |
 | Housing | contractor updates | 2 | 2 | 0 |
 | Housing | damp reports | 1 | 1 | 1 |
-| Housing | housing management | 3 | 3 | 1 |
+| Housing | fire safety | 2 | 2 | 1 |
+| Housing | housing management | 4 | 4 | 1 |
 | Housing | housing options | 2 | 2 | 1 |
-| Housing | repairs | 2 | 2 | 2 |
+| Housing | repairs | 4 | 4 | 2 |
+| Housing | stock condition | 1 | 1 | 1 |
 | Infrastructure | road watch | 1 | 1 | 1 |
 | Parking | parking permits | 1 | 1 | 1 |
 | Parking | penalty charges | 2 | 2 | 1 |
@@ -69,36 +71,38 @@ The orchestrator runs one system at a time. A system runs after every system it 
 | 9 | Housing / repairs | Every layer |
 | 10 | Housing / building sensors | Every layer |
 | 11 | Housing / damp reports | Every layer |
-| 12 | Revenues / valuation list | Every layer |
-| 13 | Revenues / benefits | Every layer |
-| 14 | Revenues / payments | Every layer |
-| 15 | Revenues / council tax | Every layer |
-| 16 | Care / care providers | Every layer |
-| 17 | Care / adult social care | Every layer |
-| 18 | Care / childrens social care | Every layer |
-| 19 | Environment / waste collection | Every layer |
-| 20 | Environment / vehicle trackers | Every layer |
-| 21 | Education / school admissions | Every layer |
-| 22 | Education / pupil records | Every layer |
-| 23 | Parking / parking permits | Every layer |
-| 24 | Parking / penalty charges | Every layer |
-| 25 | Emergency / emergency response | Every layer |
-| 26 | Residents / golden record | Every layer |
-| 27 | Revenues / fraud prevention | Every layer |
-| 28 | Finance / general ledger | Every layer |
-| 29 | Finance / statutory reporting | Every layer |
-| 30 | Finance / open data | Every layer |
-| 31 | Asset Management / asset track | Every layer |
-| 32 | Corporate Services / info request | Every layer |
-| 33 | Finance / procurement | Every layer |
-| 34 | Housing / housing options | Every layer |
-| 35 | Infrastructure / road watch | Every layer |
-| 36 | Planning / planning cases | Every layer |
-| 37 | Public Health / health insight | Every layer |
-| 38 | Regulatory Services / civic licence | Every layer |
-| 39 | Residents / household register | Every layer |
-| 40 | Revenues / business rates | Every layer |
-| 41 | Workforce / people hub | Every layer |
+| 12 | Housing / stock condition | Every layer |
+| 13 | Housing / fire safety | Every layer |
+| 14 | Revenues / valuation list | Every layer |
+| 15 | Revenues / benefits | Every layer |
+| 16 | Revenues / payments | Every layer |
+| 17 | Revenues / council tax | Every layer |
+| 18 | Care / care providers | Every layer |
+| 19 | Care / adult social care | Every layer |
+| 20 | Care / childrens social care | Every layer |
+| 21 | Environment / waste collection | Every layer |
+| 22 | Environment / vehicle trackers | Every layer |
+| 23 | Education / school admissions | Every layer |
+| 24 | Education / pupil records | Every layer |
+| 25 | Parking / parking permits | Every layer |
+| 26 | Parking / penalty charges | Every layer |
+| 27 | Emergency / emergency response | Every layer |
+| 28 | Residents / golden record | Every layer |
+| 29 | Revenues / fraud prevention | Every layer |
+| 30 | Finance / general ledger | Every layer |
+| 31 | Finance / statutory reporting | Every layer |
+| 32 | Finance / open data | Every layer |
+| 33 | Asset Management / asset track | Every layer |
+| 34 | Corporate Services / info request | Every layer |
+| 35 | Finance / procurement | Every layer |
+| 36 | Housing / housing options | Every layer |
+| 37 | Infrastructure / road watch | Every layer |
+| 38 | Planning / planning cases | Every layer |
+| 39 | Public Health / health insight | Every layer |
+| 40 | Regulatory Services / civic licence | Every layer |
+| 41 | Residents / household register | Every layer |
+| 42 | Revenues / business rates | Every layer |
+| 43 | Workforce / people hub | Every layer |
 
 ### What reads across systems
 
@@ -111,6 +115,7 @@ The orchestrator runs one system at a time. A system runs after every system it 
 | Finance / statutory reporting | Education / pupil records, Care / childrens social care, Revenues / council tax |
 | Housing / damp reports | Housing / repairs, Housing / building sensors |
 | Housing / repairs | Housing / contractor updates |
+| Housing / stock condition | Housing / housing management |
 | Parking / penalty charges | Parking / parking permits |
 | Residents / golden record | Residents / contact crm, Residents / electoral register, Revenues / council tax, Parking / parking permits, Education / school admissions |
 | Residents / household register | Residents / golden record |
