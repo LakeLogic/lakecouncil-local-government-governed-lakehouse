@@ -60,6 +60,7 @@ links:
   path: table:`{domain_catalog_prefix}_emergency`.{silver_layer}.{silver_layer}_emergency_response_affected_property
 metrics:
 - name: Homes affected by emergencies
+  of: Emergency incident
   aggregation: sum
   expr: homes_affected
   date_column: declared_date

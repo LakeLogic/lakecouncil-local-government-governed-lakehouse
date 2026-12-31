@@ -57,18 +57,21 @@ transformations:
     \ status\nFROM source"
 metrics:
 - name: Requests resolved at first contact
+  of: Service request
   aggregation: count
   expr: request_id
   filter: status = 'closed' AND resolved_first_contact
   date_column: opened_date
   description: Closed requests the first contact resolved.
 - name: Closed requests
+  of: Service request
   aggregation: count
   expr: request_id
   filter: status = 'closed'
   date_column: opened_date
   description: Requests closed.
 - name: First-contact resolution
+  of: Service request
   type: ratio
   numerator: Requests resolved at first contact
   denominator: Closed requests

@@ -44,6 +44,7 @@ transformations:
     SELECT permit_id, permit_type, zone_code, valid_from, valid_to, status FROM source
 metrics:
 - name: Active parking permits
+  of: Parking permit
   aggregation: count
   expr: permit_id
   filter: status = 'active'

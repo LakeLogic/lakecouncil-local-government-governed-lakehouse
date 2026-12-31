@@ -103,14 +103,17 @@ links:
   path: table:`{domain_catalog_prefix}_residents`.{gold_layer}.{gold_layer}_person_match
 metrics:
 - name: People with a golden record
+  of: Resident
   aggregation: count
   expr: master_person_id
   description: People, after second records are merged.
 - name: Duplicate resident records merged
+  of: Resident
   aggregation: sum
   expr: contact_records - 1
   description: Contact centre records merged into an older one.
 - name: People with another address reported
+  of: Resident
   aggregation: count
   expr: master_person_id
   filter: other_address_reported

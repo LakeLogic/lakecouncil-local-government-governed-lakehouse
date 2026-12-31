@@ -53,16 +53,19 @@ links:
   path: table:`{domain_catalog_prefix}_environment`.{silver_layer}.{silver_layer}_waste_collection_missed_bin
 metrics:
 - name: Missed bins
+  of: Bin collection
   aggregation: sum
   expr: missed_bins
   date_column: collection_date
   description: Missed bins reported.
 - name: Scheduled collections (hundred thousands)
+  of: Bin collection
   aggregation: sum
   expr: households_scheduled / 100000.0
   date_column: collection_date
   description: Household collections due, in hundreds of thousands.
 - name: Missed bins per 100,000 collections
+  of: Missed bin
   type: ratio
   numerator: Missed bins
   denominator: Scheduled collections (hundred thousands)

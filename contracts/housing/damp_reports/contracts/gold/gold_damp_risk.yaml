@@ -79,6 +79,7 @@ links:
   path: table:`{domain_catalog_prefix}_housing`.{silver_layer}.{silver_layer}_damp_reports_inspection
 metrics:
 - name: Homes with open damp cases
+  of: Property
   aggregation: count_distinct
   expr: uprn
   filter: open_damp_case

@@ -144,18 +144,21 @@ links:
   path: table:`{domain_catalog_prefix}_housing`.{silver_layer}.{silver_layer}_repairs_work_order_detail
 metrics:
 - name: Repairs completed on time
+  of: Repair job
   aggregation: count
   expr: job_ref
   filter: completed_on_time
   date_column: reported_date
   description: Completed repairs within target.
 - name: Repairs completed
+  of: Repair job
   aggregation: count
   expr: job_ref
   filter: status = 'complete' AND completed_on_time IS NOT NULL
   date_column: reported_date
   description: Completed repairs.
 - name: Repairs completed on time rate
+  of: Repair job
   type: ratio
   numerator: Repairs completed on time
   denominator: Repairs completed

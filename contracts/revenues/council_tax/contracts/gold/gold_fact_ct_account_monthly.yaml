@@ -54,18 +54,21 @@ links:
   path: table:`{domain_catalog_prefix}_revenues`.{silver_layer}.{silver_layer}_payments_ct_payment
 metrics:
 - name: Council tax collected
+  of: Council tax payment
   aggregation: sum
   expr: paid_amount
   unit: GBP
   date_column: period_month
   description: Paid against the month's instalment, pounds.
 - name: Council tax billed
+  of: Council tax instalment
   aggregation: sum
   expr: net_charge
   unit: GBP
   date_column: period_month
   description: Instalments due, pounds.
 - name: Council tax collection rate
+  of: Council tax payment
   type: ratio
   numerator: Council tax collected
   denominator: Council tax billed

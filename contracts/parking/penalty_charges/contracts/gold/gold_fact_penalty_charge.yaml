@@ -72,18 +72,21 @@ links:
   path: table:`{domain_catalog_prefix}_parking`.{silver_layer}.{silver_layer}_parking_permits_permit
 metrics:
 - name: Penalty charges issued
+  of: Penalty charge
   aggregation: count
   expr: pcn_ref
   filter: status <> 'cancelled'
   date_column: issued_date
   description: Notices issued, less those cancelled.
 - name: Penalty charges paid
+  of: Penalty charge
   aggregation: count
   expr: pcn_ref
   filter: is_paid AND status <> 'cancelled'
   date_column: issued_date
   description: Notices with a payment.
 - name: Penalty charge payment rate
+  of: Penalty charge
   type: ratio
   numerator: Penalty charges paid
   denominator: Penalty charges issued

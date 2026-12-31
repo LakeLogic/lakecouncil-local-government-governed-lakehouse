@@ -52,18 +52,21 @@ transformations:
     \ <= due_on AS answered_on_time, upheld\nFROM source"
 metrics:
 - name: Complaints answered on time
+  of: Complaint
   aggregation: count
   expr: complaint_id
   filter: answered_on_time
   date_column: received_on
   description: Complaints answered by their due date.
 - name: Complaints answered
+  of: Complaint
   aggregation: count
   expr: complaint_id
   filter: responded_on IS NOT NULL
   date_column: received_on
   description: Complaints answered.
 - name: Complaints answered on time rate
+  of: Complaint
   type: ratio
   numerator: Complaints answered on time
   denominator: Complaints answered

@@ -57,6 +57,7 @@ links:
   path: table:`{domain_catalog_prefix}_care`.{silver_layer}.{silver_layer}_care_providers_homeline_shift
 metrics:
 - name: Care hours invoiced but not delivered
+  of: Care package
   aggregation: sum
   expr: hours_invoiced - hours_delivered
   filter: hours_invoiced > hours_delivered
@@ -64,6 +65,7 @@ metrics:
   date_column: month_start
   description: Hours invoiced beyond hours delivered, by package and month.
 - name: Care cost
+  of: Care package
   aggregation: sum
   expr: cost
   unit: GBP

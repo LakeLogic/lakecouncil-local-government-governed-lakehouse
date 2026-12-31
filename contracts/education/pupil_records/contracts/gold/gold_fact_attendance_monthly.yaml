@@ -44,16 +44,19 @@ transformations:
     GROUP BY school_code, CAST(TRUNC(week_start, 'MM') AS DATE)
 metrics:
 - name: School sessions attended
+  of: Attendance return
   aggregation: sum
   expr: sessions_attended
   date_column: month_start
   description: Sessions attended.
 - name: School sessions possible
+  of: Attendance return
   aggregation: sum
   expr: sessions_possible
   date_column: month_start
   description: Sessions possible.
 - name: School attendance rate
+  of: Attendance return
   type: ratio
   numerator: School sessions attended
   denominator: School sessions possible

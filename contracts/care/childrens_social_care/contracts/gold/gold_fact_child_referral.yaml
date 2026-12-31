@@ -48,18 +48,21 @@ transformations:
     FROM source
 metrics:
 - name: Children's referrals decided
+  of: Child referral
   aggregation: count
   expr: referral_id
   filter: decided_on IS NOT NULL
   date_column: referred_on
   description: Referrals with a decision.
 - name: Children's referrals decided within one working day
+  of: Child referral
   aggregation: count
   expr: referral_id
   filter: decided_within_one_working_day
   date_column: referred_on
   description: Decided by the end of the next working day.
 - name: Children's referrals decided within one working day rate
+  of: Child referral
   type: ratio
   numerator: Children's referrals decided within one working day
   denominator: Children's referrals decided

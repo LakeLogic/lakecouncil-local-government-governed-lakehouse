@@ -88,6 +88,7 @@ links:
   path: table:`{domain_catalog_prefix}_places`.{silver_layer}.{silver_layer}_address_register_property
 metrics:
 - name: Priority homes not reached in an emergency
+  of: Affected home
   aggregation: count
   expr: uprn
   filter: follow_up = 'visit_now'

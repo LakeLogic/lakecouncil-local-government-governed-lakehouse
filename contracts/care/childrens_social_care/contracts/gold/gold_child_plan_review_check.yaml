@@ -48,6 +48,7 @@ transformations:
     FROM source p CROSS JOIN latest e
 metrics:
 - name: Child plan reviews overdue
+  of: Child plan
   aggregation: count
   expr: plan_ref
   filter: review_status = 'overdue'

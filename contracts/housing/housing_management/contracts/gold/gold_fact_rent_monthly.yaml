@@ -70,18 +70,21 @@ links:
   path: table:`{domain_catalog_prefix}_housing`.{silver_layer}.{silver_layer}_housing_management_rent_adjustment
 metrics:
 - name: Rent collected
+  of: Rent payment
   aggregation: sum
   expr: rent_paid
   unit: GBP
   date_column: month_start
   description: Rent paid, pounds.
 - name: Rent charged
+  of: Rent charge
   aggregation: sum
   expr: rent_charged
   unit: GBP
   date_column: month_start
   description: Rent charged, pounds.
 - name: Rent collection rate
+  of: Rent payment
   type: ratio
   numerator: Rent collected
   denominator: Rent charged

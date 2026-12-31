@@ -43,18 +43,21 @@ transformations:
     FROM source
 metrics:
 - name: EHC plans issued
+  of: EHC plan
   aggregation: count
   expr: plan_ref
   filter: issued_on IS NOT NULL
   date_column: issued_on
   description: Final plans issued.
 - name: EHC plans issued within 20 weeks
+  of: EHC plan
   aggregation: count
   expr: plan_ref
   filter: issued_within_20_weeks
   date_column: issued_on
   description: Final plans issued within 20 weeks of the request.
 - name: EHC plans issued within 20 weeks rate
+  of: EHC plan
   type: ratio
   numerator: EHC plans issued within 20 weeks
   denominator: EHC plans issued
